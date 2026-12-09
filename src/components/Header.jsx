@@ -1131,21 +1131,26 @@ export default function Header() {
           }
           .nd-hamburger-btn {
             display: flex !important;
+            width: 40px !important;
+            height: 40px !important;
+            border-radius: 11px !important;
           }
           .nd-header-wrapper {
-            height: 70px !important;
+            height: 62px !important;
           }
           .nd-header-pill.is-scrolled {
             transform: translate3d(0, 8px, 0) !important;
           }
           .nd-bg-pill {
             width: calc(100% - 20px) !important;
-            height: 54px !important;
+            height: auto !important;
+            top: 0 !important;
+            bottom: 0 !important;
             border-radius: 16px !important;
           }
           .nd-header-inner {
             max-width: 100% !important;
-            padding: 0 18px !important;
+            padding: 0 22px !important;
           }
           .nd-header-pill.is-scrolled .nd-brand,
           .nd-header-pill.is-scrolled .nd-cta-wrap {
@@ -1157,17 +1162,21 @@ export default function Header() {
         }
         @media (max-width: 480px) {
           .nd-header-wrapper {
-            height: 66px !important;
+            height: 60px !important;
           }
           .nd-cta-btn {
             display: none !important;
           }
+          .nd-brand-title {
+            font-size: 18px !important;
+          }
           .nd-header-inner {
-            padding: 0 14px !important;
+            padding: 0 20px !important;
           }
           .nd-bg-pill {
             width: calc(100% - 16px) !important;
-            height: 52px !important;
+            height: auto !important;
+            border-radius: 15px !important;
           }
         }
 
