@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
 import Breadcrumb from '../../components/Breadcrumb';
+import FaqSection from '../../components/FaqSection';
 import './service-custom-pages.css';
 
 const ArrowRight = () => (
@@ -309,34 +310,11 @@ export default function WebsiteMaintenance() {
       </section>
 
       {/* FAQ Section */}
-      <section className="nd-service-faq">
-        <div className="container">
-          <div className="nd-section-header text-center">
-            <span className="nd-section-tag">Common Inquiries</span>
-            <h2>Frequently Asked Questions About Maintenance</h2>
-            <p>Find answers to common questions about our support plans and SLAs.</p>
-          </div>
-          <div className="nd-faq-accordion mt-4">
-            {faqs.map((faq, idx) => (
-              <div key={idx} className={`nd-faq-item ${openFaq === idx ? 'active' : ''}`}>
-                <button 
-                  className="nd-faq-question" 
-                  onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
-                  aria-expanded={openFaq === idx}
-                >
-                  <span>{faq.q}</span>
-                  <ChevronDown isOpen={openFaq === idx} />
-                </button>
-                {openFaq === idx && (
-                  <div className="nd-faq-answer">
-                    <p>{faq.a}</p>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FaqSection
+        title="Frequently Asked Questions About Maintenance"
+        faqs={faqs}
+        variant="website-maintenance"
+      />
 
       {/* Bottom Conversion Banner */}
       <section className="nd-service-cta-banner">

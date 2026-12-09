@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import SEO from '../../components/SEO';
+import FaqSection from '../../components/FaqSection';
 import { Link } from 'react-router-dom';
 import './ai-service-template.css';
 
@@ -1608,23 +1609,13 @@ export default function AiIntegratedSoftware() {
           </div>
         </section>
 
-        {/* 10. FAQ SECTION (EXACT MATCH HOMEPAGE / CHATBOT FAQ) */}
-        <section className="nd-faq">
-          <div className="nd-faq-inner">
-            <div className="nd-faq-tag">✦ FAQS ✦</div>
-            <h2 className="nd-faq-title">AI Software Integration: Frequently Asked Questions</h2>
-            <div className="nd-faq-list">
-              {faqs.map((f, i) => (
-                <FaqItem key={i} q={f.q} a={f.a} open={openFaq === i} onToggle={() => setOpenFaq(openFaq === i ? null : i)} />
-              ))}
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '40px' }}>
-              <Link to="/contact-us" className="nd-faq-cta-btn">
-                Have specific database or API questions? Talk to Our Engineers ↗
-              </Link>
-            </div>
-          </div>
-        </section>
+        {/* 10. FAQ SECTION (Sticky 3-Layer Indian Team Collage) */}
+        <FaqSection
+          title="AI Software Integration: Frequently Asked Questions"
+          faqs={faqs}
+          variant="ai-integrated-software"
+          ctaText="Have specific database or API questions? Talk to Our Engineers"
+        />
 
         {/* 11. FINAL CALL TO ACTION (REDESIGNED COMPACT BANNER) */}
         <div className="fs-container" style={{ paddingBottom: '60px' }}>

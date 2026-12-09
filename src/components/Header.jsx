@@ -4,12 +4,12 @@ import { Link, useLocation } from 'react-router-dom';
 
 // ── Icons
 const LogoIcon = () => (
-  <svg 
-    width="34" 
-    height="24" 
-    viewBox="-14 -14 196 140" 
-    fill="none" 
-    xmlns="http://www.w3.org/2000/svg" 
+  <svg
+    width="34"
+    height="24"
+    viewBox="-14 -14 196 140"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
     style={{ flexShrink: 0 }}
   >
@@ -31,16 +31,16 @@ const SparklesIcon = () => (
 );
 
 const CaretIcon = ({ isOpen }) => (
-  <svg 
-    width="11" 
-    height="11" 
-    viewBox="0 0 24 24" 
-    fill="none" 
+  <svg
+    width="11"
+    height="11"
+    viewBox="0 0 24 24"
+    fill="none"
     stroke={isOpen ? "#2E29FF" : "currentColor"}
-    strokeWidth="2.5" 
-    strokeLinecap="round" 
+    strokeWidth="2.5"
+    strokeLinecap="round"
     strokeLinejoin="round"
-    style={{ 
+    style={{
       transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
       transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.2s ease',
       color: isOpen ? '#2E29FF' : 'inherit',
@@ -48,7 +48,7 @@ const CaretIcon = ({ isOpen }) => (
     }}
     aria-hidden="true"
   >
-    <path d="M6 9l6 6 6-6"/>
+    <path d="M6 9l6 6 6-6" />
   </svg>
 );
 
@@ -60,100 +60,89 @@ const ArrowUpRight = () => (
 
 const ArrowRight = () => (
   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M5 12h14M12 5l7 7-7 7"/>
+    <path d="M5 12h14M12 5l7 7-7 7" />
   </svg>
 );
 
 const MenuIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <line x1="4" y1="7" x2="20" y2="7"/>
-    <line x1="4" y1="12" x2="20" y2="12"/>
-    <line x1="4" y1="17" x2="20" y2="17"/>
+    <line x1="4" y1="7" x2="20" y2="7" />
+    <line x1="4" y1="12" x2="20" y2="12" />
+    <line x1="4" y1="17" x2="20" y2="17" />
   </svg>
 );
 
 const CloseIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <line x1="18" y1="6" x2="6" y2="18"/>
-    <line x1="6" y1="6" x2="18" y2="18"/>
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
   </svg>
 );
 
 // ── Category Mini Icons for Mobile Drawer
 const AiIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E29FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+    <rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" />
   </svg>
 );
 const WebIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E29FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+    <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
   </svg>
 );
 const MobileIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E29FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+    <rect x="5" y="2" width="14" height="20" rx="2" ry="2" /><line x1="12" y1="18" x2="12.01" y2="18" />
   </svg>
 );
 const SoftwareIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E29FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+    <rect x="2" y="2" width="20" height="8" rx="2" ry="2" /><rect x="2" y="14" width="20" height="8" rx="2" ry="2" /><line x1="6" y1="6" x2="6.01" y2="6" /><line x1="6" y1="18" x2="6.01" y2="18" />
   </svg>
 );
 const EcommerceIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E29FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" /><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
   </svg>
 );
 
-// ── Right Sidebar: Featured Case Study, Scale with Experts CTA & Stats (Shared across Services & Industries)
+// ── Right Sidebar: Kolkata Software Engineering Visual Showcase (Shared across Services & Industries)
 function FeaturedSidebar({ onClose }) {
   return (
     <div className="nd-hdr-mega-sidebar nd-mega-sidebar">
-      <div className="nd-hdr-side-header nd-side-header">FEATURED CASE STUDY</div>
-      
-      {/* Featured Card */}
-      <Link to="/case-studies" className="nd-hdr-side-featured-card nd-side-featured-card" onClick={onClose}>
-        <span className="nd-hdr-side-tag nd-side-tag">AI &amp; AUTOMATION</span>
-        <div className="nd-hdr-side-card-title nd-side-card-title">AI Customer Support Desk</div>
-        <div className="nd-hdr-side-card-metric nd-side-card-metric">
-          78%
-          <span>L1 TICKET AUTO-RESOLUTION</span>
+      <div className="nd-hdr-kolkata-card">
+        <img
+          src="/images/kolkata-software-hub.webp"
+          alt="Kolkata Software & AI Engineering Hub featuring Howrah Bridge, Victoria Memorial, and cloud AI architecture"
+          width="597"
+          height="800"
+          className="nd-hdr-kolkata-img"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="nd-hdr-kolkata-scrim" aria-hidden="true" />
+
+        <div className="nd-hdr-kolkata-top">
+          <span className="nd-hdr-kolkata-badge">Kolkata Engineering Hub</span>
         </div>
-        <p className="nd-hdr-side-card-desc nd-side-card-desc">
-          Designed for telecom enterprise scale. Automates incoming L1 support workflows cleanly.
-        </p>
-        <div className="nd-hdr-side-card-link nd-side-card-link">
-          Read Case Study →
+
+        <div className="nd-hdr-kolkata-bottom">
+          <div className="nd-hdr-kolkata-title">
+            Built in Kolkata.<br />Engineered for Scale.
+          </div>
+          <p className="nd-hdr-kolkata-desc">
+            Custom web platforms, SaaS architectures &amp; enterprise AI systems delivered globally.
+          </p>
+          <Link to="/contact-us" className="nd-hdr-side-cta-btn nd-side-cta-btn" onClick={onClose}>
+            Schedule a Free Consultation ↗
+          </Link>
         </div>
+      </div>
+
+      <Link to="/case-studies" className="nd-hdr-kolkata-footer-link" onClick={onClose}>
+        <span>Explore Our Case Studies</span>
+        <span aria-hidden="true">→</span>
       </Link>
-
-      {/* Solid Blue CTA Box */}
-      <div className="nd-hdr-side-cta-box nd-side-cta-box">
-        <div className="nd-hdr-side-cta-title nd-side-cta-title">Build and Scale with Experts</div>
-        <div className="nd-hdr-side-cta-desc nd-side-cta-desc">
-          Development, AI, cloud, and product engineering to power your next big idea.
-        </div>
-        <Link to="/contact-us" className="nd-hdr-side-cta-btn nd-side-cta-btn" onClick={onClose}>
-          Schedule a Free Consultation ↗
-        </Link>
-      </div>
-
-      {/* Stats Counter */}
-      <div className="nd-hdr-side-stats nd-side-stats">
-        <div className="nd-hdr-side-stat-item nd-side-stat-item">
-          <span className="nd-hdr-side-stat-num nd-side-stat-num">500</span>
-          <span className="nd-hdr-side-stat-lbl nd-side-stat-lbl">FORTUNE</span>
-        </div>
-        <div className="nd-hdr-side-stat-item nd-side-stat-item">
-          <span className="nd-hdr-side-stat-num nd-side-stat-num">132</span>
-          <span className="nd-hdr-side-stat-lbl nd-side-stat-lbl">STARTUPS</span>
-        </div>
-        <div className="nd-hdr-side-stat-item nd-side-stat-item">
-          <span className="nd-hdr-side-stat-num nd-side-stat-num">04</span>
-          <span className="nd-hdr-side-stat-lbl nd-side-stat-lbl">UNICORNS</span>
-        </div>
-      </div>
     </div>
   );
 }
@@ -184,10 +173,10 @@ function IndustriesMenuWindow({ onClose }) {
         </div>
         <div className="nd-hdr-ind-grid nd-ind-grid">
           {industries.map((ind) => (
-            <Link 
-              key={ind.name} 
-              to={`/industries/${ind.name.toLowerCase().replace(/\s+/g, '-').replace('&', 'and')}`} 
-              className="nd-hdr-ind-card nd-ind-card" 
+            <Link
+              key={ind.name}
+              to={`/industries/${ind.name.toLowerCase().replace(/\s+/g, '-').replace('&', 'and')}`}
+              className="nd-hdr-ind-card nd-ind-card"
               onClick={onClose}
             >
               <div className="nd-hdr-ind-card-title nd-ind-card-title">{ind.name}</div>
@@ -346,10 +335,10 @@ function ServicesMenuWindow({ onClose }) {
         </div>
         <div className="nd-hdr-svc-grid nd-svc-grid">
           {current.links.map(l => (
-            <Link 
-              key={l.label} 
-              to={getServiceUrl(l.label)} 
-              className="nd-hdr-svc-card nd-svc-card" 
+            <Link
+              key={l.label}
+              to={getServiceUrl(l.label)}
+              className="nd-hdr-svc-card nd-svc-card"
               onClick={onClose}
             >
               <div className="nd-hdr-svc-card-title nd-svc-card-title">{l.label}</div>
@@ -463,17 +452,18 @@ export default function Header() {
   return (
     <>
       <style>{`
-        /* ── 1. STICKY HEADER WRAPPER ── */
+        /* ── 1. STICKY HEADER WRAPPER (Constant geometry = zero layout reflow on scroll) ── */
         .nd-header-wrapper {
           position: sticky;
-          top: 14px;
+          top: 0;
           z-index: 99999 !important;
           width: 100%;
+          height: 76px;
           display: flex;
           justify-content: center;
           align-items: center;
           pointer-events: none;
-          padding: 0 16px;
+          padding: 0;
           box-sizing: border-box;
           font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
           border: none !important;
@@ -490,35 +480,87 @@ export default function Header() {
         .nd-frame-box {
           position: relative;
           width: 100%;
-          max-width: 1140px;
+          height: 100%;
           display: flex;
           flex-direction: column;
           align-items: center;
           pointer-events: none;
         }
 
-        /* ── 2. FLOATING PILL NAVBAR (Exact Layout from user's screenshot) ── */
+        /* ── 2. 120FPS GPU-COMPOSITED PILL TRANSFORM (Zero Layout Reflow, All Devices) ── */
         .nd-header-pill {
           pointer-events: auto;
           position: relative;
           display: flex;
           align-items: center;
-          justify-content: space-between;
+          justify-content: center;
           width: 100%;
-          height: 60px;
-          padding: 0 20px 0 24px;
-          border-radius: 9999px;
-          background: #FFFFFF;
-          border: 1px solid rgba(0, 0, 0, 0.05);
-          box-shadow: 0 4px 20px -2px rgba(10, 10, 46, 0.08), 0 1px 3px rgba(0,0,0,0.04);
-          transition: all 0.25s ease;
+          height: 100%;
+          transform: translate3d(0, 0, 0);
+          transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+          will-change: transform;
           box-sizing: border-box;
         }
         .nd-header-pill.is-scrolled {
-          box-shadow: 0 8px 30px rgba(10, 10, 46, 0.12), 0 1px 4px rgba(0,0,0,0.06);
+          transform: translate3d(0, 10px, 0);
         }
 
-        /* Brand Logo on Left */
+        .nd-bg-full {
+          position: absolute;
+          inset: 0;
+          background: #F4F6FA;
+          border-bottom: 1px solid rgba(15, 23, 42, 0.09);
+          box-shadow: 0 2px 8px rgba(10, 10, 46, 0.04);
+          opacity: 1;
+          transition: opacity 0.24s ease;
+          z-index: 0;
+          pointer-events: none;
+          will-change: opacity;
+        }
+        .nd-header-pill.is-scrolled .nd-bg-full {
+          opacity: 0;
+        }
+
+        .nd-bg-pill {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 50%;
+          width: min(1120px, calc(100% - 32px));
+          border-radius: 9999px;
+          background: rgba(244, 246, 250, 0.98);
+          border: 1px solid rgba(46, 41, 255, 0.14);
+          box-shadow:
+            0 12px 30px -4px rgba(10, 10, 46, 0.13),
+            0 2px 8px rgba(46, 41, 255, 0.06),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
+          opacity: 0;
+          transform: translate3d(-50%, 0, 0) scaleX(1.06);
+          transition:
+            opacity 0.28s ease,
+            transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+          z-index: 1;
+          pointer-events: none;
+          will-change: transform, opacity;
+        }
+        .nd-header-pill.is-scrolled .nd-bg-pill {
+          opacity: 1;
+          transform: translate3d(-50%, 0, 0) scaleX(1);
+        }
+
+        .nd-header-inner {
+          position: relative;
+          z-index: 2;
+          width: 100%;
+          max-width: 1360px;
+          height: 100%;
+          padding: 0 32px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+
+        /* Brand Logo on Left (Glides inward on scroll via GPU transform only) */
         .nd-brand {
           display: flex;
           align-items: center;
@@ -526,6 +568,12 @@ export default function Header() {
           text-decoration: none;
           flex-shrink: 0;
           cursor: pointer;
+          transform: translate3d(0, 0, 0);
+          transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+          will-change: transform;
+        }
+        .nd-header-pill.is-scrolled .nd-brand {
+          transform: translate3d(clamp(0px, calc((100vw - 1140px) / 2), 112px), 0, 0);
         }
         .nd-brand-title {
           font-size: 20px;
@@ -539,11 +587,11 @@ export default function Header() {
           font-weight: 700;
         }
 
-        /* Center Nav Group */
+        /* Center Nav Group (Zero layout change on scroll) */
         .nd-nav-group {
           display: flex;
           align-items: center;
-          gap: 4px;
+          gap: 6px;
           flex-shrink: 0;
           white-space: nowrap;
         }
@@ -561,7 +609,7 @@ export default function Header() {
           border: none;
           cursor: pointer;
           text-decoration: none;
-          transition: all 0.18s ease;
+          transition: color 0.18s ease, background-color 0.18s ease;
           font-family: inherit;
         }
         .nd-nav-btn:hover {
@@ -570,7 +618,18 @@ export default function Header() {
         }
         .nd-nav-btn.active {
           color: #2E29FF;
-          background: #EEF0FF;
+          background: #E5E8FF;
+        }
+
+        .nd-cta-wrap {
+          display: flex;
+          align-items: center;
+          transform: translate3d(0, 0, 0);
+          transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+          will-change: transform;
+        }
+        .nd-header-pill.is-scrolled .nd-cta-wrap {
+          transform: translate3d(calc(-1 * clamp(0px, calc((100vw - 1140px) / 2), 112px)), 0, 0);
         }
 
         /* Sparkle AI Studio Button */
@@ -622,12 +681,22 @@ export default function Header() {
         /* Hamburger button */
         .nd-hamburger-btn {
           display: none;
-          background: none;
-          border: none;
+          align-items: center;
+          justify-content: center;
+          width: 42px;
+          height: 42px;
+          background: #F4F5FF;
+          border: 1px solid rgba(46, 41, 255, 0.14);
           cursor: pointer;
           color: #0A0A2E;
-          padding: 6px;
-          border-radius: 8px;
+          padding: 0;
+          border-radius: 12px;
+          transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+        .nd-hamburger-btn:hover {
+          background: #EAEBFF;
+          border-color: rgba(46, 41, 255, 0.28);
+          color: #2E29FF;
         }
 
         /* ── 3. MEGA DROPDOWN POPUP WINDOW (Strictly Isolated & Uniform Across All Pages) ── */
@@ -644,7 +713,7 @@ export default function Header() {
 
         .nd-mega-popup-wrap {
           position: absolute;
-          top: 64px;
+          top: 80px;
           left: 0;
           right: 0;
           width: 100%;
@@ -656,6 +725,11 @@ export default function Header() {
           justify-content: center;
           animation: ndMenuFadeSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
           box-sizing: border-box;
+          transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nd-header-wrapper.is-scrolled .nd-mega-popup-wrap {
+          top: 88px;
         }
 
         /* Invisible hover bridge between floating pill (60px) and dropdown (64px) */
@@ -891,209 +965,209 @@ export default function Header() {
           margin: 0 !important;
         }
 
-        /* ── RIGHT SIDEBAR: FEATURED CASE STUDY & STATS (Shared) ── */
+        /* ── RIGHT SIDEBAR: KOLKATA SOFTWARE ENGINEERING SHOWCASE (Shared) ── */
         .nd-header-wrapper .nd-hdr-mega-sidebar,
         .nd-header-wrapper .nd-mega-sidebar {
-          width: 275px !important;
-          background: #FFFFFF !important;
-          border-left: 1px solid #EDF2F7 !important;
-          padding: 24px 20px !important;
+          width: 295px !important;
+          background: #F8FAFF !important;
+          border-left: 1px solid #E2E8F0 !important;
+          padding: 18px !important;
           display: flex !important;
           flex-direction: column !important;
-          gap: 15px !important;
+          gap: 12px !important;
           flex-shrink: 0 !important;
           margin: 0 !important;
           box-sizing: border-box !important;
         }
-        .nd-header-wrapper .nd-hdr-side-header,
-        .nd-header-wrapper .nd-side-header {
-          font-size: 10.5px !important;
-          font-weight: 800 !important;
-          color: #2E29FF !important;
-          text-transform: uppercase !important;
-          letter-spacing: 1.2px !important;
-          margin: 0 !important;
-        }
-        .nd-header-wrapper .nd-hdr-side-featured-card,
-        .nd-header-wrapper .nd-side-featured-card {
-          background: #FFFFFF !important;
-          border: 1px solid #EDF2F7 !important;
-          border-radius: 14px !important;
-          padding: 15px !important;
+        .nd-header-wrapper .nd-hdr-kolkata-card {
+          position: relative !important;
+          flex: 1 1 auto !important;
+          min-height: 360px !important;
+          border-radius: 18px !important;
+          overflow: hidden !important;
+          background: #0B0D2E !important;
           display: flex !important;
           flex-direction: column !important;
-          gap: 6px !important;
-          transition: all 0.2s ease !important;
-          text-decoration: none !important;
-          margin: 0 !important;
+          justify-content: space-between !important;
+          padding: 16px !important;
+          box-shadow: 0 14px 32px rgba(11, 13, 46, 0.22) !important;
+          border: 1px solid rgba(46, 41, 255, 0.28) !important;
           box-sizing: border-box !important;
         }
-        .nd-header-wrapper .nd-hdr-side-featured-card:hover,
-        .nd-header-wrapper .nd-side-featured-card:hover {
-          transform: translateY(-2px) !important;
-          border-color: rgba(46, 41, 255, 0.3) !important;
-          box-shadow: 0 8px 20px rgba(46, 41, 255, 0.08) !important;
+        .nd-header-wrapper .nd-hdr-kolkata-img {
+          position: absolute !important;
+          inset: 0 !important;
+          width: 100% !important;
+          height: 100% !important;
+          object-fit: cover !important;
+          object-position: center bottom !important;
+          z-index: 0 !important;
+          transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
         }
-        .nd-header-wrapper .nd-hdr-side-tag,
-        .nd-header-wrapper .nd-side-tag {
+        .nd-header-wrapper .nd-hdr-kolkata-card:hover .nd-hdr-kolkata-img {
+          transform: scale(1.04) !important;
+        }
+        .nd-header-wrapper .nd-hdr-kolkata-scrim {
+          position: absolute !important;
+          inset: 0 !important;
+          background: linear-gradient(
+            180deg,
+            rgba(11, 13, 46, 0.16) 0%,
+            rgba(11, 13, 46, 0.36) 44%,
+            rgba(9, 11, 40, 0.94) 84%,
+            rgba(9, 11, 40, 0.98) 100%
+          ) !important;
+          z-index: 1 !important;
+          pointer-events: none !important;
+        }
+        .nd-header-wrapper .nd-hdr-kolkata-top,
+        .nd-header-wrapper .nd-hdr-kolkata-bottom {
+          position: relative !important;
+          z-index: 2 !important;
+        }
+        .nd-header-wrapper .nd-hdr-kolkata-badge {
+          display: inline-flex !important;
+          align-items: center !important;
+          gap: 6px !important;
           font-size: 9.5px !important;
           font-weight: 800 !important;
-          color: #2E29FF !important;
-          background: #EEF0FF !important;
-          padding: 3px 9px !important;
+          letter-spacing: 0.9px !important;
+          text-transform: uppercase !important;
+          color: #FFFFFF !important;
+          background: rgba(11, 13, 46, 0.62) !important;
+          backdrop-filter: blur(8px) !important;
+          border: 1px solid rgba(255, 255, 255, 0.24) !important;
+          padding: 5px 10px !important;
           border-radius: 9999px !important;
-          align-self: flex-start !important;
-          text-transform: uppercase !important;
-          letter-spacing: 0.5px !important;
-          margin: 0 !important;
         }
-        .nd-header-wrapper .nd-hdr-side-card-title,
-        .nd-header-wrapper .nd-side-card-title {
-          font-size: 14px !important;
+        .nd-header-wrapper .nd-hdr-kolkata-badge::before {
+          content: '' !important;
+          width: 6px !important;
+          height: 6px !important;
+          border-radius: 50% !important;
+          background: #38BDF8 !important;
+          box-shadow: 0 0 8px #38BDF8 !important;
+        }
+        .nd-header-wrapper .nd-hdr-kolkata-title {
+          font-size: 16px !important;
           font-weight: 800 !important;
-          color: #0A0A2E !important;
-          line-height: 1.35 !important;
-          margin: 2px 0 0 0 !important;
+          color: #FFFFFF !important;
+          line-height: 1.25 !important;
+          margin: 0 0 6px 0 !important;
         }
-        .nd-header-wrapper .nd-hdr-side-card-metric,
-        .nd-header-wrapper .nd-side-card-metric {
-          font-size: 24px !important;
-          font-weight: 900 !important;
-          color: #00B882 !important;
-          margin: 2px 0 0 0 !important;
-          line-height: 1 !important;
-        }
-        .nd-header-wrapper .nd-hdr-side-card-metric span,
-        .nd-header-wrapper .nd-side-card-metric span {
-          font-size: 9px !important;
-          font-weight: 700 !important;
-          color: #64748B !important;
-          text-transform: uppercase !important;
-          display: block !important;
-          margin-top: 3px !important;
-        }
-        .nd-header-wrapper .nd-hdr-side-card-desc,
-        .nd-header-wrapper .nd-side-card-desc {
-          font-size: 11px !important;
-          color: #64748B !important;
-          line-height: 1.5 !important;
-          margin: 4px 0 0 0 !important;
-        }
-        .nd-header-wrapper .nd-hdr-side-card-link,
-        .nd-header-wrapper .nd-side-card-link {
+        .nd-header-wrapper .nd-hdr-kolkata-desc {
           font-size: 11.5px !important;
-          font-weight: 700 !important;
-          color: #2E29FF !important;
-          display: flex !important;
-          align-items: center !important;
-          gap: 4px !important;
-          margin-top: 4px !important;
-          text-decoration: none !important;
-        }
-        .nd-header-wrapper .nd-hdr-side-cta-box,
-        .nd-header-wrapper .nd-side-cta-box {
-          background: #2E29FF !important;
-          border-radius: 14px !important;
-          padding: 16px 14px !important;
-          color: #FFFFFF !important;
-          margin: 0 !important;
-          box-sizing: border-box !important;
-        }
-        .nd-header-wrapper .nd-hdr-side-cta-title,
-        .nd-header-wrapper .nd-side-cta-title {
-          font-size: 13px !important;
-          font-weight: 800 !important;
-          color: #FFFFFF !important;
-          margin: 0 0 5px 0 !important;
-          line-height: 1.3 !important;
-        }
-        .nd-header-wrapper .nd-hdr-side-cta-desc,
-        .nd-header-wrapper .nd-side-cta-desc {
-          font-size: 10.5px !important;
-          color: rgba(255, 255, 255, 0.85) !important;
-          line-height: 1.45 !important;
-          margin: 0 0 11px 0 !important;
+          line-height: 1.48 !important;
+          color: rgba(255, 255, 255, 0.84) !important;
+          margin: 0 0 14px 0 !important;
         }
         .nd-header-wrapper .nd-hdr-side-cta-btn,
         .nd-header-wrapper .nd-side-cta-btn {
           display: block !important;
           background: #FFFFFF !important;
           color: #2E29FF !important;
-          padding: 8px 12px !important;
+          padding: 10px 14px !important;
           border-radius: 9999px !important;
-          font-size: 11px !important;
+          font-size: 11.5px !important;
           font-weight: 700 !important;
           text-decoration: none !important;
           text-align: center !important;
-          transition: all 0.18s ease !important;
+          transition: transform 0.18s ease, background 0.18s ease !important;
           margin: 0 !important;
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22) !important;
         }
         .nd-header-wrapper .nd-hdr-side-cta-btn:hover,
         .nd-header-wrapper .nd-side-cta-btn:hover {
           background: #EEF0FF !important;
+          transform: translateY(-1px) !important;
         }
-        .nd-header-wrapper .nd-hdr-side-stats,
-        .nd-header-wrapper .nd-side-stats {
+        .nd-header-wrapper .nd-hdr-kolkata-footer-link {
           display: flex !important;
+          align-items: center !important;
           justify-content: space-between !important;
-          padding: 0 2px !important;
-          margin: 0 !important;
-          box-sizing: border-box !important;
-        }
-        .nd-header-wrapper .nd-hdr-side-stat-item,
-        .nd-header-wrapper .nd-side-stat-item {
-          text-align: center !important;
-        }
-        .nd-header-wrapper .nd-hdr-side-stat-num,
-        .nd-header-wrapper .nd-side-stat-num {
-          display: block !important;
-          font-size: 17px !important;
-          font-weight: 800 !important;
-          color: #2E29FF !important;
-          line-height: 1.2 !important;
-        }
-        .nd-header-wrapper .nd-hdr-side-stat-lbl,
-        .nd-header-wrapper .nd-side-stat-lbl {
-          display: block !important;
-          font-size: 8.5px !important;
-          color: #64748B !important;
+          padding: 11px 14px !important;
+          border-radius: 12px !important;
+          background: #FFFFFF !important;
+          border: 1px solid #E2E8F0 !important;
+          font-size: 12px !important;
           font-weight: 700 !important;
-          text-transform: uppercase !important;
-          letter-spacing: 0.3px !important;
-          margin-top: 2px !important;
+          color: #0A0A2E !important;
+          text-decoration: none !important;
+          transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease !important;
+        }
+        .nd-header-wrapper .nd-hdr-kolkata-footer-link:hover {
+          border-color: rgba(46, 41, 255, 0.35) !important;
+          color: #2E29FF !important;
+          transform: translateY(-1px) !important;
         }
 
         /* ── 4. RESPONSIVE BREAKPOINTS (Tablets & Mobile) ── */
-        @media (max-width: 1024px) {
-          .nd-nav-group,
+        @media (max-width: 1180px) and (min-width: 1025px) {
+          .nd-header-inner {
+            padding: 0 22px !important;
+          }
+          .nd-nav-group {
+            gap: 2px !important;
+          }
+          .nd-nav-btn {
+            padding: 7px 10px !important;
+            font-size: 13.5px !important;
+          }
           .nd-cta-btn {
+            padding: 9px 16px !important;
+            font-size: 13.5px !important;
+          }
+        }
+        @media (max-width: 1024px) {
+          .nd-nav-group {
             display: none !important;
+          }
+          .nd-cta-wrap {
+            gap: 10px !important;
+          }
+          .nd-cta-btn {
+            padding: 8px 14px !important;
+            font-size: 13px !important;
           }
           .nd-hamburger-btn {
             display: flex !important;
           }
           .nd-header-wrapper {
-            top: 0 !important;
-            padding: 8px 16px !important;
-            background: rgba(255, 255, 255, 0.94) !important;
-            backdrop-filter: blur(12px) !important;
-            -webkit-backdrop-filter: blur(12px) !important;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
-            pointer-events: auto !important;
+            height: 70px !important;
           }
-          .nd-frame-box {
+          .nd-header-pill.is-scrolled {
+            transform: translate3d(0, 8px, 0) !important;
+          }
+          .nd-bg-pill {
+            width: calc(100% - 20px) !important;
+            height: 54px !important;
+            border-radius: 16px !important;
+          }
+          .nd-header-inner {
             max-width: 100% !important;
+            padding: 0 18px !important;
           }
-          .nd-header-pill {
-            height: 48px !important;
-            padding: 0 4px !important;
-            border-radius: 0 !important;
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
+          .nd-header-pill.is-scrolled .nd-brand,
+          .nd-header-pill.is-scrolled .nd-cta-wrap {
+            transform: translate3d(0, 0, 0) !important;
           }
           .nd-mega-popup-wrap {
             display: none !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .nd-header-wrapper {
+            height: 66px !important;
+          }
+          .nd-cta-btn {
+            display: none !important;
+          }
+          .nd-header-inner {
+            padding: 0 14px !important;
+          }
+          .nd-bg-pill {
+            width: calc(100% - 16px) !important;
+            height: 52px !important;
           }
         }
 
@@ -1423,97 +1497,101 @@ export default function Header() {
       `}</style>
 
       {/* ── HEADER CONTAINER ── */}
-      <header className="nd-header-wrapper" ref={headerRef}>
+      <header className={`nd-header-wrapper ${isScrolled ? 'is-scrolled' : ''}`} ref={headerRef}>
         <div className="nd-frame-box" onMouseLeave={handleMouseLeave}>
-          
-          {/* FLOATING PILL BAR (Matches user's attached screenshot) */}
+
+          {/* FULL-WIDTH BAR -> FLOATING PILL ON SCROLL */}
           <div className={`nd-header-pill ${isScrolled ? 'is-scrolled' : ''}`}>
-            
-            {/* 1. Left: Brand Logo */}
-            <Link to="/" className="nd-brand" onClick={closeDropdown} aria-label="NovaDesk Homepage">
-              <LogoIcon />
-              <div className="nd-brand-title">
-                NOVA<span>DESK</span>
-              </div>
-            </Link>
+            <div className="nd-bg-full" aria-hidden="true" />
+            <div className="nd-bg-pill" aria-hidden="true" />
+            <div className="nd-header-inner">
 
-            {/* 2. Center: Nav Links */}
-            <nav className="nd-nav-group" aria-label="Primary Navigation">
-              {/* Highlight Item: FORGE AI Showcase */}
-              <Link 
-                to="/forge-ai" 
-                className="nd-nav-btn nd-sparkle-btn"
-                onMouseEnter={closeDropdown}
-              >
-                <SparklesIcon />
-                <span>FORGE AI</span>
+              {/* 1. Left: Brand Logo */}
+              <Link to="/" className="nd-brand" onClick={closeDropdown} aria-label="NovaDesk Homepage">
+                <LogoIcon />
+                <div className="nd-brand-title">
+                  NOVA<span>DESK</span>
+                </div>
               </Link>
 
-              {/* Dropdown: Services */}
-              <div 
-                onMouseEnter={() => handleMouseEnter('services')}
-                onMouseLeave={handleMouseLeave}
-              >
-                <button 
-                  type="button"
-                  className={`nd-nav-btn ${openMenu === 'services' ? 'active' : ''}`}
-                  onClick={() => toggleDropdown('services')}
-                  aria-expanded={openMenu === 'services'}
+              {/* 2. Center: Nav Links */}
+              <nav className="nd-nav-group" aria-label="Primary Navigation">
+                {/* Highlight Item: FORGE AI Showcase */}
+                <Link
+                  to="/forge-ai"
+                  className="nd-nav-btn nd-sparkle-btn"
+                  onMouseEnter={closeDropdown}
                 >
-                  <span>Services</span>
-                  <CaretIcon isOpen={openMenu === 'services'} />
+                  <SparklesIcon />
+                  <span>FORGE AI</span>
+                </Link>
+
+                {/* Dropdown: Services */}
+                <div
+                  onMouseEnter={() => handleMouseEnter('services')}
+                  onMouseLeave={handleMouseLeave}
+                >
+                  <button
+                    type="button"
+                    className={`nd-nav-btn ${openMenu === 'services' ? 'active' : ''}`}
+                    onClick={() => toggleDropdown('services')}
+                    aria-expanded={openMenu === 'services'}
+                  >
+                    <span>Services</span>
+                    <CaretIcon isOpen={openMenu === 'services'} />
+                  </button>
+                </div>
+
+                {/* Dropdown: Industries */}
+                <div
+                  onMouseEnter={() => handleMouseEnter('industries')}
+                  onMouseLeave={handleMouseLeave}
+                >
+                  <button
+                    type="button"
+                    className={`nd-nav-btn ${openMenu === 'industries' ? 'active' : ''}`}
+                    onClick={() => toggleDropdown('industries')}
+                    aria-expanded={openMenu === 'industries'}
+                  >
+                    <span>Industries</span>
+                    <CaretIcon isOpen={openMenu === 'industries'} />
+                  </button>
+                </div>
+
+                {/* Direct Links */}
+                <Link to="/case-studies" className="nd-nav-btn" onMouseEnter={closeDropdown}>
+                  Products
+                </Link>
+                <Link to="/about-us" className="nd-nav-btn" onMouseEnter={closeDropdown}>
+                  About Us
+                </Link>
+                <Link to="/blog" className="nd-nav-btn" onMouseEnter={closeDropdown}>
+                  Blogs
+                </Link>
+              </nav>
+
+              {/* 3. Right: CTA Button */}
+              <div className="nd-cta-wrap">
+                <Link to="/contact-us" className="nd-cta-btn" onClick={closeDropdown}>
+                  Book a Call
+                  <ArrowUpRight />
+                </Link>
+
+                <button
+                  type="button"
+                  className="nd-hamburger-btn"
+                  onClick={() => setMobileOpen(true)}
+                  aria-label="Open mobile navigation"
+                >
+                  <MenuIcon />
                 </button>
               </div>
-
-              {/* Dropdown: Industries */}
-              <div 
-                onMouseEnter={() => handleMouseEnter('industries')}
-                onMouseLeave={handleMouseLeave}
-              >
-                <button 
-                  type="button"
-                  className={`nd-nav-btn ${openMenu === 'industries' ? 'active' : ''}`}
-                  onClick={() => toggleDropdown('industries')}
-                  aria-expanded={openMenu === 'industries'}
-                >
-                  <span>Industries</span>
-                  <CaretIcon isOpen={openMenu === 'industries'} />
-                </button>
-              </div>
-
-              {/* Direct Links */}
-              <Link to="/case-studies" className="nd-nav-btn" onMouseEnter={closeDropdown}>
-                Products
-              </Link>
-              <Link to="/about-us" className="nd-nav-btn" onMouseEnter={closeDropdown}>
-                About Us
-              </Link>
-              <Link to="/blog" className="nd-nav-btn" onMouseEnter={closeDropdown}>
-                Blogs
-              </Link>
-            </nav>
-
-            {/* 3. Right: CTA Button */}
-            <div style={{ display: 'flex', alignItems: 'center' }}>
-              <Link to="/contact-us" className="nd-cta-btn" onClick={closeDropdown}>
-                Book a Call
-                <ArrowUpRight />
-              </Link>
-
-              <button 
-                type="button"
-                className="nd-hamburger-btn"
-                onClick={() => setMobileOpen(true)}
-                aria-label="Open mobile navigation"
-              >
-                <MenuIcon />
-              </button>
             </div>
           </div>
 
           {/* ── 3. MEGA DROPDOWN POPUP WINDOW (2px Blue Border + 3-Section Layout) ── */}
           {openMenu && (
-            <div 
+            <div
               className="nd-mega-popup-wrap"
               onMouseEnter={() => {
                 if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -1528,8 +1606,8 @@ export default function Header() {
 
         {/* ── 4. MOBILE NAVIGATION DRAWER (Matches User's Reference Images 1 & 2) ── */}
         {mobileOpen && typeof document !== 'undefined' && createPortal(
-          <div 
-            className="aae-mobile-drawer" 
+          <div
+            className="aae-mobile-drawer"
             onClick={() => setMobileOpen(false)}
             role="dialog"
             aria-modal="true"
@@ -1544,7 +1622,7 @@ export default function Header() {
                     NOVA<span>DESK</span>
                   </div>
                 </Link>
-                <button 
+                <button
                   className="aae-drawer-close-btn"
                   onClick={() => setMobileOpen(false)}
                   aria-label="Close menu"
@@ -1557,8 +1635,8 @@ export default function Header() {
               {/* Drawer Scrollable Content */}
               <div className="aae-drawer-body">
                 {/* 1. Highlight FORGE AI Showcase */}
-                <Link 
-                  to="/forge-ai" 
+                <Link
+                  to="/forge-ai"
                   className="aae-drawer-ai-card"
                   onClick={() => setMobileOpen(false)}
                 >
@@ -1573,7 +1651,7 @@ export default function Header() {
 
                 {/* 2. Services Accordion with Category Groups (Matches Image 1) */}
                 <div>
-                  <button 
+                  <button
                     type="button"
                     className="aae-drawer-section-btn"
                     onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
@@ -1589,7 +1667,7 @@ export default function Header() {
                         const isCatOpen = mobileActiveCategory === cat.id;
                         return (
                           <div key={cat.id} className={`aae-drawer-cat-group ${isCatOpen ? 'active' : ''}`}>
-                            <button 
+                            <button
                               type="button"
                               className={`aae-drawer-cat-btn ${isCatOpen ? 'open' : ''}`}
                               onClick={() => setMobileActiveCategory(isCatOpen ? null : cat.id)}
@@ -1630,7 +1708,7 @@ export default function Header() {
 
                 {/* 3. Industries Accordion with 2-Column Grid (Matches Image 2) */}
                 <div>
-                  <button 
+                  <button
                     type="button"
                     className="aae-drawer-section-btn"
                     onClick={() => setMobileIndustriesOpen(!mobileIndustriesOpen)}
@@ -1660,8 +1738,8 @@ export default function Header() {
                 </div>
 
                 {/* 4. Direct Links (Matches Image 2: Case Studies, About Us) */}
-                <Link 
-                  to="/case-studies" 
+                <Link
+                  to="/case-studies"
                   className="aae-drawer-nav-item"
                   onClick={() => setMobileOpen(false)}
                 >
@@ -1669,8 +1747,8 @@ export default function Header() {
                   <ArrowRight />
                 </Link>
 
-                <Link 
-                  to="/about-us" 
+                <Link
+                  to="/about-us"
                   className="aae-drawer-nav-item"
                   onClick={() => setMobileOpen(false)}
                 >
@@ -1678,8 +1756,8 @@ export default function Header() {
                   <ArrowRight />
                 </Link>
 
-                <Link 
-                  to="/blog" 
+                <Link
+                  to="/blog"
                   className="aae-drawer-nav-item"
                   onClick={() => setMobileOpen(false)}
                 >
@@ -1690,8 +1768,8 @@ export default function Header() {
 
               {/* Pinned Bottom CTA */}
               <div className="aae-drawer-footer">
-                <Link 
-                  to="/contact-us" 
+                <Link
+                  to="/contact-us"
                   className="aae-drawer-cta"
                   onClick={() => setMobileOpen(false)}
                 >

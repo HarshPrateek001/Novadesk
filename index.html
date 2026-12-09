@@ -1,288 +1,270 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#2E29FF" />
-    <title>NovaDesk | Computer Software Developers, Mobile Application & ERP Development</title>
 
-    <!-- Intelligent Deferred Analytics, Tag Manager & LiveChat (Zero Main Thread Blocking) -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#2E29FF" />
+  <title>NovaDesk | Software Development Agency in Kolkata — Websites, Apps &amp; AI</title>
 
-      // Prepare LiveChat async config early so LiveChatWidget queue is ready without blocking initial paint
-      window.__lc = window.__lc || {};
-      window.__lc.organizationId = "ac04db08-da41-489c-bc33-90a7111dc2c2";
-      window.__lc.integration_name = "manual_onboarding";
-      window.__lc.product_name = "text";
-      window.__lc.asyncInit = true;
+  <!-- Intelligent Deferred Analytics, Tag Manager & LiveChat (Zero Main Thread Blocking) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
 
-      function initThirdPartyTracking() {
-        if (window._trackingInitialized) return;
-        window._trackingInitialized = true;
+    // Prepare LiveChat async config early so LiveChatWidget queue is ready without blocking initial paint
+    window.__lc = window.__lc || {};
+    window.__lc.organizationId = "ac04db08-da41-489c-bc33-90a7111dc2c2";
+    window.__lc.integration_name = "manual_onboarding";
+    window.__lc.product_name = "text";
+    window.__lc.asyncInit = true;
 
-        // Google Tag Manager
-        var gtm = document.createElement('script');
-        gtm.async = true;
-        gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MQTQM4NS';
-        document.head.appendChild(gtm);
+    function initThirdPartyTracking() {
+      if (window._trackingInitialized) return;
+      window._trackingInitialized = true;
 
-        // Google Analytics (GA4)
-        var ga = document.createElement('script');
-        ga.async = true;
-        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-2NLQ6QRW4C';
-        document.head.appendChild(ga);
-        gtag("config", "G-2NLQ6QRW4C");
+      // Google Tag Manager
+      var gtm = document.createElement('script');
+      gtm.async = true;
+      gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MQTQM4NS';
+      document.head.appendChild(gtm);
 
-        // Text.com / LiveChat Widget - initialize on interaction or idle
-        if (window.LiveChatWidget && typeof window.LiveChatWidget.init === 'function') {
-          window.LiveChatWidget.init();
-          try {
-            window.LiveChatWidget.call('hide_greeting');
-          } catch(e) {}
-        }
+      // Google Analytics (GA4)
+      var ga = document.createElement('script');
+      ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-2NLQ6QRW4C';
+      document.head.appendChild(ga);
+      gtag("config", "G-2NLQ6QRW4C");
+
+      // Text.com / LiveChat Widget - initialize on interaction or idle
+      if (window.LiveChatWidget && typeof window.LiveChatWidget.init === 'function') {
+        window.LiveChatWidget.init();
+        try {
+          window.LiveChatWidget.call('hide_greeting');
+        } catch (e) { }
       }
+    }
 
-      var userEvents = ['scroll', 'pointerdown', 'touchstart', 'keydown'];
-      function onFirstUserInteraction() {
-        initThirdPartyTracking();
-        userEvents.forEach(function(evt) {
-          window.removeEventListener(evt, onFirstUserInteraction);
-        });
-      }
-      userEvents.forEach(function(evt) {
-        window.addEventListener(evt, onFirstUserInteraction, { passive: true, once: true });
+    var userEvents = ['scroll', 'pointerdown', 'touchstart', 'keydown'];
+    function onFirstUserInteraction() {
+      initThirdPartyTracking();
+      userEvents.forEach(function (evt) {
+        window.removeEventListener(evt, onFirstUserInteraction);
       });
+    }
+    userEvents.forEach(function (evt) {
+      window.addEventListener(evt, onFirstUserInteraction, { passive: true, once: true });
+    });
+
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(initThirdPartyTracking, { timeout: 4000 });
+    } else {
+      setTimeout(initThirdPartyTracking, 4000);
+    }
+  </script>
+
+  <!-- SEO Meta Tags -->
+  <meta name="author" content="Harsh Prateek" />
+  <meta name="description"
+    content="Top software development agency in Kolkata serving West Bengal, Bihar, Odisha & UP. Custom websites, AI apps, SaaS & ERP with 100% code ownership. Book a call." />
+  <meta name="keywords"
+    content="Software Development Agency in Kolkata, Custom Software Development Company Kolkata, Web Development Agency Kolkata, AI Software Development Kolkata, Mobile App Development Agency Kolkata, SaaS & ERP Developers Kolkata, Software Company in West Bengal, Software Development Company Bihar, Web & App Development Odisha, Software Development Agency Uttar Pradesh, Hire Software Developers Kolkata, NovaDesk Kolkata" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+  <!-- Thumbnail Links for Google Search Snippets -->
+  <link rel="image_src" href="https://www.novadesk.site/hero-my-image.webp" />
+  <meta name="thumbnail" content="https://www.novadesk.site/hero-my-image.webp" />
+
+  <!-- Open Graph (For Social Media & Search Thumbnails) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.novadesk.site/" />
+  <meta property="og:title" content="NovaDesk | Computer Software Developers, Mobile Application & ERP Development" />
+  <meta property="og:description"
+    content="Partner with NovaDesk for top-tier custom software development, mobile application developers, ecommerce website development services, ERP & CRM software." />
+  <meta property="og:image" content="https://www.novadesk.site/hero-my-image.webp" />
+
+  <!-- Twitter / X Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NovaDesk | Computer Software Developers, Mobile Application & ERP Development" />
+  <meta name="twitter:description"
+    content="Partner with NovaDesk for top-tier custom software development, mobile application developers, ecommerce website development services, ERP & CRM software." />
+  <meta name="twitter:image" content="https://www.novadesk.site/hero-my-image.webp" />
+
+  <!-- High-Performance Typography & Resource Hints: Preconnect, DNS-Prefetch & Non-Blocking Font Load -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="dns-prefetch" href="https://cdn.livechatinc.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  </noscript>
+
+  <!-- Unused hero image preload commented out (Hero now renders lightweight CSS + deferred Three.js) -->
+  <!-- <link rel="preload" as="image" href="/novadesk_team_5_members_hero.webp" fetchpriority="high" type="image/webp"> -->
+
+  <!-- Deferred Non-Critical Stylesheets -->
+  <link rel="stylesheet" href="/css/fintech-style.css" media="print" onload="this.media='all'">
+  <link rel="preload" as="style" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="/css/style.css">
+  </noscript>
+
+  <!-- AI Agentic Browsing & WebMCP Protocol Discovery Links -->
+  <link rel="model-context" type="text/markdown" href="/llms.txt" />
+  <link rel="llms-txt" type="text/markdown" href="/llms.txt" />
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Machine-Readable Context" />
+  <link rel="agent-context" type="text/plain" href="/llms.txt" />
+  <link rel="ai-model-context" type="text/plain" href="/llms.txt" />
+  <link rel="webmcp" type="application/json" href="/.well-known/webmcp.json" />
+  <link rel="mcp" type="application/json" href="/.well-known/mcp.json" />
+
+  <script>
+    /* WebMCP (Web Model Context Protocol) Imperative & Polyfill Engine for AI Agents */
+    (function () {
+      const webMcpTools = [
+        {
+          name: "request_project_quote",
+          description: "Submit project specifications to calculate timeline and cost quote for custom web, mobile, AI or ERP/CRM development.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              name: { type: "string", description: "Contact person or company name" },
+              email: { type: "string", format: "email", description: "Contact email address" },
+              service: { type: "string", description: "Requested service category" },
+              budget: { type: "string", description: "Target project budget" },
+              details: { type: "string", description: "Project scope and specifications" }
+            },
+            required: ["email", "service"]
+          },
+          execute: async function (args) {
+            window.location.href = "/get-a-free-quote";
+            return { status: "redirected", url: "/get-a-free-quote", args: args };
+          }
+        },
+        {
+          name: "schedule_consultation",
+          description: "Book an engineering architecture and strategy consultation with NovaDesk specialists.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              name: { type: "string", description: "Contact person name" },
+              email: { type: "string", format: "email", description: "Contact email" },
+              notes: { type: "string", description: "Inquiry or consultation details" }
+            },
+            required: ["email"]
+          },
+          execute: async function (args) {
+            window.location.href = "/contact-us";
+            return { status: "redirected", url: "/contact-us", args: args };
+          }
+        },
+        {
+          name: "read_llm_documentation",
+          description: "Retrieve comprehensive Markdown documentation of NovaDesk services, tech stack, and case studies.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              fullContext: { type: "boolean", description: "Whether to return full deep documentation" }
+            }
+          },
+          execute: async function (args) {
+            const target = (args && args.fullContext) ? "/llms-full.txt" : "/llms.txt";
+            const res = await fetch(target);
+            return { content: await res.text() };
+          }
+        }
+      ];
+
+      async function initWebMcp() {
+        const mc = (typeof navigator !== 'undefined' && navigator.modelContext) ||
+          (typeof document !== 'undefined' && document.modelContext);
+        if (mc && typeof mc.registerTool === 'function') {
+          for (const tool of webMcpTools) {
+            try {
+              await mc.registerTool(tool);
+            } catch (e) { }
+          }
+        }
+        window.__MODEL_CONTEXT__ = {
+          name: "NovaDesk AI & Engineering Platform",
+          description: "Premier AI, mobile, web, and custom ERP/CRM engineering agency.",
+          llmsTxt: "/llms.txt",
+          tools: webMcpTools
+        };
+      }
 
       if ('requestIdleCallback' in window) {
-        requestIdleCallback(initThirdPartyTracking, { timeout: 4000 });
+        window.requestIdleCallback(initWebMcp, { timeout: 3500 });
+      } else if (document.readyState === 'complete') {
+        initWebMcp();
       } else {
-        setTimeout(initThirdPartyTracking, 4000);
+        window.addEventListener('load', initWebMcp, { once: true });
       }
-    </script>
+    })();
+  </script>
+</head>
 
-    <!-- SEO Meta Tags -->
-    <meta name="author" content="Harsh Prateek" />
-    <meta
-      name="description"
-      content="NovaDesk is India's premier computer software development company specializing in mobile application developers, internet website developers, ecommerce website development services, ERP & CRM software solutions across India."
-    />
-    <meta
-      name="keywords"
-      content="Custom Software Development Company Kolkata, Bespoke Software Engineering Kolkata, AI Software Development Agency Kolkata, Web Application Development Company Kolkata, B2B SaaS Product Engineering Kolkata, Mobile App Development Agency Kolkata, Next.js React Developers Kolkata, Agentic AI Workflows Kolkata, ERP CRM Software Development Kolkata, Best Software Development Company in Kolkata, Top AI Development Agency Kolkata India, Hire Software Developers Kolkata, Custom Software Development Company India, Agentic AI Workflows India, NovaDesk Kolkata, NovaDesk Harsh Prateek, Software development company West Bengal, AI software agency Bangalore / Mumbai / Delhi, Enterprise software development India"
-    />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<body>
+  <!-- Declarative WebMCP Tools for AI Agent Browsing & Automation -->
+  <div id="webmcp-declarative-tools"
+    style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
+    <form toolname="request_project_quote"
+      tooldescription="Submit project specifications to calculate timeline and cost quote." action="/get-a-free-quote"
+      method="GET" aria-label="Request Project Quote Tool">
+      <input type="text" name="name" placeholder="Contact Name" aria-label="Contact Name" />
+      <input type="email" name="email" placeholder="Contact Email" required aria-label="Contact Email" />
+      <input type="text" name="service" placeholder="Service Needed" required aria-label="Service Needed" />
+      <button type="submit">Submit Quote Request</button>
+    </form>
+    <form toolname="schedule_consultation"
+      tooldescription="Book an engineering architecture and strategy consultation with NovaDesk specialists."
+      action="/contact-us" method="GET" aria-label="Schedule Consultation Tool">
+      <input type="email" name="email" placeholder="Contact Email" required aria-label="Contact Email" />
+      <button type="submit">Schedule Call</button>
+    </form>
+  </div>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MQTQM4NS" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
 
-    <!-- Thumbnail Links for Google Search Snippets -->
-    <link rel="image_src" href="https://www.novadesk.site/hero-my-image.webp" />
-    <meta name="thumbnail" content="https://www.novadesk.site/hero-my-image.webp" />
+  <!-- Start of Text (www.text.com) code - Deferred to Zero-Blocking User Interaction/Idle Queue -->
+  <script>
+    ; (function (n, t, c) { function i(n) { return e._h ? e._h.apply(null, n) : e._q.push(n) } var e = { _q: [], _h: null, _v: "2.0", on: function () { i(["on", c.call(arguments)]) }, once: function () { i(["once", c.call(arguments)]) }, off: function () { i(["off", c.call(arguments)]) }, get: function () { if (!e._h) throw new Error("[LiveChatWidget] You can't use getters before load."); return i(["get", c.call(arguments)]) }, call: function () { i(["call", c.call(arguments)]) }, init: function () { var n = t.createElement("script"); n.async = !0, n.type = "text/javascript", n.src = "https://cdn.livechatinc.com/tracking.js", t.head.appendChild(n) } }; !n.__lc.asyncInit && e.init(), n.LiveChatWidget = n.LiveChatWidget || e; if (window._trackingInitialized && e.init) { e.init(); } }(window, document, [].slice))
+    // Automatically hide mobile greeting sneak peek banner so it never covers screen content
+    if (window.LiveChatWidget) {
+      window.LiveChatWidget.on('ready', function () {
+        try { window.LiveChatWidget.call('hide_greeting'); } catch (e) { }
+      });
+      window.LiveChatWidget.on('new_event', function (evt) {
+        try { if (evt && (evt.greeting || evt.type === 'greeting')) window.LiveChatWidget.call('hide_greeting'); } catch (e) { }
+      });
+    }
+  </script>
+  <noscript><a href="https://www.text.com/chat-with-ai-agent/ac04db08-da41-489c-bc33-90a7111dc2c2/" rel="nofollow">Chat
+      with AI Agent</a>, powered by <a href="https://www.text.com/" rel="noopener nofollow"
+      target="_blank">Text</a></noscript>
+  <!-- End of Text code -->
+</body>
 
-    <!-- Open Graph (For Social Media & Search Thumbnails) -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.novadesk.site/" />
-    <meta
-      property="og:title"
-      content="NovaDesk | Computer Software Developers, Mobile Application & ERP Development"
-    />
-    <meta
-      property="og:description"
-      content="Partner with NovaDesk for top-tier custom software development, mobile application developers, ecommerce website development services, ERP & CRM software."
-    />
-    <meta
-      property="og:image"
-      content="https://www.novadesk.site/hero-my-image.webp"
-    />
-
-    <!-- Twitter / X Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="NovaDesk | Computer Software Developers, Mobile Application & ERP Development"
-    />
-    <meta
-      name="twitter:description"
-      content="Partner with NovaDesk for top-tier custom software development, mobile application developers, ecommerce website development services, ERP & CRM software."
-    />
-    <meta
-      name="twitter:image"
-      content="https://www.novadesk.site/hero-my-image.webp"
-    />
-
-    <!-- High-Performance Typography & Resource Hints: Preconnect, DNS-Prefetch & Non-Blocking Font Load -->
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-    <link rel="dns-prefetch" href="https://cdn.livechatinc.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-    </noscript>
-
-    <!-- Preload Critical LCP Hero Image and Core Stylesheet -->
-    <link rel="preload" as="image" href="/novadesk_team_5_members_hero.webp" fetchpriority="high" type="image/webp">
-    <link rel="preload" as="style" href="/css/navigation.css">
-    <link rel="stylesheet" href="/css/navigation.css">
-
-    <!-- Deferred Non-Critical Stylesheets -->
-    <link rel="stylesheet" href="/css/fintech-style.css" media="print" onload="this.media='all'">
-    <link rel="preload" as="style" href="/css/style.css">
-    <link rel="stylesheet" href="/css/style.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="/css/style.css"></noscript>
-
-    <!-- AI Agentic Browsing & WebMCP Protocol Discovery Links -->
-    <link rel="model-context" type="text/markdown" href="/llms.txt" />
-    <link rel="llms-txt" type="text/markdown" href="/llms.txt" />
-    <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Machine-Readable Context" />
-    <link rel="agent-context" type="text/plain" href="/llms.txt" />
-    <link rel="ai-model-context" type="text/plain" href="/llms.txt" />
-    <link rel="webmcp" type="application/json" href="/.well-known/webmcp.json" />
-    <link rel="mcp" type="application/json" href="/.well-known/mcp.json" />
-
-    <script>
-      /* WebMCP (Web Model Context Protocol) Imperative & Polyfill Engine for AI Agents */
-      (function() {
-        const webMcpTools = [
-          {
-            name: "request_project_quote",
-            description: "Submit project specifications to calculate timeline and cost quote for custom web, mobile, AI or ERP/CRM development.",
-            inputSchema: {
-              type: "object",
-              properties: {
-                name: { type: "string", description: "Contact person or company name" },
-                email: { type: "string", format: "email", description: "Contact email address" },
-                service: { type: "string", description: "Requested service category" },
-                budget: { type: "string", description: "Target project budget" },
-                details: { type: "string", description: "Project scope and specifications" }
-              },
-              required: ["email", "service"]
-            },
-            execute: async function(args) {
-              window.location.href = "/get-a-free-quote";
-              return { status: "redirected", url: "/get-a-free-quote", args: args };
-            }
-          },
-          {
-            name: "schedule_consultation",
-            description: "Book an engineering architecture and strategy consultation with NovaDesk specialists.",
-            inputSchema: {
-              type: "object",
-              properties: {
-                name: { type: "string", description: "Contact person name" },
-                email: { type: "string", format: "email", description: "Contact email" },
-                notes: { type: "string", description: "Inquiry or consultation details" }
-              },
-              required: ["email"]
-            },
-            execute: async function(args) {
-              window.location.href = "/contact-us";
-              return { status: "redirected", url: "/contact-us", args: args };
-            }
-          },
-          {
-            name: "read_llm_documentation",
-            description: "Retrieve comprehensive Markdown documentation of NovaDesk services, tech stack, and case studies.",
-            inputSchema: {
-              type: "object",
-              properties: {
-                fullContext: { type: "boolean", description: "Whether to return full deep documentation" }
-              }
-            },
-            execute: async function(args) {
-              const target = (args && args.fullContext) ? "/llms-full.txt" : "/llms.txt";
-              const res = await fetch(target);
-              return { content: await res.text() };
-            }
-          }
-        ];
-
-        async function initWebMcp() {
-          const mc = (typeof navigator !== 'undefined' && navigator.modelContext) || 
-                     (typeof document !== 'undefined' && document.modelContext);
-          if (mc && typeof mc.registerTool === 'function') {
-            for (const tool of webMcpTools) {
-              try {
-                await mc.registerTool(tool);
-              } catch (e) {}
-            }
-          }
-          window.__MODEL_CONTEXT__ = {
-            name: "NovaDesk AI & Engineering Platform",
-            description: "Premier AI, mobile, web, and custom ERP/CRM engineering agency.",
-            llmsTxt: "/llms.txt",
-            tools: webMcpTools
-          };
-        }
-
-        if ('requestIdleCallback' in window) {
-          window.requestIdleCallback(initWebMcp, { timeout: 3500 });
-        } else if (document.readyState === 'complete') {
-          initWebMcp();
-        } else {
-          window.addEventListener('load', initWebMcp, { once: true });
-        }
-      })();
-    </script>
-  </head>
-  <body>
-    <!-- Declarative WebMCP Tools for AI Agent Browsing & Automation -->
-    <div id="webmcp-declarative-tools" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
-      <form 
-        toolname="request_project_quote" 
-        tooldescription="Submit project specifications to calculate timeline and cost quote." 
-        action="/get-a-free-quote" 
-        method="GET"
-        aria-label="Request Project Quote Tool"
-      >
-        <input type="text" name="name" placeholder="Contact Name" aria-label="Contact Name" />
-        <input type="email" name="email" placeholder="Contact Email" required aria-label="Contact Email" />
-        <input type="text" name="service" placeholder="Service Needed" required aria-label="Service Needed" />
-        <button type="submit">Submit Quote Request</button>
-      </form>
-      <form 
-        toolname="schedule_consultation" 
-        tooldescription="Book an engineering architecture and strategy consultation with NovaDesk specialists." 
-        action="/contact-us" 
-        method="GET"
-        aria-label="Schedule Consultation Tool"
-      >
-        <input type="email" name="email" placeholder="Contact Email" required aria-label="Contact Email" />
-        <button type="submit">Schedule Call</button>
-      </form>
-    </div>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MQTQM4NS"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-
-    <!-- Start of Text (www.text.com) code - Deferred to Zero-Blocking User Interaction/Idle Queue -->
-    <script>
-        ;(function(n,t,c){function i(n){return e._h?e._h.apply(null,n):e._q.push(n)}var e={_q:[],_h:null,_v:"2.0",on:function(){i(["on",c.call(arguments)])},once:function(){i(["once",c.call(arguments)])},off:function(){i(["off",c.call(arguments)])},get:function(){if(!e._h)throw new Error("[LiveChatWidget] You can't use getters before load.");return i(["get",c.call(arguments)])},call:function(){i(["call",c.call(arguments)])},init:function(){var n=t.createElement("script");n.async=!0,n.type="text/javascript",n.src="https://cdn.livechatinc.com/tracking.js",t.head.appendChild(n)}};!n.__lc.asyncInit&&e.init(),n.LiveChatWidget=n.LiveChatWidget||e;if(window._trackingInitialized&&e.init){e.init();}}(window,document,[].slice))
-        // Automatically hide mobile greeting sneak peek banner so it never covers screen content
-        if (window.LiveChatWidget) {
-          window.LiveChatWidget.on('ready', function() {
-            try { window.LiveChatWidget.call('hide_greeting'); } catch(e) {}
-          });
-          window.LiveChatWidget.on('new_event', function(evt) {
-            try { if (evt && (evt.greeting || evt.type === 'greeting')) window.LiveChatWidget.call('hide_greeting'); } catch(e) {}
-          });
-        }
-    </script>
-    <noscript><a href="https://www.text.com/chat-with-ai-agent/ac04db08-da41-489c-bc33-90a7111dc2c2/" rel="nofollow">Chat with AI Agent</a>, powered by <a href="https://www.text.com/" rel="noopener nofollow" target="_blank">Text</a></noscript>
-    <!-- End of Text code -->
-  </body>
 </html>

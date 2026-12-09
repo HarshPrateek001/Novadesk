@@ -42,6 +42,41 @@
       "source": "/co-founder",
       "destination": "/about-us",
       "permanent": true
+    },
+    {
+      "source": "/services/react-js-development",
+      "destination": "/services/web-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/reactjs-development",
+      "destination": "/services/web-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/react-development",
+      "destination": "/services/web-development",
+      "permanent": true
+    },
+    {
+      "source": "/industries/food-&-restaurant",
+      "destination": "/industries/food-and-restaurant",
+      "permanent": true
+    },
+    {
+      "source": "/industries/food-restaurant",
+      "destination": "/industries/food-and-restaurant",
+      "permanent": true
+    },
+    {
+      "source": "/industries/travel-&-hospitality",
+      "destination": "/industries/travel-and-hospitality",
+      "permanent": true
+    },
+    {
+      "source": "/industries/travel-hospitality",
+      "destination": "/industries/travel-and-hospitality",
+      "permanent": true
     }
   ],
   "rewrites": [

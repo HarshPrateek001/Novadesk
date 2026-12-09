@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
 import Breadcrumb from '../../components/Breadcrumb';
+import FaqSection from '../../components/FaqSection';
 
 const ArrowRight = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -218,7 +219,7 @@ export default function UiUxDesign() {
         }
         .nd-interlink-pill:hover { border-color: #2E29FF; color: #2E29FF; background: #EEF0FF; }
         .nd-service-page {
-          overflow-x: hidden;
+          overflow-x: clip;
           width: 100%;
         }
         @media (max-width: 1024px) {
@@ -339,31 +340,11 @@ export default function UiUxDesign() {
           </div>
         </section>
 
-        <section className="nd-svc-faq-section">
-          <div style={{ textAlign: 'center', marginBottom: '36px' }}>
-            <span style={{ fontSize: '12px', fontWeight: 700, color: '#2E29FF', letterSpacing: '1.5px', textTransform: 'uppercase' }}>DESIGN QUESTIONS</span>
-            <h2 style={{ fontSize: '34px', fontWeight: 800, color: '#0A0A2E', marginTop: '6px' }}>UI/UX Design FAQs</h2>
-          </div>
-
-          <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-            {faqs.map((faq, idx) => (
-              <div key={idx} className="nd-faq-item">
-                <button
-                  type="button"
-                  className="nd-faq-btn"
-                  onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
-                  aria-expanded={openFaq === idx}
-                >
-                  <span>{faq.q}</span>
-                  <ChevronDown isOpen={openFaq === idx} />
-                </button>
-                {openFaq === idx && (
-                  <p className="nd-faq-ans">{faq.a}</p>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
+        <FaqSection
+          title="UI/UX Design FAQs"
+          faqs={faqs}
+          variant="ui-ux-design"
+        />
 
         <section className="nd-interlinks-box">
           <div className="nd-interlinks-title">Explore Related Design &amp; Web Capabilities</div>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from './SEO';
+import FaqSection from './FaqSection';
 import '../pages/services/ai-service-template.css';
 
 // SVG Icons
@@ -1181,23 +1182,12 @@ export default function ServiceTemplate({ service }) {
         </div>
       </section>
 
-      {/* ── 11. FAQS (CHATBOT MATCHED - MAXIMUM 6 ITEMS) ── */}
-      <section className="nd-faq">
-        <div className="nd-faq-inner">
-          <div className="nd-faq-tag">✦ FAQs ✦</div>
-          <h2 className="nd-faq-title">{service.faqsTitle || "Frequently Asked Questions"}</h2>
-          <div className="nd-faq-list">
-            {faqsList.map((f, i) => (
-              <FaqItem key={i} q={f.q} a={f.a} open={openFaq === i} onToggle={() => setOpenFaq(openFaq === i ? null : i)} />
-            ))}
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '40px' }}>
-            <Link to="/contact-us" className="nd-faq-cta-btn">
-              Still have questions? Talk to Us ↗
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* ── 11. FAQS (Sticky 3-Layer Indian Team Collage) ── */}
+      <FaqSection
+        title={service.faqsTitle || "Frequently Asked Questions"}
+        faqs={faqsList}
+        variant={service.slug || service.faqsTitle || 'service-template'}
+      />
 
       {/* ── 12. EXPLORE RELATED SERVICES & ARCHITECTURAL SOLUTIONS (SEO INTERNAL LINKS) ── */}
       {service.interlinks && service.interlinks.length > 0 && (

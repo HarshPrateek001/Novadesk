@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
 import Breadcrumb from '../../components/Breadcrumb';
+import FaqSection from '../../components/FaqSection';
 import './service-custom-pages.css';
 
 const ArrowRight = () => (
@@ -309,34 +310,11 @@ export default function SeoServices() {
       </section>
 
       {/* FAQ Section */}
-      <section className="nd-service-faq">
-        <div className="container">
-          <div className="nd-section-header text-center">
-            <span className="nd-section-tag">Common Inquiries</span>
-            <h2>Frequently Asked Questions About Technical SEO</h2>
-            <p>Everything you need to know about our technical SEO process and timelines.</p>
-          </div>
-          <div className="nd-faq-accordion mt-4">
-            {faqs.map((faq, idx) => (
-              <div key={idx} className={`nd-faq-item ${openFaq === idx ? 'active' : ''}`}>
-                <button 
-                  className="nd-faq-question" 
-                  onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
-                  aria-expanded={openFaq === idx}
-                >
-                  <span>{faq.q}</span>
-                  <ChevronDown isOpen={openFaq === idx} />
-                </button>
-                {openFaq === idx && (
-                  <div className="nd-faq-answer">
-                    <p>{faq.a}</p>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FaqSection
+        title="Frequently Asked Questions About Technical SEO"
+        faqs={faqs}
+        variant="seo-services"
+      />
 
       {/* Bottom Conversion Banner */}
       <section className="nd-service-cta-banner">

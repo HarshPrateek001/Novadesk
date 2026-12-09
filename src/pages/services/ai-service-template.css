@@ -4462,7 +4462,7 @@
         .fs-page {
           width: 100%;
           max-width: 100vw;
-          overflow-x: hidden !important;
+          overflow-x: clip !important;
           box-sizing: border-box;
         }
 
@@ -4875,8 +4875,9 @@
 
         /* EXTRA COMPACT MOBILE (< 480px down to 320px) */
         @media (max-width: 480px) {
+
           .fs-hero-actions,
-          .fs-hero-text > div:last-child > div:first-child {
+          .fs-hero-text>div:last-child>div:first-child {
             flex-direction: column !important;
             width: 100% !important;
             gap: 10px !important;
@@ -4893,7 +4894,7 @@
           }
 
           .fs-hero-checks,
-          .fs-hero-text > div:last-child > div:last-child {
+          .fs-hero-text>div:last-child>div:last-child {
             flex-direction: column !important;
             align-items: flex-start !important;
             gap: 8px !important;

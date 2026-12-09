@@ -87,15 +87,21 @@ router.post('/submit', async (req, res) => {
       lead.email === 'm5_challenger@novadesk.site';
 
     if (transporter && !isTestEmail) {
+      const isNewsletter =
+        lead.scope?.toLowerCase().includes('newsletter') ||
+        lead.scope?.toLowerCase().includes('insights subscription');
+
       const agencyMail = {
         from: `"NovaDesk Lead Bot" <${process.env.SMTP_USER}>`,
         to: agencyEmail,
-        subject: `🔥 New Enquiry: ${lead.name} (${lead.budget || 'Custom Scope'})`,
+        subject: isNewsletter
+          ? `📬 New Insights Subscriber: ${lead.email}`
+          : `🔥 New Enquiry: ${lead.name} (${lead.budget || 'Custom Scope'})`,
         html: `
           <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#1e293b;">
             <div style="background:#0f172a;padding:24px;border-radius:12px 12px 0 0;text-align:center;">
-              <h2 style="color:#fff;margin:0;">NovaDesk Lead Alert</h2>
-              <p style="color:#94a3b8;font-size:14px;margin-top:6px;">New Enquiry via AI Chatbot</p>
+              <h2 style="color:#fff;margin:0;">${isNewsletter ? 'New NovaDesk Insights Subscriber' : 'NovaDesk Lead Alert'}</h2>
+              <p style="color:#94a3b8;font-size:14px;margin-top:6px;">${lead.source || (isNewsletter ? 'Footer Insights Card' : 'New Enquiry via AI Chatbot')}</p>
             </div>
             <div style="padding:24px;background:#fff;border:1px solid #e2e8f0;border-radius:0 0 12px 12px;">
               <table style="width:100%;border-collapse:collapse;">
@@ -112,28 +118,50 @@ router.post('/submit', async (req, res) => {
         `
       };
 
-      const clientMail = {
-        from: `"NovaDesk Engineering" <${process.env.SMTP_USER}>`,
-        to: lead.email,
-        subject: `Your NovaDesk Project Enquiry — Confirmed`,
-        html: `
-          <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#1e293b;">
-            <div style="background:linear-gradient(135deg,#1e1b4b,#0f172a);padding:32px 24px;text-align:center;border-radius:12px 12px 0 0;">
-              <h1 style="color:#fff;margin:0;font-size:22px;">NovaDesk</h1>
-              <p style="color:#a5b4fc;font-size:14px;margin-top:8px;">Software Engineering & Digital Product Studio</p>
-            </div>
-            <div style="padding:28px 24px;background:#fff;border:1px solid #e2e8f0;border-radius:0 0 12px 12px;line-height:1.6;">
-              <p>Hi <strong>${lead.name || 'there'}</strong>,</p>
-              <p>We've received your enquiry about <em>"${lead.scope || 'Custom Development'}"</em>.</p>
-              <p>Our senior architects will respond within <strong>2–4 business hours</strong> with a preliminary architecture overview and quote.</p>
-              <div style="margin:24px 0;text-align:center;">
-                <a href="https://calendly.com/itsharshprateek/30min" style="background:#2E29FF;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block;">Schedule Discovery Call</a>
+      const clientMail = isNewsletter
+        ? {
+            from: `"NovaDesk Insights" <${process.env.SMTP_USER}>`,
+            to: lead.email,
+            subject: `Welcome to NovaDesk Insights — You're Subscribed!`,
+            html: `
+              <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#1e293b;">
+                <div style="background:linear-gradient(135deg,#2E29FF,#0f172a);padding:32px 24px;text-align:center;border-radius:12px 12px 0 0;">
+                  <h1 style="color:#fff;margin:0;font-size:22px;">NovaDesk Insights</h1>
+                  <p style="color:#a5b4fc;font-size:14px;margin-top:8px;">Engineering Playbooks, AI Systems &amp; Architecture</p>
+                </div>
+                <div style="padding:28px 24px;background:#fff;border:1px solid #e2e8f0;border-radius:0 0 12px 12px;line-height:1.6;">
+                  <p>Hi there,</p>
+                  <p>Thanks for subscribing to <strong>NovaDesk Insights</strong>! You'll now receive our latest engineering guides, generative AI architectures, and product launches straight in your inbox.</p>
+                  <div style="margin:24px 0;text-align:center;">
+                    <a href="https://www.novadesk.site/blog" style="background:#2E29FF;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block;">Explore Latest Articles</a>
+                  </div>
+                  <p style="font-size:13px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:16px;">NovaDesk Studio • <a href="https://www.novadesk.site" style="color:#2E29FF;">novadesk.site</a></p>
+                </div>
               </div>
-              <p style="font-size:13px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:16px;">NovaDesk Studio • <a href="https://www.novadesk.site" style="color:#2E29FF;">novadesk.site</a></p>
-            </div>
-          </div>
-        `
-      };
+            `
+          }
+        : {
+            from: `"NovaDesk Engineering" <${process.env.SMTP_USER}>`,
+            to: lead.email,
+            subject: `Your NovaDesk Project Enquiry — Confirmed`,
+            html: `
+              <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#1e293b;">
+                <div style="background:linear-gradient(135deg,#1e1b4b,#0f172a);padding:32px 24px;text-align:center;border-radius:12px 12px 0 0;">
+                  <h1 style="color:#fff;margin:0;font-size:22px;">NovaDesk</h1>
+                  <p style="color:#a5b4fc;font-size:14px;margin-top:8px;">Software Engineering & Digital Product Studio</p>
+                </div>
+                <div style="padding:28px 24px;background:#fff;border:1px solid #e2e8f0;border-radius:0 0 12px 12px;line-height:1.6;">
+                  <p>Hi <strong>${lead.name || 'there'}</strong>,</p>
+                  <p>We've received your enquiry about <em>"${lead.scope || 'Custom Development'}"</em>.</p>
+                  <p>Our senior architects will respond within <strong>2–4 business hours</strong> with a preliminary architecture overview and quote.</p>
+                  <div style="margin:24px 0;text-align:center;">
+                    <a href="https://calendly.com/itsharshprateek/30min" style="background:#2E29FF;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block;">Schedule Discovery Call</a>
+                  </div>
+                  <p style="font-size:13px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:16px;">NovaDesk Studio • <a href="https://www.novadesk.site" style="color:#2E29FF;">novadesk.site</a></p>
+                </div>
+              </div>
+            `
+          };
 
       tasks.push(transporter.sendMail(agencyMail).catch(e => console.error('Agency email error:', e)));
       if (lead.email?.includes('@')) {

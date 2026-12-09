@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import SEO from '../../components/SEO';
+import FaqSection from '../../components/FaqSection';
 import { Link } from 'react-router-dom';
 
 const ArrowRight = () => (
@@ -1402,127 +1403,11 @@ export default function Fintech() {
 
 
       {/* FAQs */}
-      <section className="faq_prioritize pb-5">
-        <div className="ebaccordion">
-          <div className="container">
-            <div className="row" data-aos="fade-up" data-aos-duration="800">
-              <div className="col-lg-10 mx-auto head">
-                <span className="top-tag-blue text-capitalize">FAQs</span>
-                <h2>Frequently Asked Questions</h2>
-                <div className="accordion mt-5" id="ebaccordion">
-                  
-                  {/* FAQ 1 */}
-                  <div className="accordion-item" style={{ border: 'none', borderBottom: '1px solid #dbdbdb', background: 'transparent' }}>
-                    <h3 className="accordion-header" onClick={() => toggleFaq('collapseOne')} style={{ padding: 0 }}>
-                      <button className={`accordion-button ${activeFaq !== 'collapseOne' ? 'collapsed' : ''}`} type="button" aria-expanded={activeFaq === 'collapseOne'} style={{ background: 'transparent', outline: 'none', boxShadow: 'none', border: 'none', padding: '24px 0', fontSize: '18px', fontWeight: '600', color: '#111827' }}>
-                        What types of financial software solutions do you develop?
-                      </button>
-                    </h3>
-                    <div id="collapseOne" className={`accordion-collapse collapse ${activeFaq === 'collapseOne' ? 'show' : ''}`}>
-                      <div className="accordion-body" style={{ padding: '0 10px 38px 0', fontSize: '16px', color: 'rgba(17, 24, 39, 0.7)' }}>
-                        We develop a wide range of financial software, including payment gateways, banking applications, trading platforms, accounting systems, and compliance tools tailored to meet specific business needs.
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* FAQ 2 */}
-                  <div className="accordion-item" style={{ border: 'none', borderBottom: '1px solid #dbdbdb', background: 'transparent' }}>
-                    <h3 className="accordion-header" onClick={() => toggleFaq('collapseTwo')} style={{ padding: 0 }}>
-                      <button className={`accordion-button ${activeFaq !== 'collapseTwo' ? 'collapsed' : ''}`} type="button" aria-expanded={activeFaq === 'collapseTwo'} style={{ background: 'transparent', outline: 'none', boxShadow: 'none', border: 'none', padding: '24px 0', fontSize: '18px', fontWeight: '600', color: '#111827' }}>
-                        How do you ensure the security and compliance of financial software?
-                      </button>
-                    </h3>
-                    <div id="collapseTwo" className={`accordion-collapse collapse ${activeFaq === 'collapseTwo' ? 'show' : ''}`}>
-                      <div className="accordion-body" style={{ padding: '0 10px 38px 0', fontSize: '16px', color: 'rgba(17, 24, 39, 0.7)' }}>
-                        Security is a top priority. We implement industry best practices such as data encryption, secure authentication, and regular security audits. We also ensure compliance with relevant regulations like PCI DSS, GDPR, and local financial laws.
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* FAQ 3 */}
-                  <div className="accordion-item" style={{ border: 'none', borderBottom: '1px solid #dbdbdb', background: 'transparent' }}>
-                    <h3 className="accordion-header" onClick={() => toggleFaq('collapseThree')} style={{ padding: 0 }}>
-                      <button className={`accordion-button ${activeFaq !== 'collapseThree' ? 'collapsed' : ''}`} type="button" aria-expanded={activeFaq === 'collapseThree'} style={{ background: 'transparent', outline: 'none', boxShadow: 'none', border: 'none', padding: '24px 0', fontSize: '18px', fontWeight: '600', color: '#111827' }}>
-                        Can you integrate financial software with existing banking or payment systems?
-                      </button>
-                    </h3>
-                    <div id="collapseThree" className={`accordion-collapse collapse ${activeFaq === 'collapseThree' ? 'show' : ''}`}>
-                      <div className="accordion-body" style={{ padding: '0 10px 38px 0', fontSize: '16px', color: 'rgba(17, 24, 39, 0.7)' }}>
-                        Yes, we have extensive experience in seamlessly integrating financial software with various third-party systems, such as core banking systems, payment gateways, CRM platforms, and ERP systems.
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* FAQ 4 */}
-                  <div className="accordion-item" style={{ border: 'none', borderBottom: '1px solid #dbdbdb', background: 'transparent' }}>
-                    <h3 className="accordion-header" onClick={() => toggleFaq('collapseFour')} style={{ padding: 0 }}>
-                      <button className={`accordion-button ${activeFaq !== 'collapseFour' ? 'collapsed' : ''}`} type="button" aria-expanded={activeFaq === 'collapseFour'} style={{ background: 'transparent', outline: 'none', boxShadow: 'none', border: 'none', padding: '24px 0', fontSize: '18px', fontWeight: '600', color: '#111827' }}>
-                        What is the typical development timeline for a financial software project?
-                      </button>
-                    </h3>
-                    <div id="collapseFour" className={`accordion-collapse collapse ${activeFaq === 'collapseFour' ? 'show' : ''}`}>
-                      <div className="accordion-body" style={{ padding: '0 10px 38px 0', fontSize: '16px', color: 'rgba(17, 24, 39, 0.7)' }}>
-                        The development timeline varies based on the complexity and scope of the project. Generally, a Minimum Viable Product (MVP) can be delivered in 3 to 4 months, while comprehensive enterprise solutions may take 6 to 12 months.
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* FAQ 5 */}
-                  <div className="accordion-item" style={{ border: 'none', borderBottom: '1px solid #dbdbdb', background: 'transparent' }}>
-                    <h3 className="accordion-header" onClick={() => toggleFaq('collapseFive')} style={{ padding: 0 }}>
-                      <button className={`accordion-button ${activeFaq !== 'collapseFive' ? 'collapsed' : ''}`} type="button" aria-expanded={activeFaq === 'collapseFive'} style={{ background: 'transparent', outline: 'none', boxShadow: 'none', border: 'none', padding: '24px 0', fontSize: '18px', fontWeight: '600', color: '#111827' }}>
-                        How do you handle scalability for growing financial platforms?
-                      </button>
-                    </h3>
-                    <div id="collapseFive" className={`accordion-collapse collapse ${activeFaq === 'collapseFive' ? 'show' : ''}`}>
-                      <div className="accordion-body" style={{ padding: '0 10px 38px 0', fontSize: '16px', color: 'rgba(17, 24, 39, 0.7)' }}>
-                        We build our software using microservices architecture and cloud-native technologies (like AWS or Azure). This ensures that your platform can effortlessly scale horizontally to handle growing transaction volumes and user bases.
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* FAQ 6 */}
-                  <div className="accordion-item" style={{ border: 'none', borderBottom: '1px solid #dbdbdb', background: 'transparent' }}>
-                    <h3 className="accordion-header" onClick={() => toggleFaq('collapseSix')} style={{ padding: 0 }}>
-                      <button className={`accordion-button ${activeFaq !== 'collapseSix' ? 'collapsed' : ''}`} type="button" aria-expanded={activeFaq === 'collapseSix'} style={{ background: 'transparent', outline: 'none', boxShadow: 'none', border: 'none', padding: '24px 0', fontSize: '18px', fontWeight: '600', color: '#111827' }}>
-                        Do you provide ongoing support and maintenance after the software is delivered?
-                      </button>
-                    </h3>
-                    <div id="collapseSix" className={`accordion-collapse collapse ${activeFaq === 'collapseSix' ? 'show' : ''}`}>
-                      <div className="accordion-body" style={{ padding: '0 10px 38px 0', fontSize: '16px', color: 'rgba(17, 24, 39, 0.7)' }}>
-                        Yes, we offer comprehensive post-launch support and maintenance services. This includes regular security updates, performance monitoring, bug fixes, and feature enhancements to keep your platform running smoothly.
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* FAQ 7 */}
-                  <div className="accordion-item" style={{ border: 'none', borderBottom: '1px solid #dbdbdb', background: 'transparent' }}>
-                    <h3 className="accordion-header" onClick={() => toggleFaq('collapseSeven')} style={{ padding: 0 }}>
-                      <button className={`accordion-button ${activeFaq !== 'collapseSeven' ? 'collapsed' : ''}`} type="button" aria-expanded={activeFaq === 'collapseSeven'} style={{ background: 'transparent', outline: 'none', boxShadow: 'none', border: 'none', padding: '24px 0', fontSize: '18px', fontWeight: '600', color: '#111827' }}>
-                        How do you customize solutions to meet specific regulatory requirements across different regions?
-                      </button>
-                    </h3>
-                    <div id="collapseSeven" className={`accordion-collapse collapse ${activeFaq === 'collapseSeven' ? 'show' : ''}`}>
-                      <div className="accordion-body" style={{ padding: '0 10px 38px 0', fontSize: '16px', color: 'rgba(17, 24, 39, 0.7)' }}>
-                        Our compliance team works closely with legal experts to understand regional regulations. We build highly configurable compliance engines and robust audit trails, ensuring your solution easily adapts to local financial laws and reporting standards.
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-5 pb-5 text-center">
-                    <a href="/contact-us" className="wow fadeInUp" data-wow-delay="0.6s" data-wow-duration="0.8s" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: '#3b31fb', color: '#ffffff', padding: '12px 32px', borderRadius: '30px', fontWeight: '600', fontSize: '16px', textDecoration: 'none' }}>
-                      More Questions? Contact Us 
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginLeft: '8px' }}>
-                        <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <FaqSection
+        title="Frequently Asked Questions"
+        faqs={faqs}
+        variant="industry-fintech"
+      />
     
       </main>
     </div>

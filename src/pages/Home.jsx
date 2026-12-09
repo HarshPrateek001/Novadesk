@@ -3,37 +3,42 @@ import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { blogService } from '../services/blogService';
 
+const FaqSection = React.lazy(() => import('../components/FaqSection'));
+const HeroBentoShowcase = React.lazy(() => import('../components/HeroBentoShowcase'));
+
 // ─── ICONS ─────────────────────────────────────────────────────────────────
 const IconAI = () => (
-  <svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M15 2.25V5.25M16.5 3.75H13.5M3 12.75V14.25M3.75 13.5H2.25M7.45 11.625a2.5 2.5 0 01-.49-.688L1.77 9.361a.5.5 0 010-.722l5.19-1.576a2.5 2.5 0 001.44-1.44l1.186-4.6a.5.5 0 01.964 0l1.185 4.6a2.5 2.5 0 001.44 1.44l4.6 1.186a.5.5 0 010 .964l-4.6 1.185a2.5 2.5 0 00-1.44 1.44l-1.185 4.6a.5.5 0 01-.964 0l-1.186-4.6z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+  <svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M15 2.25V5.25M16.5 3.75H13.5M3 12.75V14.25M3.75 13.5H2.25M7.45 11.625a2.5 2.5 0 01-.49-.688L1.77 9.361a.5.5 0 010-.722l5.19-1.576a2.5 2.5 0 001.44-1.44l1.186-4.6a.5.5 0 01.964 0l1.185 4.6a2.5 2.5 0 001.44 1.44l4.6 1.186a.5.5 0 010 .964l-4.6 1.185a2.5 2.5 0 00-1.44 1.44l-1.185 4.6a.5.5 0 01-.964 0l-1.186-4.6z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 const IconWeb = () => (
-  <svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M7.5 3V6M1.5 6H16.5M4.5 3V6M3 3H15C15.83 3 16.5 3.67 16.5 4.5v9c0 .83-.67 1.5-1.5 1.5H3c-.83 0-1.5-.67-1.5-1.5v-9C1.5 3.67 2.17 3 3 3z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+  <svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M7.5 3V6M1.5 6H16.5M4.5 3V6M3 3H15C15.83 3 16.5 3.67 16.5 4.5v9c0 .83-.67 1.5-1.5 1.5H3c-.83 0-1.5-.67-1.5-1.5v-9C1.5 3.67 2.17 3 3 3z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 const IconMobile = () => (
-  <svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M9 13.5H9.0075M5.25 1.5H12.75c.83 0 1.5.67 1.5 1.5v12c0 .83-.67 1.5-1.5 1.5H5.25c-.83 0-1.5-.67-1.5-1.5V3c0-.83.67-1.5 1.5-1.5z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+  <svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M9 13.5H9.0075M5.25 1.5H12.75c.83 0 1.5.67 1.5 1.5v12c0 .83-.67 1.5-1.5 1.5H5.25c-.83 0-1.5-.67-1.5-1.5V3c0-.83.67-1.5 1.5-1.5z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 const IconCode = () => (
-  <svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M12 13.5L16.5 9 12 4.5M6 4.5L1.5 9 6 13.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+  <svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M12 13.5L16.5 9 12 4.5M6 4.5L1.5 9 6 13.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 const IconDevOps = () => (
-  <svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M13.5 12L16.5 9l-3-3M4.5 6L1.5 9l3 3M10.875 3l-3.75 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+  <svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M13.5 12L16.5 9l-3-3M4.5 6L1.5 9l3 3M10.875 3l-3.75 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 const IconMVP = () => (
-  <svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M9 1.5L11.12 6.26L16.5 7.27L12.75 10.9L13.74 16.5L9 14.01L4.26 16.5L5.25 10.9L1.5 7.27L6.88 6.26L9 1.5z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+  <svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M9 1.5L11.12 6.26L16.5 7.27L12.75 10.9L13.74 16.5L9 14.01L4.26 16.5L5.25 10.9L1.5 7.27L6.88 6.26L9 1.5z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 const IconCheck = () => (
-  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 18.33C14.6 18.33 18.33 14.6 18.33 10S14.6 1.67 10 1.67 1.67 5.4 1.67 10 5.4 18.33 10 18.33zm4.12-11.25L8.5 12.58 5.63 9.7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 18.33C14.6 18.33 18.33 14.6 18.33 10S14.6 1.67 10 1.67 1.67 5.4 1.67 10 5.4 18.33 10 18.33zm4.12-11.25L8.5 12.58 5.63 9.7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 const IconArrow = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M16 9.41L7.4 18.02 5.98 16.6 14.59 8H7V6h11v11h-2V9.41z" fill="currentColor"/></svg>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M16 9.41L7.4 18.02 5.98 16.6 14.59 8H7V6h11v11h-2V9.41z" fill="currentColor" /></svg>
 );
+/* Unused icons/helpers commented out for bundle size optimization
 const IconPin = () => (
-  <svg width="10" height="14" viewBox="0 0 10 14" fill="none"><path d="M5 13.67c-.16 0-.29-.04-.4-.13a.73.73 0 01-.25-.35c-.21-.62-.48-1.2-.8-1.74-.31-.55-.75-1.18-1.32-1.92C1.67 8.78 1.2 8.08.85 7.42.5 6.75.33 5.95.33 5c0-1.3.45-2.4 1.35-3.3C2.59.79 3.7.33 5 .33s2.4.46 3.3 1.37C9.21 2.6 9.67 3.7 9.67 5c0 1.01-.2 1.86-.58 2.53-.38.67-.82 1.32-1.32 1.97-.6.8-1.06 1.47-1.37 2-.3.52-.55 1.08-.75 1.68a.73.73 0 01-.25.32c-.11.08-.24.12-.4.12zm0-8c.47 0 .86-.16 1.18-.48.32-.32.49-.71.49-1.19s-.17-.87-.49-1.18A1.62 1.62 0 005 3.33c-.47 0-.86.16-1.18.48C3.5 4.13 3.33 4.52 3.33 5s.17.87.49 1.19c.32.32.71.48 1.18.48z" fill="currentColor"/></svg>
+  <svg width="10" height="14" viewBox="0 0 10 14" fill="none"><path d="M5 13.67c-.16 0-.29-.04-.4-.13a.73.73 0 01-.25-.35c-.21-.62-.48-1.2-.8-1.74-.31-.55-.75-1.18-1.32-1.92C1.67 8.78 1.2 8.08.85 7.42.5 6.75.33 5.95.33 5c0-1.3.45-2.4 1.35-3.3C2.59.79 3.7.33 5 .33s2.4.46 3.3 1.37C9.21 2.6 9.67 3.7 9.67 5c0 1.01-.2 1.86-.58 2.53-.38.67-.82 1.32-1.32 1.97-.6.8-1.06 1.47-1.37 2-.3.52-.55 1.08-.75 1.68a.73.73 0 01-.25.32c-.11.08-.24.12-.4.12zm0-8c.47 0 .86-.16 1.18-.48.32-.32.49-.71.49-1.19s-.17-.87-.49-1.18A1.62 1.62 0 005 3.33c-.47 0-.86.16-1.18.48C3.5 4.13 3.33 4.52 3.33 5s.17.87.49 1.19c.32.32.71.48 1.18.48z" fill="currentColor" /></svg>
 );
 const IconStar = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" /></svg>
 );
+*/
 const IconCart = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
 );
@@ -42,6 +47,7 @@ const IconCloud = () => (
 );
 
 // ─── FAQ ITEM ─────────────────────────────────────────────────────────────
+/* Unused legacy FaqItem helper commented out (FaqSection is lazy-loaded)
 const IconChevronDown = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
 );
@@ -49,9 +55,9 @@ const IconChevronDown = () => (
 function FaqItem({ q, a, open, onToggle, id = 0 }) {
   return (
     <div className={`nd-faq-item ${open ? 'nd-faq-open' : ''}`}>
-      <button 
+      <button
         type="button"
-        className="nd-faq-q" 
+        className="nd-faq-q"
         onClick={onToggle}
         aria-expanded={open}
         aria-controls={`faq-answer-${id}`}
@@ -63,7 +69,7 @@ function FaqItem({ q, a, open, onToggle, id = 0 }) {
         </span>
       </button>
       {open && (
-        <div 
+        <div
           className="nd-faq-a"
           id={`faq-answer-${id}`}
           role="region"
@@ -75,24 +81,25 @@ function FaqItem({ q, a, open, onToggle, id = 0 }) {
     </div>
   );
 }
+*/
 
 // ─── TECH STACK DATA FOR TICKER ───────────────────────────────────────────
 const techRow1 = [
-  { name: 'Next.js', icon: <svg viewBox="0 0 180 180" fill="none"><circle cx="90" cy="90" r="80" stroke="#000000" strokeWidth="12"/><path d="M136.5 125L94.5 73.5V125H82.5V55H92.5L134.5 106.5V55H146.5V125H136.5Z" fill="#000000"/></svg> },
-  { name: 'FastAPI', icon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15V12.5H8.5l4-6.5V11h2.5l-4 6z" fill="#009688"/></svg> },
-  { name: 'Supabase', icon: <svg viewBox="0 0 24 24" fill="none"><path d="M19 10h-6.5l3.5-7.5H8L4 14h6.5l-3.5 7.5H16L19 10z" fill="#3ECF8E"/></svg> },
-  { name: 'OpenAI', icon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.3 9.3a5.5 5.5 0 0 0-2.8-2.8 5.6 5.6 0 0 0-5.8.7 5.6 5.6 0 0 0-2.5-4.1A5.6 5.6 0 0 0 4.6 4a5.6 5.6 0 0 0 .7 5.8A5.6 5.6 0 0 0 1.2 12a5.6 5.6 0 0 0 2.7 4.9A5.6 5.6 0 0 0 9.7 18a5.6 5.6 0 0 0 2.5 4 5.6 5.6 0 0 0 5.6-1 5.6 5.6 0 0 0-.7-5.8 5.6 5.6 0 0 0 4.2-2.1c1.2-1.1 1.7-2.6 1.7-3.8zm-11.8 8.1c-.6 0-1.1-.3-1.4-.8l-3-5.2a1.6 1.6 0 0 1 .6-2.2 1.6 1.6 0 0 1 2.2.6l3 5.2a1.6 1.6 0 0 1-.6 2.2c-.3.2-.5.2-.8.2zm4.1-1.1l-3-5.2a1.6 1.6 0 0 1 .6-2.2 1.6 1.6 0 0 1 2.2.6l3 5.2a1.6 1.6 0 0 1-.6 2.2 1.6 1.6 0 0 1-2.2-.6zm-5-8.7c-.3-.2-.5-.5-.5-.8a1.6 1.6 0 0 1 1.6-1.6c.6 0 1.1.3 1.4.8l3 5.2a1.6 1.6 0 0 1-.6 2.2 1.6 1.6 0 0 1-2.2-.6l-3-5.2z" fill="#10A37F"/></svg> },
-  { name: 'PostgreSQL', icon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.58 2 4 3.79 4 6v12c0 2.21 3.58 4 8 4s8-1.79 8-4V6c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.34 6 2s-2.13 2-6 2-6-1.34-6-2 2.13-2 6-2zm6 14c0 .66-2.13 2-6 2s-6-1.34-6-2v-3.5c1.45 1.05 3.65 1.5 6 1.5s4.55-.45 6-1.5V18zm0-5c0 .66-2.13 2-6 2s-6-1.34-6-2V9.5c1.45 1.05 3.65 1.5 6 1.5s4.55-.45 6-1.5V13z" fill="#336791"/></svg> },
-  { name: 'TypeScript', icon: <svg viewBox="0 0 100 100" fill="currentColor"><rect width="100" height="100" rx="15" fill="#3178C6"/><path d="M35 30h-10v45h-10v-45h-10v-10h30v10zm45 20c0 5-2 9-5 12-3 3-8 4-15 4-5 0-9-1-13-3v-10c4 2 8 3 12 3 4 0 7-1 9-2s3-4 3-6c0-2-1-4-2-5s-5-3-9-4c-6-2-10-4-12-7s-3-7-3-11c0-5 2-9 5-12s8-4 14-4c5 0 9 1 13 3v10c-4-2-7-3-11-3-3 0-6 1-8 2s-2 3-2 5c0 2 1 4 2 5s4 3 8 4c6 2 10 4 13 7s4 7 4 11z" fill="#ffffff" transform="translate(10, 5) scale(0.8)"/></svg> }
+  { name: 'Next.js', icon: <svg viewBox="0 0 180 180" fill="none"><circle cx="90" cy="90" r="80" stroke="#000000" strokeWidth="12" /><path d="M136.5 125L94.5 73.5V125H82.5V55H92.5L134.5 106.5V55H146.5V125H136.5Z" fill="#000000" /></svg> },
+  { name: 'FastAPI', icon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15V12.5H8.5l4-6.5V11h2.5l-4 6z" fill="#009688" /></svg> },
+  { name: 'Supabase', icon: <svg viewBox="0 0 24 24" fill="none"><path d="M19 10h-6.5l3.5-7.5H8L4 14h6.5l-3.5 7.5H16L19 10z" fill="#3ECF8E" /></svg> },
+  { name: 'OpenAI', icon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.3 9.3a5.5 5.5 0 0 0-2.8-2.8 5.6 5.6 0 0 0-5.8.7 5.6 5.6 0 0 0-2.5-4.1A5.6 5.6 0 0 0 4.6 4a5.6 5.6 0 0 0 .7 5.8A5.6 5.6 0 0 0 1.2 12a5.6 5.6 0 0 0 2.7 4.9A5.6 5.6 0 0 0 9.7 18a5.6 5.6 0 0 0 2.5 4 5.6 5.6 0 0 0 5.6-1 5.6 5.6 0 0 0-.7-5.8 5.6 5.6 0 0 0 4.2-2.1c1.2-1.1 1.7-2.6 1.7-3.8zm-11.8 8.1c-.6 0-1.1-.3-1.4-.8l-3-5.2a1.6 1.6 0 0 1 .6-2.2 1.6 1.6 0 0 1 2.2.6l3 5.2a1.6 1.6 0 0 1-.6 2.2c-.3.2-.5.2-.8.2zm4.1-1.1l-3-5.2a1.6 1.6 0 0 1 .6-2.2 1.6 1.6 0 0 1 2.2.6l3 5.2a1.6 1.6 0 0 1-.6 2.2 1.6 1.6 0 0 1-2.2-.6zm-5-8.7c-.3-.2-.5-.5-.5-.8a1.6 1.6 0 0 1 1.6-1.6c.6 0 1.1.3 1.4.8l3 5.2a1.6 1.6 0 0 1-.6 2.2 1.6 1.6 0 0 1-2.2-.6l-3-5.2z" fill="#10A37F" /></svg> },
+  { name: 'PostgreSQL', icon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.58 2 4 3.79 4 6v12c0 2.21 3.58 4 8 4s8-1.79 8-4V6c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.34 6 2s-2.13 2-6 2-6-1.34-6-2 2.13-2 6-2zm6 14c0 .66-2.13 2-6 2s-6-1.34-6-2v-3.5c1.45 1.05 3.65 1.5 6 1.5s4.55-.45 6-1.5V18zm0-5c0 .66-2.13 2-6 2s-6-1.34-6-2V9.5c1.45 1.05 3.65 1.5 6 1.5s4.55-.45 6-1.5V13z" fill="#336791" /></svg> },
+  { name: 'TypeScript', icon: <svg viewBox="0 0 100 100" fill="currentColor"><rect width="100" height="100" rx="15" fill="#3178C6" /><path d="M35 30h-10v45h-10v-45h-10v-10h30v10zm45 20c0 5-2 9-5 12-3 3-8 4-15 4-5 0-9-1-13-3v-10c4 2 8 3 12 3 4 0 7-1 9-2s3-4 3-6c0-2-1-4-2-5s-5-3-9-4c-6-2-10-4-12-7s-3-7-3-11c0-5 2-9 5-12s8-4 14-4c5 0 9 1 13 3v10c-4-2-7-3-11-3-3 0-6 1-8 2s-2 3-2 5c0 2 1 4 2 5s4 3 8 4c6 2 10 4 13 7s4 7 4 11z" fill="#ffffff" transform="translate(10, 5) scale(0.8)" /></svg> }
 ];
 
 const techRow2 = [
-  { name: 'React', icon: <svg viewBox="-11.5 -10.23174 23 20.46348"><circle cx="0" cy="0" r="2.05" fill="#61DAFB"/><g stroke="#61DAFB" strokeWidth="1" fill="none"><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></g></svg> },
-  { name: 'Flutter', icon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.314 0L2.3 12l3.6 3.6 15.8-15.8H14.314zM21.7 12l-3.6-3.6L5.9 20.6l3.6 3.6L21.7 12z" fill="#02569B"/></svg> },
-  { name: 'Vercel', icon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 22.5L12 1.5 0 22.5z" fill="#000000"/></svg> },
-  { name: 'Docker', icon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 13.5V15h20v-1.5H2zm1-2.5h3v2H3v-2zm4 0h3v2H7v-2zm4 0h3v2h-3v-2zm4 0h3v2h-3v-2zm-12-3h3v2H3V8zm4 0h3v2H7V8zm4 0h3v2h-3V8zm-8-3h3v2H3V5zm4 0h3v2H7V5z" fill="#2496ED"/></svg> },
-  { name: 'Claude', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 16.5c-1.5-1.5-2.5-3.5-2.5-5.5s1-4 2.5-5.5 3.5-2.5 5.5-2.5 4 1 5.5 2.5 2.5 3.5 2.5 5.5-1 4-2.5 5.5-3.5 2.5-5.5 2.5-4-1-5.5-2.5z" stroke="#D97706"/><path d="M12 6v12M6 12h12M7.75 7.75l8.5 8.5M7.75 16.25l8.5-8.5" stroke="#D97706"/></svg> },
-  { name: 'Tailwind', icon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.4 1.7 1.2 1.3 2.7 2.9 5.4 2.9 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.2-1.6-.9-2.4-1.7-1.2-1.3-2.7-2.9-5.4-2.9zm-6 6.4c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.4 1.7 1.2 1.3 2.7 2.9 5.4 2.9 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.2-1.6-.9-2.4-1.7-1.2-1.3-2.7-2.9-5.4-2.9z" fill="#38BDF8"/></svg> }
+  { name: 'React', icon: <svg viewBox="-11.5 -10.23174 23 20.46348"><circle cx="0" cy="0" r="2.05" fill="#61DAFB" /><g stroke="#61DAFB" strokeWidth="1" fill="none"><ellipse rx="11" ry="4.2" /><ellipse rx="11" ry="4.2" transform="rotate(60)" /><ellipse rx="11" ry="4.2" transform="rotate(120)" /></g></svg> },
+  { name: 'Flutter', icon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.314 0L2.3 12l3.6 3.6 15.8-15.8H14.314zM21.7 12l-3.6-3.6L5.9 20.6l3.6 3.6L21.7 12z" fill="#02569B" /></svg> },
+  { name: 'Vercel', icon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 22.5L12 1.5 0 22.5z" fill="#000000" /></svg> },
+  { name: 'Docker', icon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 13.5V15h20v-1.5H2zm1-2.5h3v2H3v-2zm4 0h3v2H7v-2zm4 0h3v2h-3v-2zm4 0h3v2h-3v-2zm-12-3h3v2H3V8zm4 0h3v2H7V8zm4 0h3v2h-3V8zm-8-3h3v2H3V5zm4 0h3v2H7V5z" fill="#2496ED" /></svg> },
+  { name: 'Claude', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 16.5c-1.5-1.5-2.5-3.5-2.5-5.5s1-4 2.5-5.5 3.5-2.5 5.5-2.5 4 1 5.5 2.5 2.5 3.5 2.5 5.5-1 4-2.5 5.5-3.5 2.5-5.5 2.5-4-1-5.5-2.5z" stroke="#D97706" /><path d="M12 6v12M6 12h12M7.75 7.75l8.5 8.5M7.75 16.25l8.5-8.5" stroke="#D97706" /></svg> },
+  { name: 'Tailwind', icon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.4 1.7 1.2 1.3 2.7 2.9 5.4 2.9 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.2-1.6-.9-2.4-1.7-1.2-1.3-2.7-2.9-5.4-2.9zm-6 6.4c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.9.2 1.6.9 2.4 1.7 1.2 1.3 2.7 2.9 5.4 2.9 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.9-.2-1.6-.9-2.4-1.7-1.2-1.3-2.7-2.9-5.4-2.9z" fill="#38BDF8" /></svg> }
 ];
 
 
@@ -284,7 +291,8 @@ export default function Home() {
   const [currentProject, setCurrentProject] = useState(0);
   const [activeTechFilter, setActiveTechFilter] = useState('All');
   const [activeMobilePillar, setActiveMobilePillar] = useState(0);
-  
+  const [activeWhyPillar, setActiveWhyPillar] = useState(0);
+
   // ─── BLOG SLIDER STATE & METHODS ───
   const [blogs, setBlogs] = useState([]);
   const [activeResourceCat, setActiveResourceCat] = useState('All');
@@ -402,44 +410,44 @@ export default function Home() {
   }, []);
 
   const projects = [
-    { 
-      name: 'Diagnostic & Patient Portal', 
-      category: 'Web Application', 
-      desc: 'Digital test report delivery & doctor appointment bookings', 
-      location: 'Healthcare • India', 
+    {
+      name: 'Diagnostic & Patient Portal',
+      category: 'Web Application',
+      desc: 'Digital test report delivery & doctor appointment bookings',
+      location: 'Healthcare • India',
       status: 'DEPLOYED',
       mockTitle: 'HEALTHCARE & DIAGNOSTICS',
       mockTag: 'PATIENT PORTAL BY NOVADESK',
       mockEmoji: '🏥',
       mockGradient: 'linear-gradient(135deg, #00C6FF 0%, #0072FF 100%)'
     },
-    { 
-      name: 'D2C Headless Storefront', 
-      category: 'E-commerce', 
-      desc: 'Sub-second mobile checkout, UPI & inventory synchronization', 
-      location: 'Retail • India', 
+    {
+      name: 'D2C Headless Storefront',
+      category: 'E-commerce',
+      desc: 'Sub-second mobile checkout, UPI & inventory synchronization',
+      location: 'Retail • India',
       status: 'DEPLOYED',
       mockTitle: 'RETAIL COMMERCE',
       mockTag: 'D2C APPAREL BY NOVADESK',
       mockEmoji: '🛍️',
       mockGradient: 'linear-gradient(135deg, #7F00FF 0%, #E100FF 100%)'
     },
-    { 
-      name: 'Commercial Property SaaS', 
-      category: 'SaaS Platform', 
-      desc: 'Multi-tenant commercial leasing workflow & tenant records', 
-      location: 'PropTech • UAE / India', 
+    {
+      name: 'Commercial Property SaaS',
+      category: 'SaaS Platform',
+      desc: 'Multi-tenant commercial leasing workflow & tenant records',
+      location: 'PropTech • UAE / India',
       status: 'DEPLOYED',
       mockTitle: 'PROPTECH PLATFORM',
       mockTag: 'SAAS PORTAL BY NOVADESK',
       mockEmoji: '🏢',
       mockGradient: 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)'
     },
-    { 
-      name: 'Regional Business Catalog Portal', 
-      category: 'Web Portal', 
-      desc: 'Dynamic catalog & direct WhatsApp lead qualification', 
-      location: 'Regional SMB • West Bengal', 
+    {
+      name: 'Regional Business Catalog Portal',
+      category: 'Web Portal',
+      desc: 'Dynamic catalog & direct WhatsApp lead qualification',
+      location: 'Regional SMB • West Bengal',
       status: 'DEPLOYED',
       mockTitle: 'BUSINESS COMMERCE',
       mockTag: 'CATALOG PORTAL BY NOVADESK',
@@ -570,12 +578,8 @@ export default function Home() {
     { q: 'Can you take over or redesign an existing project?', a: 'Yes. We frequently help businesses rescue sluggish, poorly architected, or abandoned codebases. We begin with a code audit and architectural assessment, identify key bottlenecks and security vulnerabilities, and formulate an incremental modernization roadmap without disrupting current operations.' },
     { q: 'What happens after launch? Do you provide warranty and support?', a: 'Every NovaDesk build includes a complimentary 30-day post-launch warranty covering any bug fixes, security monitoring, and minor adjustments. We also offer monthly maintenance, performance monitoring, and retainer engineering packages for ongoing feature development.' },
     { q: 'How do we communicate and track progress during development?', a: 'We maintain clear, structured communication through a dedicated WhatsApp or Slack channel, weekly demo milestones, and shared task tracking. You get regular staging preview links so you can interact with the product throughout the build rather than waiting until the end.' },
-    { q: 'What services does NovaDesk offer?', a: 'We engineer business websites, modern e-commerce storefronts, custom web applications, SaaS platforms, AI/workflow automation, and provide ongoing website maintenance and speed optimization.' },
-    { q: 'How long does a typical project take?', a: 'Timelines vary by scope. A modern business website typically takes 2–3 weeks, an e-commerce storefront takes 3–5 weeks, and a full custom web application or SaaS MVP takes 4–8 weeks. You get a guaranteed timeline during discovery.' },
-    { q: 'Do you work with startups, or only established businesses?', a: 'Both. We work with early-stage founders building their first MVP as well as established local and regional businesses looking to upgrade their digital presence and conversion.' },
-    { q: 'Can you integrate AI features into an existing product?', a: 'Yes — we specialize in adding practical AI/automation capabilities like context-aware chatbots, document parsing, and automated qualification pipelines into existing platforms without requiring a complete rebuild.' },
-    { q: 'Do you sign NDAs before starting a project?', a: 'Yes, we are happy to sign non-disclosure agreements to protect your idea, proprietary data, and business information before detailed technical discussions begin.' },
-    { q: 'How do I get started?', a: 'Schedule a free 20-minute discovery call or send your project specifications through our contact form. We will review your requirements and provide an honest technical breakdown within 24 hours.' }
+    { q: 'What services does NovaDesk offer?', a: 'As a Kolkata-based software development agency serving clients across West Bengal, Bihar, Odisha, Uttar Pradesh, and Pan-India, we engineer business websites, modern e-commerce storefronts, custom web applications, mobile apps, SaaS platforms, and AI/workflow automation with ongoing maintenance and speed optimization.' },
+    { q: 'How long does a typical project take?', a: 'Timelines vary by scope. A modern business website typically takes 2–3 weeks, an e-commerce storefront takes 3–5 weeks, and a full custom web application or SaaS MVP takes 4–8 weeks. You get a guaranteed timeline during discovery.' }
   ];
 
   const jsonLdSchema = [
@@ -623,9 +627,10 @@ export default function Home() {
       "areaServed": [
         "Kolkata",
         "West Bengal",
+        "Bihar",
+        "Odisha",
+        "Uttar Pradesh",
         "India",
-        "United States",
-        "United Kingdom",
         "Worldwide"
       ],
       "openingHoursSpecification": {
@@ -668,16 +673,14 @@ export default function Home() {
 
   return (
     <>
-      <SEO 
-        title="NovaDesk | Websites, Software & Digital Products Built for Growth"
-        description="NovaDesk helps businesses and startups design and build fast, modern websites, e-commerce platforms, and custom software. Direct founder communication, full code ownership, and transparent milestone delivery."
-        keywords="Custom Software Development Company Kolkata, Bespoke Software Engineering Kolkata, AI Software Development Agency Kolkata, Web Application Development Company Kolkata, B2B SaaS Product Engineering Kolkata, Mobile App Development Agency Kolkata, Next.js React Developers Kolkata, Agentic AI Workflows Kolkata, ERP CRM Software Development Kolkata, Best Software Development Company in Kolkata, Top AI Development Agency Kolkata India, Hire Software Developers Kolkata, Custom Software Development Company India, Agentic AI Workflows India, NovaDesk Kolkata, NovaDesk Harsh Prateek, Software development company West Bengal, AI software agency Bangalore / Mumbai / Delhi, Enterprise software development India"
+      <SEO
+        title="NovaDesk | Software Development Agency in Kolkata — Websites, Apps & AI"
+        description="Top software development agency in Kolkata serving West Bengal, Bihar, Odisha & UP. Custom websites, AI apps, SaaS & ERP with 100% code ownership. Book a call."
+        keywords="Software Development Agency in Kolkata, Custom Software Development Company Kolkata, Web Development Agency Kolkata, AI Software Development Kolkata, Mobile App Development Agency Kolkata, SaaS & ERP Developers Kolkata, Software Company in West Bengal, Software Development Company Bihar, Web & App Development Odisha, Software Development Agency Uttar Pradesh, Hire Software Developers Kolkata, NovaDesk Kolkata"
         url="/"
         canonical="https://www.novadesk.site/"
         schema={jsonLdSchema}
-      >
-        <link rel="preload" as="image" href="/novadesk_team_5_members_hero.webp" fetchpriority="high" type="image/webp" />
-      </SEO>
+      />
       <style>{`
         /* ── BASE ── */
         .nd { font-family: 'Space Grotesk', sans-serif; }
@@ -709,48 +712,112 @@ export default function Home() {
           box-shadow: 0 12px 30px rgba(13, 148, 136, 0.32);
         }
 
-        /* ── HERO ── */
-        .nd-hero { 
-          position: relative; 
-          overflow: hidden; 
-          padding: 80px 0 60px 0; 
-          background-color: #ffffff;
-          min-height: 560px;
+        .nd {
+          overflow-x: clip;
+          width: 100%;
         }
-        .nd-hero-bg-team {
-          position: absolute;
-          top: 0;
-          right: 0;
-          width: 50%;
-          height: 100%;
-          object-fit: cover;
-          object-position: center top;
-          z-index: 1;
-          filter: contrast(1.05) brightness(0.98);
-          opacity: 0.98;
+        @keyframes ndHeroFadeUp {
+          from { opacity: 0; transform: translateY(16px); }
+          to { opacity: 1; transform: translateY(0); }
         }
-        .nd-hero-overlay {
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(90deg, #ffffff 0%, #ffffff 45%, rgba(255, 255, 255, 0.75) 60%, rgba(255, 255, 255, 0) 100%);
-          z-index: 2;
-          pointer-events: none;
+        .nd-hero-left-anim {
+          animation: ndHeroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-        .nd-hero-inner { 
-          max-width: 1400px; 
-          margin: 0 auto; 
-          padding: 0 40px; 
+        .nd-pillars-section,
+        .nd-achievements,
+        .nd-expertise,
+        .nd-process,
+        .nd-compare,
+        .nd-industries-section,
+        .nd-why-work-section,
+        .nd-resource-section {
+          content-visibility: auto;
+          contain-intrinsic-size: auto 620px;
+        }
+
+        /* ── HERO (Concept 2: Light Editorial Architectural Grid + 3D Product Bento) ── */
+        .nd-hero {
+          position: relative;
+          overflow: hidden;
+          padding: 24px 0 32px 0;
+          background-color: #F7F9FF;
+          background-image:
+            radial-gradient(circle at 76% 48%, rgba(46, 41, 255, 0.09) 0%, transparent 52%),
+            linear-gradient(rgba(46, 41, 255, 0.045) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(46, 41, 255, 0.045) 1px, transparent 1px);
+          background-size: 100% 100%, 72px 72px, 72px 72px;
+        }
+        .nd-hero-inner {
+          max-width: 1400px;
+          margin: 0 auto;
+          padding: 0 28px;
           position: relative;
           z-index: 3;
-          display: flex;
-          justify-content: flex-start;
+          display: grid;
+          grid-template-columns: 0.86fr 1.14fr;
+          align-items: center;
+          gap: 20px;
         }
 
         /* LEFT SIDE — ENTERPRISE HERO STYLING */
-        .nd-hero-left { 
-          max-width: 580px; 
+        .nd-hero-left {
+          max-width: 570px;
           width: 100%;
-          padding-bottom: 40px; 
+          text-align: left;
+          justify-self: start;
+        }
+        .nd-hero-left .nd-subtext-sm {
+          margin: 0 0 24px 0 !important;
+        }
+        .nd-hero-trust-strip {
+          margin-top: 24px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+        .nd-hero-trust-label {
+          font-size: 12.5px;
+          font-weight: 600;
+          color: #64748B;
+        }
+        .nd-hero-trust-logos {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          color: #94A3B8;
+        }
+        .nd-hero-rating-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: #FFFFFF;
+          border: 1px solid rgba(46, 41, 255, 0.14);
+          padding: 5px 12px;
+          border-radius: 9999px;
+          font-size: 12px;
+          font-weight: 700;
+          color: #0A0A2E;
+          box-shadow: 0 4px 12px rgba(10, 10, 46, 0.04);
+        }
+
+        /* RIGHT SIDE — THREE.JS 3D HERO SHOWCASE (From hero-3d.html) */
+        .nd-hero-bento-stage {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+        }
+        .nd-hero-3d-wrap {
+          width: 100%;
+          max-width: 840px;
+          height: 660px;
+        }
+        .nd-hero-3d-wrap canvas {
+          display: block;
+          width: 100%;
+          height: 100%;
         }
         .nd-eyebrow { 
           display: inline-flex; 
@@ -765,7 +832,7 @@ export default function Home() {
           color: #2E29FF; 
           letter-spacing: 0.8px; 
           text-transform: uppercase; 
-          margin-bottom: 24px; 
+          margin-bottom: 22px; 
           backdrop-filter: blur(8px);
           box-shadow: 0 2px 10px rgba(46, 41, 255, 0.04);
         }
@@ -777,12 +844,12 @@ export default function Home() {
           box-shadow: 0 0 8px #2E29FF;
         }
         .nd-h1 { 
-          font-size: 52px; 
-          line-height: 1.15; 
-          letter-spacing: -1.8px; 
+          font-size: 50px; 
+          line-height: 1.12; 
+          letter-spacing: -1.6px; 
           color: #0F172A; 
           font-weight: 800; 
-          margin-bottom: 20px; 
+          margin-bottom: 18px; 
         }
         .nd-h1-blue { 
           color: #2E29FF; 
@@ -802,7 +869,7 @@ export default function Home() {
         }
         .nd-typing-cursor { display: inline-block; margin-left: 4px; color: #2E29FF; font-weight: 300; }
         .nd-typing-cursor.blink { opacity: 0; }
-        .nd-subtext-sm { font-size: 15.5px; line-height: 1.7; color: #475569; max-width: 530px; margin-bottom: 20px; font-weight: 450; }
+        .nd-subtext-sm { font-size: 15.5px; line-height: 1.68; color: #475569; max-width: 530px; margin-bottom: 18px; font-weight: 450; }
         .nd-industry-tags {
           display: flex;
           flex-wrap: wrap;
@@ -820,12 +887,12 @@ export default function Home() {
           border-radius: 20px;
           letter-spacing: 0.2px;
         }
-        .nd-cta-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 0; margin-bottom: 40px; align-items: center; }
+        .nd-cta-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 0; margin-bottom: 32px; align-items: center; }
         .nd-btn-primary { 
           display: inline-flex; 
           align-items: center; 
           gap: 8px; 
-          padding: 16px 36px; 
+          padding: 16px 34px; 
           background: linear-gradient(135deg, #2E29FF 0%, #1D18E0 100%); 
           color: #fff; 
           border-radius: 50px; 
@@ -908,18 +975,162 @@ export default function Home() {
         .nd-trust-name { font-size:13px; font-weight:700; color:#0A0A2E; line-height:1.2; }
         .nd-trust-label { font-size:11px; color:#6B7280; font-weight:400; text-transform:uppercase; letter-spacing:0.4px; margin-top:2px; }
 
-        /* ── DARK INTRO SECTION ── */
-        .nd-intro { background:#2E29FF; padding:72px 0; }
-        .nd-intro-inner { max-width:1330px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:40px; }
-        .nd-intro-text h2 { color:#fff; font-size:36px; max-width:600px; line-height:1.2; margin-bottom:12px; }
-        .nd-intro-text h2 em { color:#FFB6DB; font-style:normal; }
-        .nd-intro-text p { color:rgba(255,255,255,0.75); font-size:15px; max-width:560px; font-weight:400; }
-        .nd-intro-stats { display:flex; gap:32px; flex-wrap:wrap; }
-        .nd-intro-stat { text-align:center; }
-        .nd-intro-stat-num { font-size:48px; font-weight:700; color:#fff; line-height:1; }
-        .nd-intro-stat-num sub { font-size:20px; color:#FFB6DB; }
-        .nd-intro-stat-label { font-size:12px; color:#FFB6DB; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin-top:4px; }
-        .nd-intro-divider { width:1px; height:60px; background:rgba(255,255,255,0.2); align-self:center; }
+        /* ── DARK INTRO SECTION (Animated Multi-Stop Gradient + Exact Editorial 2x2 Grid) ── */
+        .nd-intro {
+          position: relative;
+          overflow: hidden;
+          background: linear-gradient(120deg, #090C24 0%, #1813A8 35%, #2E29FF 68%, #544EFF 100%);
+          background-size: 200% 200%;
+          animation: ndBlueShift 9s ease-in-out infinite;
+          padding: 78px 0;
+          border-top: 1px solid rgba(255, 255, 255, 0.12);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .nd-intro::before {
+          content: '';
+          position: absolute;
+          top: -120px;
+          right: -80px;
+          width: 460px;
+          height: 460px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(255, 182, 219, 0.22) 0%, rgba(123, 120, 255, 0.14) 45%, transparent 72%);
+          filter: blur(60px);
+          pointer-events: none;
+          z-index: 0;
+        }
+        .nd-intro::after {
+          content: '';
+          position: absolute;
+          bottom: -140px;
+          left: -80px;
+          width: 440px;
+          height: 440px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(46, 41, 255, 0.45) 0%, transparent 72%);
+          filter: blur(65px);
+          pointer-events: none;
+          z-index: 0;
+        }
+        .nd-intro-inner {
+          position: relative;
+          z-index: 2;
+          max-width: 1380px;
+          margin: 0 auto;
+          padding: 0 32px;
+          display: grid;
+          grid-template-columns: 0.9fr 1.15fr;
+          align-items: center;
+          gap: 64px;
+        }
+        .nd-intro-eyebrow {
+          display: block;
+          font-size: 11.5px;
+          font-weight: 700;
+          letter-spacing: 1.8px;
+          text-transform: uppercase;
+          color: rgba(255, 255, 255, 0.72);
+          margin-bottom: 14px;
+        }
+        .nd-intro-text h2 { color: #fff; font-size: clamp(32px, 3.2vw, 42px); max-width: 520px; line-height: 1.14; letter-spacing: -0.8px; margin: 0 0 16px 0; }
+        .nd-intro-text h2 em { color: #FFB6DB; font-style: normal; }
+        .nd-intro-text p { color: rgba(255, 255, 255, 0.82); font-size: 15px; max-width: 460px; font-weight: 400; margin: 0 0 26px 0 !important; line-height: 1.62; }
+        .nd-intro-actions {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+          flex-wrap: wrap;
+        }
+        .nd-intro-btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 12px 24px;
+          border-radius: 9999px;
+          background: #FFFFFF;
+          color: #1813A8 !important;
+          font-size: 13.5px;
+          font-weight: 700;
+          text-decoration: none;
+          box-shadow: 0 10px 24px rgba(6, 9, 24, 0.25);
+          transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .nd-intro-btn-primary:hover {
+          transform: translateY(-2px);
+          background: #F4F6FF;
+        }
+        .nd-intro-btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 13.5px;
+          font-weight: 600;
+          color: rgba(255, 255, 255, 0.88) !important;
+          text-decoration: none;
+          transition: color 0.2s ease, transform 0.2s ease;
+        }
+        .nd-intro-btn-secondary:hover {
+          color: #FFB6DB !important;
+          transform: translateY(1px);
+        }
+
+        .nd-intro-grid-2x2 {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          border-top: 1px solid rgba(255, 255, 255, 0.22);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+        }
+        .nd-intro-cell {
+          padding: 28px 34px;
+          text-align: left;
+          transition: background 0.22s ease;
+        }
+        .nd-intro-cell:hover {
+          background: rgba(255, 255, 255, 0.04);
+        }
+        .nd-intro-cell:nth-child(1),
+        .nd-intro-cell:nth-child(2) {
+          border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+        }
+        .nd-intro-cell:nth-child(odd) {
+          border-right: 1px solid rgba(255, 255, 255, 0.22);
+        }
+        .nd-intro-cell-num {
+          font-size: 50px;
+          font-weight: 800;
+          color: #FFB6DB;
+          line-height: 1;
+          letter-spacing: -1.2px;
+        }
+        .nd-intro-cell-dash {
+          width: 24px;
+          height: 2px;
+          background: rgba(255, 182, 219, 0.85);
+          margin: 14px 0 12px 0;
+        }
+        .nd-intro-cell-title {
+          font-size: 16.5px;
+          font-weight: 700;
+          color: #FFFFFF;
+          line-height: 1.28;
+          margin: 0 0 5px 0;
+        }
+        .nd-intro-cell-desc {
+          font-size: 13.5px;
+          line-height: 1.48;
+          color: rgba(255, 255, 255, 0.78);
+          margin: 0 !important;
+        }
+        @media (max-width: 960px) {
+          .nd-intro-inner {
+            grid-template-columns: 1fr;
+            gap: 24px;
+          }
+          .nd-intro-text h2,
+          .nd-intro-text p {
+            max-width: 100%;
+          }
+        }
 
         /* ── DUAL ROW AUTO-SCROLLING TICKER ── */
         .nd-logos { 
@@ -1028,91 +1239,351 @@ export default function Home() {
           100% { transform: translateX(-50%); }
         }
 
-        /* ── WHY DIFFERENT ── */
+        /* ── WHY CHOOSE NOVADESK (Dark + 3 Animated Royal-Blue Cards) ── */
         .nd-achievements { 
-          background-color: #2E29FF;
-          background-image: 
-            linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-          background-size: 26px 26px;
+          background-color: #060918;
           position: relative;
           overflow: hidden;
-          padding: 100px 0;
+          padding: 96px 0;
           color: #ffffff;
-        }
-        .nd-achievements .nd-section-tag {
-          color: #FFB6DB;
-        }
-        .nd-achievements .nd-section-h2 {
-          color: #ffffff;
-        }
-        .nd-achievements .nd-section-sub {
-          color: rgba(255, 255, 255, 0.85);
-        }
-        .nd-industries-section .nd-section-tag {
-          color: #FFB6DB !important;
-        }
-        .nd-industries-section .nd-section-h2 {
-          color: #ffffff !important;
-        }
-        .nd-industries-section .nd-section-sub {
-          color: rgba(255, 255, 255, 0.85) !important;
         }
         .nd-achievements::before {
           content: '';
           position: absolute;
-          top: -200px;
-          left: -100px;
-          width: 600px;
-          height: 600px;
+          top: -180px;
+          right: -120px;
+          width: 820px;
+          height: 820px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(46, 41, 255, 0.04) 0%, transparent 70%);
+          background: radial-gradient(circle, rgba(46, 41, 255, 0.62) 0%, rgba(46, 41, 255, 0.22) 45%, transparent 72%);
           filter: blur(80px);
           pointer-events: none;
           z-index: 0;
+          will-change: transform;
+          animation: ndAuroraDrift 7s ease-in-out infinite alternate;
         }
         .nd-achievements::after {
           content: '';
           position: absolute;
           bottom: -200px;
-          right: -100px;
-          width: 600px;
-          height: 600px;
+          left: -140px;
+          width: 780px;
+          height: 780px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(255, 182, 219, 0.16) 0%, transparent 70%);
-          filter: blur(80px);
+          background: radial-gradient(circle, rgba(70, 66, 255, 0.55) 0%, rgba(46, 41, 255, 0.2) 45%, transparent 72%);
+          filter: blur(85px);
           pointer-events: none;
           z-index: 0;
+          will-change: transform;
+          animation: ndAuroraDriftLeft 8.5s ease-in-out infinite alternate;
         }
-        .nd-achievements-inner { max-width: 1650px; margin: 0 auto; padding: 0 30px; position: relative; z-index: 2; }
+        @keyframes ndAuroraDrift {
+          0% { transform: translate3d(0, 0, 0) scale(1); }
+          50% { transform: translate3d(-150px, 90px, 0) scale(1.14); }
+          100% { transform: translate3d(-260px, 20px, 0) scale(0.96); }
+        }
+        @keyframes ndAuroraDriftLeft {
+          0% { transform: translate3d(0, 0, 0) scale(1); }
+          50% { transform: translate3d(160px, -85px, 0) scale(1.16); }
+          100% { transform: translate3d(260px, -25px, 0) scale(0.98); }
+        }
+        @keyframes ndBlueShift {
+          0% { background-position: 0% 20%; }
+          50% { background-position: 100% 80%; }
+          100% { background-position: 0% 20%; }
+        }
+        .nd-achievements-inner { max-width: 1380px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+        .nd-why-top-bar {
+          width: 84px;
+          height: 6px;
+          border-radius: 9999px;
+          background: #2E29FF;
+          margin: 0 auto 22px auto;
+          box-shadow: 0 0 20px rgba(46, 41, 255, 0.75);
+        }
+        .nd-why-h2 {
+          font-size: clamp(32px, 4.5vw, 48px);
+          font-weight: 400;
+          color: #FFFFFF;
+          margin: 0 0 12px 0;
+          text-align: center;
+          letter-spacing: -0.8px;
+          line-height: 1.15;
+        }
+        .nd-why-h2 strong {
+          font-weight: 800;
+        }
+        .nd-achievements .nd-why-sub {
+          display: block;
+          width: 100%;
+          max-width: 560px;
+          margin: 0 auto !important;
+          font-size: 15.5px;
+          color: rgba(255, 255, 255, 0.78);
+          line-height: 1.55;
+          text-align: center !important;
+        }
         .nd-section-tag { display:inline-flex; align-items:center; justify-content:center; gap:10px; font-size:14px; font-weight:700; color:#2E29FF; text-transform:uppercase; letter-spacing:1px; margin:0 auto 12px auto; text-align:center; }
         .nd-section-tag::before, .nd-section-tag::after { content:'✦'; font-size:12px; color:#FFB6DB; }
         .nd-section-h2 { font-size:40px; font-weight:800; color:#0A0A2E; margin-bottom:16px; text-align:center; }
         .nd-section-sub { font-size:16px; color:#6B7280; font-weight:400; max-width:680px; margin:0 auto; line-height:1.6; text-align:center; display:block; }
-        .nd-why-choose-slider-wrap {
-          width: 100%;
+        /* ── 3-CARD DARK + ANIMATED ROYAL BLUE LAYOUT (Matches Reference) ── */
+        .nd-why-dock-wrap {
           position: relative;
-          padding: 30px 0;
-          margin-top: 40px;
-          overflow: hidden;
-          white-space: nowrap;
+          margin-top: 48px;
+          padding: 0 28px 34px 28px;
         }
-        .nd-why-choose-slider-track {
+        .nd-why-dock-bg {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          top: 120px;
+          background: rgba(46, 41, 255, 0.14);
+          border: 1px solid rgba(46, 41, 255, 0.28);
+          border-radius: 28px;
+          z-index: 0;
+        }
+        .nd-why-cards-3 {
+          position: relative;
+          z-index: 2;
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 18px;
+        }
+        .nd-why-card-blue {
+          background: linear-gradient(155deg, #2E29FF 0%, #1B15D4 50%, #4642FF 100%);
+          background-size: 200% 200%;
+          animation: ndBlueShift 7s ease-in-out infinite;
+          border: 1.5px solid rgba(255, 255, 255, 0.45);
+          border-radius: 22px;
+          padding: 34px 20px 32px 20px;
+          text-align: center;
           display: flex;
-          gap: 24px;
-          width: max-content;
-          animation: nd-ticker 35s linear infinite;
+          flex-direction: column;
+          align-items: center;
+          box-shadow: 0 20px 44px rgba(10, 10, 46, 0.45);
+          transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
         }
-        .nd-why-choose-slider-wrap:hover .nd-why-choose-slider-track {
-          animation-play-state: paused;
+        .nd-why-card-blue:hover {
+          transform: translateY(-8px);
+          border-color: rgba(255, 255, 255, 0.85);
+          box-shadow: 0 28px 56px rgba(46, 41, 255, 0.42);
         }
-        @keyframes nd-ticker {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(calc(-50% - 12px)); }
+        .nd-why-card-icon {
+          color: #FFFFFF;
+          margin-bottom: 20px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
-        .nd-why-choose-card-container {
-          width: 400px;
-          flex-shrink: 0;
+        .nd-why-card-blue h3 {
+          font-size: 19px;
+          font-weight: 800;
+          color: #FFFFFF !important;
+          line-height: 1.25;
+          margin: 0 0 12px 0;
+        }
+        .nd-why-card-blue p {
+          font-size: 13.5px;
+          line-height: 1.6;
+          color: rgba(255, 255, 255, 0.88) !important;
+          margin: 0;
+          max-width: 240px;
+        }
+        .nd-why-dock-url {
+          position: relative;
+          z-index: 2;
+          text-align: center;
+          margin-top: 28px;
+          font-size: 14.5px;
+          font-weight: 500;
+          letter-spacing: 0.4px;
+          color: rgba(255, 255, 255, 0.85);
+        }
+        @media (max-width: 1180px) {
+          .nd-why-cards-3 {
+            grid-template-columns: repeat(3, 1fr);
+          }
+        }
+        @media (max-width: 900px) {
+          .nd-why-dock-wrap {
+            padding: 0;
+          }
+          .nd-why-dock-bg {
+            display: none;
+          }
+          .nd-why-cards-3 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+          }
+          .nd-why-card-blue {
+            padding: 20px 14px;
+            border-radius: 16px;
+          }
+          .nd-why-card-blue:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+          }
+          .nd-why-card-icon {
+            margin-bottom: 12px;
+          }
+          .nd-why-card-blue h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+          }
+          .nd-why-card-blue p {
+            font-size: 12.5px;
+            line-height: 1.48;
+          }
+        }
+
+        /* ── INDUSTRIES WE SERVE (Matches Why Choose NovaDesk Dark + Animated Blue Cards) ── */
+        .nd-industries-section {
+          background-color: #060918;
+          position: relative;
+          overflow: hidden;
+          padding: 100px 0;
+          color: #ffffff;
+        }
+        .nd-industries-section::before {
+          content: '';
+          position: absolute;
+          top: -180px;
+          right: -120px;
+          width: 820px;
+          height: 820px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(46, 41, 255, 0.62) 0%, rgba(46, 41, 255, 0.22) 45%, transparent 72%);
+          filter: blur(80px);
+          pointer-events: none;
+          z-index: 0;
+          will-change: transform;
+          animation: ndAuroraDrift 7s ease-in-out infinite alternate;
+        }
+        .nd-industries-section::after {
+          content: '';
+          position: absolute;
+          bottom: -200px;
+          left: -140px;
+          width: 780px;
+          height: 780px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(70, 66, 255, 0.55) 0%, rgba(46, 41, 255, 0.2) 45%, transparent 72%);
+          filter: blur(85px);
+          pointer-events: none;
+          z-index: 0;
+          will-change: transform;
+          animation: ndAuroraDriftLeft 8.5s ease-in-out infinite alternate;
+        }
+        .nd-industries-inner {
+          max-width: 1380px;
+          margin: 0 auto;
+          padding: 0 24px;
+          position: relative;
+          z-index: 2;
+        }
+        .nd-industries-section .nd-ind-sub {
+          display: block;
+          width: 100%;
+          max-width: 640px;
+          margin: 0 auto !important;
+          font-size: 15.5px;
+          color: rgba(255, 255, 255, 0.78);
+          line-height: 1.58;
+          text-align: center !important;
+        }
+        .nd-ind-dock-wrap {
+          position: relative;
+          margin-top: 48px;
+          padding: 0 28px 34px 28px;
+        }
+        .nd-ind-dock-bg {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          top: 110px;
+          background: rgba(46, 41, 255, 0.14);
+          border: 1px solid rgba(46, 41, 255, 0.28);
+          border-radius: 28px;
+          z-index: 0;
+        }
+        .nd-ind-grid {
+          position: relative;
+          z-index: 2;
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 18px;
+        }
+        .nd-ind-card-blue {
+          background: linear-gradient(155deg, #2E29FF 0%, #1B15D4 50%, #4642FF 100%);
+          background-size: 200% 200%;
+          animation: ndBlueShift 7s ease-in-out infinite;
+          border: 1.5px solid rgba(255, 255, 255, 0.42);
+          border-radius: 22px;
+          padding: 30px 22px 26px 22px;
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: space-between;
+          box-shadow: 0 20px 44px rgba(10, 10, 46, 0.45);
+          transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+        }
+        .nd-ind-card-blue:hover {
+          transform: translateY(-8px);
+          border-color: rgba(255, 255, 255, 0.85);
+          box-shadow: 0 28px 56px rgba(46, 41, 255, 0.42);
+        }
+        .nd-ind-card-icon {
+          color: #FFFFFF;
+          margin-bottom: 18px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .nd-ind-card-blue h3 {
+          font-size: 18.5px;
+          font-weight: 800;
+          color: #FFFFFF !important;
+          line-height: 1.28;
+          margin: 0 0 10px 0;
+        }
+        .nd-ind-card-blue p {
+          font-size: 13.5px;
+          line-height: 1.58;
+          color: rgba(255, 255, 255, 0.86) !important;
+          margin: 0 !important;
+        }
+        .nd-ind-card-tag {
+          margin-top: 20px;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: rgba(255, 255, 255, 0.14);
+          border: 1px solid rgba(255, 255, 255, 0.25);
+          padding: 5px 12px;
+          border-radius: 9999px;
+          font-size: 11px;
+          font-weight: 800;
+          letter-spacing: 0.7px;
+          color: #FFFFFF;
+          text-transform: uppercase;
+        }
+        @media (max-width: 1180px) {
+          .nd-ind-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+        @media (max-width: 720px) {
+          .nd-ind-dock-wrap { padding: 0; }
+          .nd-ind-dock-bg { display: none; }
+          .nd-ind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+          .nd-ind-card-blue { padding: 18px 12px; border-radius: 16px; }
+          .nd-ind-card-icon { margin-bottom: 10px; }
+          .nd-ind-card-blue h3 { font-size: 14.5px; margin-bottom: 6px; }
+          .nd-ind-card-blue p { font-size: 12px; line-height: 1.45; }
+          .nd-ind-card-tag { margin-top: 12px; font-size: 9.5px; padding: 4px 8px; }
         }
 
         /* ── INDUSTRIES SLIDER (REVERSE TICKER) ── */
@@ -1169,10 +1640,9 @@ export default function Home() {
           transform: scale(1.08);
         }
 
-        /* ── PORTFOLIO / PRODUCT CATALOG (NOW BLOG) ── */
+        /* ── PORTFOLIO / BLOG SECTION (Dark Background + Animated Royal Blue Glow) ── */
         .nd-portfolio {
-          background-color: #2E29FF;
-          background-image: linear-gradient(135deg, #2E29FF 0%, #150E63 100%);
+          background-color: #060918;
           padding: 100px 0;
           color: white;
           position: relative;
@@ -1187,12 +1657,26 @@ export default function Home() {
         .nd-portfolio::before {
           content: '';
           position: absolute;
-          top: -150px; right: -150px;
-          width: 500px; height: 500px;
-          background: radial-gradient(circle, rgba(46, 41, 255, 0.15) 0%, transparent 70%);
+          top: -180px; right: -120px;
+          width: 820px; height: 820px;
+          background: radial-gradient(circle, rgba(46, 41, 255, 0.6) 0%, rgba(46, 41, 255, 0.22) 45%, transparent 72%);
           border-radius: 50%;
-          filter: blur(60px);
+          filter: blur(80px);
           pointer-events: none;
+          will-change: transform;
+          animation: ndAuroraDrift 7.5s ease-in-out infinite alternate;
+        }
+        .nd-portfolio::after {
+          content: '';
+          position: absolute;
+          bottom: -200px; left: -140px;
+          width: 780px; height: 780px;
+          background: radial-gradient(circle, rgba(70, 66, 255, 0.52) 0%, rgba(46, 41, 255, 0.2) 45%, transparent 72%);
+          border-radius: 50%;
+          filter: blur(85px);
+          pointer-events: none;
+          will-change: transform;
+          animation: ndAuroraDriftLeft 9s ease-in-out infinite alternate;
         }
         .nd-portfolio-inner {
           max-width: 1330px;
@@ -1412,42 +1896,222 @@ export default function Home() {
         }
 
         /* ── EXPERTISE / SERVICES ── */
-        .nd-expertise { background:#fff; padding:100px 0; position:relative; }
-        .nd-expertise-inner { max-width:1330px; margin:0 auto; padding:0 40px; }
-        .nd-expertise-header { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:end; margin-bottom:60px; text-align:left; }
-        .nd-expertise-desc { font-size:15.5px; color:#4B5563; line-height:1.65; font-weight:400; margin:0 0 16px 0; }
-        .nd-expertise-desc:last-child { margin-bottom:0; }
-        
-        .nd-services-wrapper { display:grid; grid-template-columns:310px 1fr; gap:40px; background:#F4F5FC; border-radius:28px; padding:40px; border:1px solid rgba(46,41,255,0.03); }
-        .nd-service-nav { background:#ffffff; padding:24px; display:flex; flex-direction:column; gap:8px; border-radius:20px; box-shadow:0 10px 30px rgba(46, 41, 255, 0.03); border:1px solid rgba(46,41,255,0.06); }
-        .nd-tab-btn { display:flex; align-items:center; gap:12px; padding:14px 18px; border-radius:10px; border:none; background:transparent; font-family:inherit; font-size:14.5px; font-weight:700; color:#4B5563; cursor:pointer; text-align:left; transition:all 0.2s; }
-        .nd-tab-btn:hover { background:rgba(46,41,255,0.05); color:#2E29FF; }
-        .nd-tab-btn.active { background:#2E29FF; color:#ffffff; }
-        .nd-tab-btn svg { flex-shrink:0; color:inherit; }
-        
-        .nd-service-content { padding:20px 10px; text-align:left; }
-        .nd-service-article { display:none; }
-        .nd-service-article.active { display:block; }
-        .nd-service-title { font-size:30px; font-weight:800; color:#2E29FF; margin-bottom:16px; }
-        .nd-service-desc-detail { font-size:16px; color:#4B5563; line-height:1.65; margin-bottom:32px; font-weight:400; }
-        .nd-service-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(46, 41, 255, 0.08); border: 1px solid rgba(46, 41, 255, 0.08); border-radius: 12px; overflow: hidden; margin-top: 24px; }
-        .nd-service-link-card { padding: 16px; background: #fff; text-decoration: none; display: flex; flex-direction: column; transition: background 0.15s; }
+        .nd-expertise {
+          background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FF 100%);
+          padding: 104px 0;
+          position: relative;
+          overflow-x: clip;
+        }
+        .nd-expertise-inner { max-width: 1330px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 2; }
+        .nd-expertise-header {
+          display: grid;
+          grid-template-columns: 1fr 1.1fr;
+          gap: 56px;
+          align-items: end;
+          margin-bottom: 48px;
+          text-align: left;
+        }
+        .nd-expertise-h2 {
+          font-size: clamp(32px, 3.8vw, 44px);
+          font-weight: 800;
+          color: #0A0A2E;
+          line-height: 1.15;
+          letter-spacing: -0.8px;
+          margin: 0;
+          text-align: left;
+        }
+        .nd-expertise-h2 span { color: #2E29FF; }
+        .nd-expertise .nd-expertise-desc { font-size: 15.5px; color: #4B5563; line-height: 1.65; font-weight: 400; margin: 0 0 14px 0 !important; }
+        .nd-expertise .nd-expertise-desc:last-child { margin-bottom: 0 !important; }
+
+        .nd-services-wrapper {
+          display: grid;
+          grid-template-columns: 300px 1fr;
+          gap: 24px;
+          background: #EEF1FC;
+          border-radius: 30px;
+          padding: 24px;
+          border: 1px solid rgba(46, 41, 255, 0.1);
+          box-shadow: 0 24px 60px rgba(10, 10, 46, 0.06);
+        }
+        .nd-service-nav {
+          background: #ffffff;
+          padding: 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          border-radius: 22px;
+          box-shadow: 0 10px 30px rgba(46, 41, 255, 0.05);
+          border: 1px solid rgba(46, 41, 255, 0.07);
+          align-self: start;
+          position: sticky;
+          top: 108px;
+        }
+        .nd-tab-btn {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 13px 16px;
+          border-radius: 13px;
+          border: 1px solid transparent;
+          background: transparent;
+          font-family: inherit;
+          font-size: 14px;
+          font-weight: 700;
+          color: #4B5563;
+          cursor: pointer;
+          text-align: left;
+          transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .nd-tab-btn-main { display: flex; align-items: center; gap: 11px; }
+        .nd-tab-btn-arrow { font-size: 14px; opacity: 0; transform: translateX(-4px); transition: opacity 0.2s ease, transform 0.2s ease; }
+        .nd-tab-btn:hover { background: rgba(46, 41, 255, 0.06); color: #2E29FF; }
+        .nd-tab-btn.active {
+          background: linear-gradient(135deg, #2E29FF 0%, #4E49FF 100%);
+          color: #ffffff;
+          box-shadow: 0 10px 24px rgba(46, 41, 255, 0.28);
+        }
+        .nd-tab-btn.active .nd-tab-btn-arrow { opacity: 1; transform: translateX(0); }
+        .nd-tab-btn svg { flex-shrink: 0; color: inherit; }
+
+        .nd-service-content {
+          background: #ffffff;
+          border-radius: 22px;
+          padding: 36px;
+          text-align: left;
+          border: 1px solid rgba(46, 41, 255, 0.08);
+          box-shadow: 0 12px 32px rgba(10, 10, 46, 0.04);
+        }
+        .nd-service-article { display: none; }
+        .nd-service-article.active { display: block; animation: ndTabFadeIn 0.28s ease-out; }
+        @keyframes ndTabFadeIn {
+          from { opacity: 0; transform: translateY(6px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .nd-service-top-row {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 20px;
+          flex-wrap: nowrap;
+          margin-bottom: 14px;
+        }
+        .nd-service-title {
+          flex: 1;
+          min-width: 0;
+          font-size: clamp(24px, 2.3vw, 28px);
+          font-weight: 800;
+          color: #0A0A2E;
+          margin: 0;
+          line-height: 1.25;
+          letter-spacing: -0.5px;
+        }
+        .nd-service-pill-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          flex-shrink: 0;
+          white-space: nowrap;
+          font-size: 13px;
+          font-weight: 700;
+          color: #2E29FF;
+          background: rgba(46, 41, 255, 0.08);
+          padding: 8px 16px;
+          border-radius: 9999px;
+          text-decoration: none;
+          margin-top: 2px;
+          transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+        .nd-service-pill-link:hover { background: #2E29FF; color: #ffffff; transform: translateY(-1px); }
+        .nd-service-content .nd-service-desc-detail { font-size: 15.5px; color: #4B5563; line-height: 1.68; margin: 0 0 28px 0 !important; font-weight: 400; max-width: 780px; }
+        .nd-service-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .nd-service-link-card {
+          padding: 20px 22px;
+          background: #F8F9FF;
+          border: 1px solid rgba(46, 41, 255, 0.09);
+          border-radius: 16px;
+          text-decoration: none;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+          gap: 8px;
+          transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
         .nd-service-link-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-        .nd-service-link-card:hover { background: #F8F9FF; }
-        .nd-service-link-title { font-size: 15px; font-weight: 700; color: #0A0A2E; margin-bottom: 4px; transition: color 0.15s; }
+        .nd-service-link-card:hover {
+          background: #ffffff;
+          border-color: rgba(46, 41, 255, 0.32);
+          transform: translateY(-3px);
+          box-shadow: 0 12px 26px rgba(46, 41, 255, 0.09);
+        }
+        .nd-service-link-head { display: flex; align-items: flex-start; gap: 10px; }
+        .nd-service-link-num {
+          font-size: 11px;
+          font-weight: 800;
+          color: #2E29FF;
+          background: rgba(46, 41, 255, 0.1);
+          padding: 3px 8px;
+          border-radius: 6px;
+          letter-spacing: 0.4px;
+          flex-shrink: 0;
+          margin-top: 2px;
+        }
+        .nd-service-link-title { font-size: 15px; font-weight: 700; color: #0A0A2E; line-height: 1.35; transition: color 0.18s; }
         .nd-service-link-card:hover .nd-service-link-title { color: #2E29FF; }
-        .nd-service-link-desc { font-size: 13px; color: #6B7280; line-height: 1.4; font-weight: 400; }
-        
-        .nd-expertise-cta { background:linear-gradient(95deg, #2E29FF 0%, #7B78FF 100%); border-radius:24px; padding:32px 48px; display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:40px; box-shadow:0 16px 40px rgba(46,41,255,0.12); }
-        .nd-expertise-cta h3 { font-size:22px; font-weight:800; color:#ffffff; margin:0; }
-        
+        .nd-service-link-desc { font-size: 13.5px; color: #6B7280; line-height: 1.52; font-weight: 400; margin: 0; }
+
+        .nd-service-whofor {
+          margin-top: 24px;
+          background: linear-gradient(90deg, rgba(46, 41, 255, 0.07) 0%, rgba(46, 41, 255, 0.02) 100%);
+          border: 1px solid rgba(46, 41, 255, 0.15);
+          border-radius: 16px;
+          padding: 18px 22px;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+        .nd-service-whofor-tag {
+          font-size: 11px;
+          font-weight: 800;
+          color: #2E29FF;
+          text-transform: uppercase;
+          letter-spacing: 0.8px;
+          background: rgba(46, 41, 255, 0.1);
+          padding: 4px 10px;
+          border-radius: 9999px;
+          flex-shrink: 0;
+        }
+        .nd-service-whofor-text { font-size: 14px; color: #374151; font-weight: 500; line-height: 1.55; }
+
+        .nd-expertise-cta {
+          position: relative;
+          overflow: hidden;
+          background: linear-gradient(105deg, #090C24 0%, #1B1799 52%, #2E29FF 100%);
+          border-radius: 24px;
+          padding: 32px 44px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 24px;
+          margin-top: 32px;
+          box-shadow: 0 20px 44px rgba(10, 10, 46, 0.16);
+        }
+        .nd-expertise-cta-copy h3 { font-size: 22px; font-weight: 800; color: #ffffff; margin: 0 0 6px 0; }
+        .nd-expertise-cta-copy p { font-size: 14.5px; color: rgba(255, 255, 255, 0.78); margin: 0; }
+
         @media (max-width:1024px) {
-          .nd-services-wrapper { grid-template-columns:1fr; gap:32px; padding:24px; }
-          .nd-service-nav { padding:16px; }
+          .nd-services-wrapper { grid-template-columns: 1fr; gap: 20px; padding: 18px; }
+          .nd-service-nav { position: static; padding: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+          .nd-service-content { padding: 24px; }
         }
         @media (max-width:768px) {
-          .nd-expertise-header { grid-template-columns:1fr; gap:20px; }
-          .nd-expertise-cta { flex-direction:column; text-align:center; padding:32px 24px; }
+          .nd-expertise { padding: 72px 0; }
+          .nd-expertise-header { grid-template-columns: 1fr; gap: 20px; margin-bottom: 32px; }
+          .nd-service-top-row { flex-wrap: wrap; gap: 12px; }
+          .nd-service-links { grid-template-columns: 1fr; }
+          .nd-expertise-cta { flex-direction: column; text-align: center; padding: 28px 22px; }
         }
 
         /* ── PROJECT SHOWCASE CARDS ── */
@@ -1621,15 +2285,51 @@ export default function Home() {
         }
 
         /* ── HOW I WORK ── */
-        .nd-process { background:#2E29FF; padding:100px 0; color:#ffffff; }
-        .nd-process-inner { max-width:1330px; margin:0 auto; padding:0 40px; }
+        .nd-process {
+          background-color: #060918;
+          position: relative;
+          overflow: hidden;
+          padding: 100px 0;
+          color: #ffffff;
+        }
+        .nd-process::before {
+          content: '';
+          position: absolute;
+          top: -180px;
+          right: -120px;
+          width: 820px;
+          height: 820px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(46, 41, 255, 0.62) 0%, rgba(46, 41, 255, 0.22) 45%, transparent 72%);
+          filter: blur(80px);
+          pointer-events: none;
+          z-index: 0;
+          will-change: transform;
+          animation: ndAuroraDrift 7s ease-in-out infinite alternate;
+        }
+        .nd-process::after {
+          content: '';
+          position: absolute;
+          bottom: -200px;
+          left: -140px;
+          width: 780px;
+          height: 780px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(70, 66, 255, 0.55) 0%, rgba(46, 41, 255, 0.2) 45%, transparent 72%);
+          filter: blur(85px);
+          pointer-events: none;
+          z-index: 0;
+          will-change: transform;
+          animation: ndAuroraDriftLeft 8.5s ease-in-out infinite alternate;
+        }
+        .nd-process-inner { max-width:1330px; margin:0 auto; padding:0 40px; position: relative; z-index: 2; }
         .nd-process-header-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:60px; align-items:flex-end; margin-bottom:60px; text-align:left; }
         .nd-process-tag { font-size:13px; font-weight:700; color:#FFB6DB; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
         .nd-process-h2 { font-size:42px; font-weight:800; color:#ffffff; line-height:1.2; margin:0; }
         .nd-process-sub { font-size:16px; line-height:1.65; color:rgba(255, 255, 255, 0.85); margin:0; font-weight:400; }
         .nd-process-steps { display:grid; grid-template-columns:repeat(5, 1fr); gap:16px; }
-        .nd-step { border:1.5px solid rgba(255, 255, 255, 0.35); background:rgba(255, 255, 255, 0.02); border-radius:20px; padding:24px 18px; display:flex; flex-direction:column; gap:20px; transition:all 0.3s cubic-bezier(0.16, 1, 0.3, 1); text-align:left; }
-        .nd-step:hover { background:rgba(255, 255, 255, 0.08); border-color:rgba(255, 255, 255, 0.7); transform:translateY(-6px); }
+        .nd-step { border:1px solid rgba(255, 255, 255, 0.16); background:rgba(255, 255, 255, 0.04); backdrop-filter:blur(10px); border-radius:20px; padding:24px 18px; display:flex; flex-direction:column; gap:20px; transition:all 0.3s cubic-bezier(0.16, 1, 0.3, 1); text-align:left; }
+        .nd-step:hover { background:rgba(46, 41, 255, 0.14); border-color:rgba(120, 116, 255, 0.65); transform:translateY(-6px); box-shadow:0 16px 36px rgba(46, 41, 255, 0.22); }
         .nd-step-badge { width:32px; height:32px; border-radius:50%; background:#ffffff; color:#2E29FF; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex-shrink:0; }
         .nd-step-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
         .nd-step-list li { font-size:13.5px; line-height:1.5; color:rgba(255, 255, 255, 0.95); position:relative; padding-left:16px; font-weight:400; }
@@ -1645,10 +2345,17 @@ export default function Home() {
 
         @media (max-width:1024px) {
           .nd-process-header-grid { grid-template-columns:1fr; gap:20px; }
-          .nd-process-steps { grid-template-columns:repeat(2, 1fr); }
+          .nd-process-steps { grid-template-columns:repeat(2, minmax(0, 1fr)); gap: 12px; }
+          .nd-step:last-child:nth-child(odd) { grid-column: 1 / -1; }
         }
         @media (max-width:640px) {
-          .nd-process-steps { grid-template-columns:1fr; }
+          .nd-process-inner { padding: 0 16px; }
+          .nd-process-steps { grid-template-columns:repeat(2, minmax(0, 1fr)); gap: 10px; }
+          .nd-step { padding: 14px 12px; gap: 10px; border-radius: 16px; min-width: 0; overflow: hidden; }
+          .nd-step > div:first-child { gap: 8px !important; width: 100%; }
+          .nd-step > div:first-child h3 { font-size: 14.5px !important; line-height: 1.25 !important; min-width: 0; flex: 1; overflow-wrap: break-word; }
+          .nd-step-badge { width: 26px; height: 26px; font-size: 11px; }
+          .nd-step-list li { font-size: 11.5px; line-height: 1.42; padding-left: 11px; }
         }
 
         /* ── COMPARISON TABLE ── */
@@ -1829,46 +2536,115 @@ export default function Home() {
           display: inline-block !important;
         }
 
-        /* ── FIVE PILLARS: ONE PRODUCT MINDSET (EXPERION ULTRA-SMOOTH REPLICA) ── */
+        /* ── FIVE PILLARS: ONE PRODUCT MINDSET (Redesigned Section Chrome, Cards Untouched) ── */
         .nd-pillars-section {
-          background-color: #ffffff;
-          padding: 100px 0 110px;
+          background: linear-gradient(180deg, #F7F9FF 0%, #FFFFFF 52%, #F2F5FF 100%);
+          background-image:
+            radial-gradient(circle at 12% 18%, rgba(46, 41, 255, 0.08) 0%, transparent 42%),
+            radial-gradient(circle at 88% 82%, rgba(99, 102, 241, 0.09) 0%, transparent 45%),
+            linear-gradient(180deg, #F7F9FF 0%, #FFFFFF 52%, #F2F5FF 100%);
+          padding: 104px 0 112px;
           position: relative;
           overflow: hidden;
+          border-top: 1px solid rgba(46, 41, 255, 0.06);
+          border-bottom: 1px solid rgba(46, 41, 255, 0.06);
         }
 
         .nd-pillars-container {
           max-width: 1540px;
           margin: 0 auto;
-          padding: 0 24px;
+          padding: 0 36px;
+          position: relative;
+          z-index: 2;
         }
 
         .nd-pillars-header {
-          margin-bottom: 40px;
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 40px;
+          flex-wrap: wrap;
+          margin-bottom: 44px;
           text-align: left;
         }
 
+        .nd-pillars-header-left {
+          max-width: 780px;
+        }
+
         .nd-pillars-subhead {
-          font-weight: 500;
-          font-size: 24px;
-          line-height: 1.2;
-          color: #1E293B;
-          margin: 0 0 12px 0;
-          letter-spacing: -0.4px;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-weight: 800;
+          font-size: 12px;
+          line-height: 1;
+          text-transform: uppercase;
+          letter-spacing: 1.1px;
+          color: #2E29FF;
+          background: rgba(46, 41, 255, 0.08);
+          border: 1px solid rgba(46, 41, 255, 0.16);
+          padding: 7px 14px;
+          border-radius: 9999px;
+          margin: 0 0 18px 0 !important;
+        }
+
+        .nd-pillars-subhead::before {
+          content: '';
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #2E29FF;
+          box-shadow: 0 0 8px rgba(46, 41, 255, 0.6);
         }
 
         .nd-pillars-title {
-          font-size: 52px;
-          font-weight: 700;
-          line-height: 1.15;
+          font-size: clamp(32px, 3.6vw, 48px);
+          font-weight: 800;
+          line-height: 1.14;
           letter-spacing: -1px;
           color: #0A0A2E;
-          margin: 0;
+          margin: 0 !important;
+        }
+
+        .nd-pillars-title span {
+          color: #2E29FF;
+        }
+
+        .nd-pillars-header-right {
+          max-width: 390px;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+
+        .nd-pillars-intro {
+          font-size: 15px;
+          line-height: 1.62;
+          color: #4B5563;
+          margin: 0 !important;
+        }
+
+        .nd-pillars-hint {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 12.5px;
+          font-weight: 700;
+          color: #1E1B4B;
+          background: #FFFFFF;
+          border: 1px solid rgba(46, 41, 255, 0.14);
+          padding: 7px 14px;
+          border-radius: 9999px;
+          box-shadow: 0 6px 18px rgba(46, 41, 255, 0.05);
         }
 
         @media (max-width: 768px) {
-          .nd-pillars-subhead { font-size: 19px; }
-          .nd-pillars-title { font-size: 34px; }
+          .nd-pillars-section { padding: 72px 0 80px; }
+          .nd-pillars-container { padding: 0 18px; }
+          .nd-pillars-header { gap: 20px; margin-bottom: 28px; }
+          .nd-pillars-title { font-size: 32px; }
         }
 
         /* ── ULTRA-SMOOTH HARDWARE-ACCELERATED FLEX TRACK ── */
@@ -2175,24 +2951,29 @@ export default function Home() {
           .nd-pillars-mobile-stack {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
             width: 100%;
           }
           .nd-pillar-mobile-card {
-            border-radius: 18px;
+            border-radius: 16px;
             overflow: hidden;
-            background: #000000;
+            background: #080A12;
             position: relative;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
             transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
           }
           .nd-pillar-mobile-header {
-            padding: 16px 20px;
+            padding: 18px 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 12px;
             cursor: pointer;
             background-color: var(--accent);
+            background-image: linear-gradient(110deg, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.18) 100%), var(--pillar-bg);
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: multiply;
             position: relative;
             z-index: 3;
             color: #ffffff;
@@ -2201,17 +2982,21 @@ export default function Home() {
             display: flex;
             align-items: center;
             gap: 14px;
+            min-width: 0;
           }
           .nd-pillar-mobile-num {
-            font-size: 22px;
-            font-weight: 300;
-            color: rgba(255, 255, 255, 0.6);
+            font-size: 20px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.65);
+            flex-shrink: 0;
           }
           .nd-pillar-mobile-title {
-            font-size: 18px;
-            font-weight: 500;
+            font-size: 17.5px;
+            font-weight: 600;
             color: #ffffff;
             margin: 0;
+            line-height: 1.25;
+            text-align: left;
           }
           .nd-pillar-mobile-toggle {
             font-size: 20px;
@@ -2555,48 +3340,194 @@ export default function Home() {
           }
         }
 
-        /* ── WHY CLIENTS WORK WITH US (COMPACT STYLES) ── */
-        .services_expertise .services-card-scroll .service_card {
-          padding: 16px 20px !important;
-          gap: 16px !important;
-          background: #ffffff !important;
-          border: 1px solid rgba(46, 41, 255, 0.08) !important;
-          border-radius: 16px !important;
-          margin-bottom: 16px !important;
-          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02) !important;
-          transition: transform 0.2s ease, border-color 0.2s ease !important;
+        /* ── WHY CLIENTS WORK WITH US (Modern Sticky Split + Elevated Cards) ── */
+        .nd-why-work-section {
+          background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FF 100%);
+          padding: 104px 0;
+          position: relative;
+          overflow-x: clip;
+          border-bottom: 1px solid rgba(46, 41, 255, 0.08);
         }
-        .services_expertise .services-card-scroll .service_card:hover {
-          transform: translateY(-2px) !important;
-          border-color: rgba(46, 41, 255, 0.25) !important;
+        .nd-why-work-inner {
+          max-width: 1330px;
+          margin: 0 auto;
+          padding: 0 40px;
+          display: grid;
+          grid-template-columns: 1fr 1.15fr;
+          gap: 64px;
+          align-items: start;
         }
-        .services_expertise .services-card-scroll .service_card .textbox {
-          gap: 4px !important;
+        .nd-why-work-left {
+          position: sticky;
+          top: 112px;
+          text-align: left;
         }
-        .services_expertise .services-card-scroll .service_card .textbox h3 {
-          font-size: 16.5px !important;
-          line-height: 22px !important;
-          font-weight: 700 !important;
-          color: #0A0A2E !important;
+        .nd-why-work-tag {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 12px;
+          font-weight: 800;
+          color: #2E29FF;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          background: rgba(46, 41, 255, 0.08);
+          border: 1px solid rgba(46, 41, 255, 0.16);
+          padding: 6px 14px;
+          border-radius: 9999px;
+          margin-bottom: 18px;
+        }
+        .nd-why-work-tag::before {
+          content: '';
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #2E29FF;
+        }
+        .nd-why-work-h2 {
+          font-size: clamp(32px, 3.6vw, 44px);
+          font-weight: 800;
+          color: #0A0A2E;
+          line-height: 1.16;
+          letter-spacing: -0.8px;
           margin: 0 !important;
         }
-        .services_expertise .services-card-scroll .service_card .textbox p {
-          font-size: 13.5px !important;
-          line-height: 20px !important;
-          color: #4B5563 !important;
+        .nd-why-work-h2 span { color: #2E29FF; }
+        .nd-why-work-desc {
+          font-size: 15.5px;
+          line-height: 1.68;
+          color: #4B5563;
+          margin: 18px 0 24px 0 !important;
+          max-width: 520px;
+        }
+        .nd-why-work-pills {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          margin-bottom: 30px;
+        }
+        .nd-why-work-pill {
+          font-size: 12.5px;
+          font-weight: 700;
+          color: #1E1B4B;
+          background: #FFFFFF;
+          border: 1px solid rgba(46, 41, 255, 0.14);
+          padding: 7px 13px;
+          border-radius: 9999px;
+          box-shadow: 0 4px 12px rgba(46, 41, 255, 0.04);
+        }
+        .nd-why-work-cta {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 15px 28px;
+          background: linear-gradient(135deg, #2E29FF 0%, #4E49FF 100%);
+          color: #FFFFFF !important;
+          font-size: 14.5px;
+          font-weight: 700;
+          border-radius: 9999px;
+          text-decoration: none;
+          box-shadow: 0 12px 28px rgba(46, 41, 255, 0.28);
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .nd-why-work-cta:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 16px 34px rgba(46, 41, 255, 0.38);
+        }
+        .nd-why-work-cards {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+        .nd-why-work-card {
+          position: relative;
+          display: flex;
+          align-items: flex-start;
+          gap: 18px;
+          padding: 22px 24px;
+          background: #FFFFFF;
+          border: 1px solid rgba(46, 41, 255, 0.1);
+          border-radius: 20px;
+          box-shadow: 0 10px 28px rgba(10, 10, 46, 0.04);
+          transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+          text-align: left;
+        }
+        .nd-why-work-card:hover {
+          transform: translateY(-4px);
+          border-color: rgba(46, 41, 255, 0.34);
+          box-shadow: 0 18px 38px rgba(46, 41, 255, 0.1);
+        }
+        .nd-why-work-icon {
+          width: 48px;
+          height: 48px;
+          border-radius: 14px;
+          background: linear-gradient(135deg, #2E29FF 0%, #5B57FF 100%);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #FFFFFF;
+          flex-shrink: 0;
+          box-shadow: 0 8px 18px rgba(46, 41, 255, 0.22);
+        }
+        .nd-why-work-card-body { flex: 1; min-width: 0; }
+        .nd-why-work-card-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          margin-bottom: 6px;
+        }
+        .nd-why-work-card-body h3 {
+          font-size: 18px;
+          font-weight: 800;
+          color: #0A0A2E;
+          margin: 0 !important;
+          line-height: 1.3;
+        }
+        .nd-why-work-num {
+          font-size: 11.5px;
+          font-weight: 800;
+          color: #2E29FF;
+          background: rgba(46, 41, 255, 0.08);
+          padding: 3px 9px;
+          border-radius: 9999px;
+          flex-shrink: 0;
+        }
+        .nd-why-work-card-body p {
+          font-size: 14.5px;
+          line-height: 1.58;
+          color: #4B5563;
           margin: 0 !important;
         }
-        .nd-why-clients-icon-box {
-          width: 40px !important;
-          height: 40px !important;
-          border-radius: 10px !important;
-          background: linear-gradient(135deg, #2E29FF 0%, #6366F1 100%) !important;
-          display: flex !important;
-          align-items: center !important;
-          justify-content: center !important;
-          color: #ffffff !important;
-          flex-shrink: 0 !important;
-          box-shadow: 0 4px 12px rgba(46, 41, 255, 0.12) !important;
+        @media (max-width: 1024px) {
+          .nd-why-work-inner { grid-template-columns: 1fr; gap: 36px; padding: 0 24px; }
+          .nd-why-work-left { position: static; }
+          .nd-why-work-cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+          }
+          .nd-why-work-card:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+          }
+        }
+        @media (max-width: 640px) {
+          .nd-why-work-section { padding: 60px 0; }
+          .nd-why-work-inner { padding: 0 16px; gap: 28px; }
+          .nd-why-work-cards { gap: 12px; }
+          .nd-why-work-card {
+            flex-direction: column;
+            padding: 16px 14px;
+            gap: 10px;
+            border-radius: 16px;
+          }
+          .nd-why-work-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+          }
+          .nd-why-work-card-body h3 { font-size: 14.5px; }
+          .nd-why-work-card-body p { font-size: 12px; line-height: 1.45; }
         }
         /* ── FINAL CTA ── */
         .nd-final-cta { background:#0A0A2E; padding:100px 0; text-align:center; position:relative; overflow:hidden; }
@@ -2617,24 +3548,34 @@ export default function Home() {
 
         /* ── RESPONSIVE ── */
         @media (max-width:1024px) {
-          .nd-hero { padding: 0 0 30px 0 !important; min-height: auto !important; }
-          .nd-hero-inner { max-width: 100% !important; padding: 0 24px !important; justify-content: center !important; }
+          .nd-hero { padding: 48px 0 56px 0 !important; }
+          .nd-hero-inner { max-width: 100% !important; padding: 0 24px !important; grid-template-columns: 1fr !important; gap: 36px !important; }
           .nd-hero-left { max-width: 100% !important; text-align: center !important; margin: 0 auto !important; padding-bottom: 0 !important; }
           .nd-eyebrow { margin: 0 auto 20px auto !important; }
           .nd-h1 { font-size: 42px !important; letter-spacing: -1.2px !important; text-align: center !important; margin-bottom: 16px !important; }
           .nd-typing-box { margin: 0 auto 24px auto !important; text-align: center !important; width: fit-content !important; max-width: 100% !important; }
-          .nd-subtext-sm { text-align: center !important; margin: 0 auto 20px auto !important; }
+          .nd-subtext-sm { text-align: center !important; margin: 0 auto 24px auto !important; }
           .nd-industry-tags { justify-content: center !important; margin: 0 auto 28px auto !important; }
-          .nd-cta-row { justify-content: center !important; margin: 0 auto 28px auto !important; }
-          .nd-rating-row { justify-content: center !important; margin: 0 auto !important; }
-          .nd-hero-bg-team { position: relative !important; width: 100% !important; max-width: 540px !important; height: auto !important; margin: 24px auto 0 auto !important; display: block !important; right: auto !important; top: auto !important; object-fit: contain !important; }
-          .nd-hero-overlay { display: none !important; }
+          .nd-cta-row { justify-content: center !important; margin: 0 auto !important; }
+          .nd-hero-trust-strip { justify-content: center !important; }
+          .nd-hero-bento-stage { min-height: auto !important; align-items: center !important; }
+          .nd-bento-3d-group { transform: none !important; }
 
-          .nd-stats-grid { grid-template-columns:repeat(2,1fr); }
+          .nd-stats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
           .nd-services-wrapper { grid-template-columns:1fr; }
-          .nd-service-nav { flex-direction:row; flex-wrap:wrap; border-right:none; border-bottom:1px solid rgba(46,41,255,0.08); }
-          .nd-service-links { grid-template-columns:repeat(2,1fr); }
-          .nd-process-steps { grid-template-columns:repeat(2,1fr); }
+          .nd-service-nav {
+            position: static !important;
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 8px !important;
+            border-right: none;
+            border-bottom: 1px solid rgba(46,41,255,0.08);
+          }
+          .nd-tab-btn:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+          }
+          .nd-service-links { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+          .nd-process-steps { grid-template-columns:repeat(2, minmax(0, 1fr)); }
           .nd-process-steps::before { display:none; }
           .nd-expertise-header { grid-template-columns:1fr; }
           .nd-logo-grid { grid-template-columns:repeat(3,1fr); }
@@ -2653,20 +3594,20 @@ export default function Home() {
           .fintech_grid.grid-4 { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width:768px) {
-          .nd-hero { padding: 8px 0 20px 0 !important; }
-          .nd-hero-inner { padding: 0 16px !important; }
-          .nd-hero-bg-team { max-width: 100% !important; height: auto !important; margin: 16px auto 0 auto !important; object-fit: contain !important; }
-          .nd-eyebrow { font-size: 11px !important; padding: 4px 12px !important; margin: 0 auto 12px auto !important; }
-          .nd-h1 { font-size: 32px !important; letter-spacing: -1px !important; line-height: 1.16 !important; margin-bottom: 12px !important; }
+          .nd-hero { padding: 28px 0 36px 0 !important; }
+          .nd-hero-inner { padding: 0 16px !important; gap: 24px !important; }
+          .nd-hero-3d-wrap { width: 100% !important; max-width: 440px !important; height: 350px !important; }
+          .nd-eyebrow { font-size: 11px !important; padding: 5px 12px !important; margin: 0 auto 14px auto !important; }
+          .nd-h1 { font-size: 32px !important; letter-spacing: -1px !important; line-height: 1.15 !important; margin-bottom: 12px !important; }
           .nd-typing-box { padding: 6px 16px !important; border-radius: 12px !important; margin: 0 auto 16px auto !important; }
           .nd-subtext-sm { font-size: 14px !important; line-height: 1.6 !important; margin: 0 auto 16px auto !important; }
           .nd-industry-tags { margin: 0 auto 20px auto !important; gap: 6px !important; }
           .nd-ind-tag { font-size: 11.5px !important; padding: 4px 10px !important; }
-          .nd-cta-row { flex-direction: column !important; width: 100% !important; gap: 12px !important; margin: 0 auto 24px auto !important; }
-          .nd-btn-primary, .nd-btn-outline { width: 100% !important; justify-content: center !important; padding: 14px 20px !important; font-size: 14.5px !important; }
-          .nd-rating-row { flex-direction: column !important; text-align: center !important; gap: 10px !important; }
+          .nd-cta-row { flex-direction: row !important; justify-content: center !important; flex-wrap: wrap !important; width: 100% !important; gap: 10px !important; margin: 0 auto 22px auto !important; }
+          .nd-btn-primary, .nd-btn-outline { width: auto !important; min-width: 155px !important; justify-content: center !important; padding: 13px 20px !important; font-size: 14px !important; }
+          .nd-rating-row { flex-direction: column !important; text-align: center !important; gap: 8px !important; }
 
-          /* Mobile Grid Collapse (1-column layout) */
+          /* Mobile 2-by-2 Grid Architecture (2+2+1 for 5 cards, 2+2+2 for 6 cards) */
           .nd-why-exist-grid,
           .nd-core-glance-grid,
           .nd-tech-showcase-grid,
@@ -2677,19 +3618,32 @@ export default function Home() {
           .nd-stats-grid,
           .nd-service-links,
           .nd-trust-badges {
-            grid-template-columns: 1fr !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
             gap: 12px !important;
+          }
+          .nd-why-exist-grid > *:last-child:nth-child(odd),
+          .nd-core-glance-grid > *:last-child:nth-child(odd),
+          .nd-tech-showcase-grid > *:last-child:nth-child(odd),
+          .nd-stats-grid > *:last-child:nth-child(odd),
+          .nd-trust-badges > *:last-child:nth-child(odd),
+          .nd-process-steps > *:last-child:nth-child(odd),
+          .nd-service-links > *:last-child:nth-child(odd) {
+            grid-column: 1 / -1 !important;
           }
 
           /* Services & Tab Buttons Mobile Optimization */
           .nd-expertise-inner { padding: 0 16px !important; }
-          .nd-services-wrapper { padding: 16px !important; border-radius: 20px !important; gap: 20px !important; }
+          .nd-services-wrapper { padding: 14px !important; border-radius: 20px !important; gap: 16px !important; }
           .nd-service-nav { padding: 10px !important; border-radius: 16px !important; width: 100% !important; box-sizing: border-box !important; }
-          .nd-tab-btn { width: 100% !important; justify-content: flex-start !important; padding: 12px 14px !important; box-sizing: border-box !important; }
-          .nd-service-content { padding: 8px 0 !important; }
-          .nd-service-links { gap: 12px !important; background: transparent !important; border: none !important; }
-          .nd-service-link-card { border-radius: 14px !important; border: 1px solid rgba(46, 41, 255, 0.1) !important; padding: 16px !important; width: 100% !important; box-sizing: border-box !important; }
-          .nd-service-link-card:last-child:nth-child(odd) { grid-column: auto !important; }
+          .nd-tab-btn { width: 100% !important; justify-content: space-between !important; padding: 10px 11px !important; font-size: 12.5px !important; box-sizing: border-box !important; border-radius: 11px !important; }
+          .nd-tab-btn-main { gap: 7px !important; min-width: 0; }
+          .nd-tab-btn-main span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+          .nd-service-content { padding: 18px 14px !important; border-radius: 16px !important; }
+          .nd-service-top-row { flex-wrap: wrap !important; gap: 10px !important; }
+          .nd-service-links { gap: 10px !important; background: transparent !important; border: none !important; }
+          .nd-service-link-card { border-radius: 14px !important; border: 1px solid rgba(46, 41, 255, 0.1) !important; padding: 14px 12px !important; width: 100% !important; box-sizing: border-box !important; }
+          .nd-service-link-title { font-size: 13.5px !important; }
+          .nd-service-link-desc { font-size: 12px !important; line-height: 1.45 !important; }
 
           /* General Padding Reductions */
           .nd-why-exist, .nd-core-glance, .nd-portfolio, .nd-achievements, 
@@ -2709,79 +3663,50 @@ export default function Home() {
             letter-spacing: 1px !important;
           }
           .nd-intro {
-            padding: 24px 0 28px 0 !important;
+            padding: 44px 0 !important;
           }
           .nd-intro-inner {
-            flex-direction: column !important;
-            align-items: center !important;
-            justify-content: flex-start !important;
-            text-align: center !important;
-            gap: 14px !important;
-            padding: 0 16px !important;
-            height: auto !important;
-            min-height: 0 !important;
+            display: grid !important;
+            grid-template-columns: 1fr !important;
+            text-align: left !important;
+            gap: 28px !important;
+            padding: 0 18px !important;
           }
           .nd-intro-text {
-            flex: 0 0 auto !important;
             width: 100% !important;
             max-width: 100% !important;
-            height: auto !important;
-            min-height: 0 !important;
             margin: 0 !important;
-            text-align: center !important;
+            text-align: left !important;
           }
           .nd-intro-text h2 {
-            font-size: 20px !important;
-            line-height: 1.25 !important;
-            margin-bottom: 6px !important;
-            text-align: center !important;
-            letter-spacing: -0.3px !important;
+            font-size: 28px !important;
+            line-height: 1.2 !important;
+            margin-bottom: 10px !important;
+            text-align: left !important;
+            letter-spacing: -0.5px !important;
           }
           .nd-intro-text p {
-            font-size: 13px !important;
-            line-height: 1.45 !important;
-            text-align: center !important;
-            max-width: 90% !important;
-            margin: 0 auto !important;
-            color: rgba(255, 255, 255, 0.8) !important;
+            font-size: 14px !important;
+            line-height: 1.5 !important;
+            text-align: left !important;
+            max-width: 100% !important;
+            margin: 0 0 20px 0 !important;
+            color: rgba(255, 255, 255, 0.82) !important;
           }
-          .nd-intro-stats {
-            flex: 0 0 auto !important;
-            height: auto !important;
-            min-height: 0 !important;
-            display: grid !important;
-            grid-template-columns: 1fr auto 1fr auto 1fr !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 4px !important;
-            width: 100% !important;
-            max-width: 360px !important;
-            margin: 0 auto !important;
-            padding: 0 !important;
+          .nd-intro-grid-2x2 {
+            grid-template-columns: repeat(2, 1fr) !important;
           }
-          .nd-intro-stat {
-            text-align: center !important;
-            padding: 0 2px !important;
-            min-width: 0 !important;
+          .nd-intro-cell {
+            padding: 20px 16px !important;
           }
-          .nd-intro-stat-num {
-            font-size: 24px !important;
-            line-height: 1 !important;
+          .nd-intro-cell-num {
+            font-size: 34px !important;
           }
-          .nd-intro-stat-num sub {
+          .nd-intro-cell-title {
+            font-size: 14px !important;
+          }
+          .nd-intro-cell-desc {
             font-size: 12px !important;
-          }
-          .nd-intro-stat-label {
-            font-size: 8.5px !important;
-            letter-spacing: 0.4px !important;
-            margin-top: 3px !important;
-            line-height: 1.15 !important;
-          }
-          .nd-intro-divider {
-            width: 1px !important;
-            height: 24px !important;
-            background: rgba(255, 255, 255, 0.25) !important;
-            display: block !important;
           }
           /* Headings */
           .nd-section-h2, .nd-process-h2, .nd-why-exist-h2, .nd-portfolio-h2 { font-size: 32px !important; }
@@ -2815,7 +3740,7 @@ export default function Home() {
             background: rgba(46, 41, 255, 0.45) !important;
           }
           .nd-compare-table { 
-            min-width: 780px !important; 
+            min-width: 600px !important; 
             width: 100%; 
             display: table !important;
           }
@@ -2825,32 +3750,39 @@ export default function Home() {
           .nd-compare-table thead th:last-child { background: #120ee3 !important; }
           .nd-compare-table tbody { display: table-row-group !important; }
           .nd-compare-table tr { display: table-row !important; border: none !important; padding: 0 !important; background: transparent !important; box-shadow: none !important; }
-          .nd-compare-table td, .nd-compare-table th { display: table-cell !important; border: none !important; border-bottom: 1px solid rgba(46, 41, 255, 0.06) !important; padding: 18px 20px !important; text-align: left !important; }
+          .nd-compare-table td, .nd-compare-table th { display: table-cell !important; border: none !important; border-bottom: 1px solid rgba(46, 41, 255, 0.06) !important; padding: 13px 12px !important; font-size: 12.5px !important; line-height: 1.45 !important; text-align: left !important; }
           .nd-compare-table tr:last-child td { border-bottom: none !important; }
           .nd-compare-table td::before { display: none !important; }
           
-          /* Column Widths & Wrapping Controls to prevent squeezing */
+          /* Sticky first column + clean widths on Mobile */
           .nd-compare-table th, .nd-compare-table td { 
-            width: 25% !important; 
-            min-width: 190px !important; 
+            width: 26% !important; 
+            min-width: 150px !important; 
             box-sizing: border-box !important;
             white-space: normal !important;
           }
           .nd-compare-table th:first-child, .nd-compare-table td:first-child { 
-            min-width: 150px !important; 
+            position: sticky !important;
+            left: 0 !important;
+            z-index: 2 !important;
+            min-width: 122px !important; 
             width: 22% !important; 
+            box-shadow: 4px 0 10px rgba(10, 10, 46, 0.06) !important;
+          }
+          .nd-compare-table td:first-child {
+            background: #ffffff !important;
           }
         }
         @media (max-width:640px) {
           .nd-h1 { font-size: 28px !important; }
           .nd-h1-blue { font-size: 28px !important; }
-          .nd-stats-grid { grid-template-columns:1fr; }
-          .nd-process-steps { grid-template-columns:1fr; }
-          .nd-logo-grid { grid-template-columns:repeat(2,1fr); }
-          .nd-projects-track { grid-template-columns:1fr; }
-          .nd-trust-badges { grid-template-columns:1fr; }
+          .nd-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+          .nd-process-steps { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+          .nd-logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+          .nd-projects-track { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+          .nd-trust-badges { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
           .nd-hero-right { padding-bottom: 0 !important; }
-          .nd-hero-left { padding-bottom: 20px !important; }
+          .nd-hero-left { padding-bottom: 8px !important; }
           
           /* Slider Cards - Spanning absolute screen edges with edge-to-edge flow */
           .nd-why-choose-slider-wrap, .nd-industries-slider-wrap { 
@@ -3242,33 +4174,18 @@ export default function Home() {
 
       <div className="nd">
 
-        {/* ── 1. HERO (BACKGROUND IMAGE + SEAMLESS OVERLAY BASED ON PAGE.CSS RP-HERO) ── */}
+        {/* ── 1. HERO (Light Editorial Architectural Grid + Deferred 3D Product Bento) ── */}
         <section className="nd-hero">
-          {/* Background image stretched across right side — LCP Optimized WebP */}
-          <img 
-            src="/novadesk_team_5_members_hero.webp" 
-            alt="NOVADESK Engineering & Product Team" 
-            className="nd-hero-bg-team"
-            width="960"
-            height="720"
-            fetchpriority="high"
-            decoding="sync"
-          />
-
-          {/* White Gradient Overlay for seamless left-to-right blend — matching page.css rp-hero-overlay */}
-          <div className="nd-hero-overlay" />
-
-          {/* Content layer */}
           <div className="nd-hero-inner">
-            <div className="nd-hero-left">
+            <div className="nd-hero-left nd-hero-left-anim">
               <div className="nd-eyebrow">
                 <span className="nd-eyebrow-dot" />
-                FULL-STACK SOFTWARE &amp; WEB DEVELOPMENT
+                NOW ACCEPTING Q3 PARTNERS
               </div>
-              <h1 className="nd-h1" style={{ textAlign: 'left' }}>
-                Websites, Software &amp; Digital Products <span className="nd-h1-blue">Built for Growth</span>
+              <h1 className="nd-h1">
+                Websites, Software &amp;<br />Digital Products <span className="nd-h1-blue">Built for<br />Growth</span>
               </h1>
-              <p className="nd-subtext-sm" style={{ textAlign: 'left' }}>
+              <p className="nd-subtext-sm">
                 NovaDesk helps businesses and startups design and engineer fast, modern websites, e-commerce stores, and custom software. No bloated templates. Full code ownership. Real engineering delivered on time.
               </p>
               <div className="nd-industry-tags">
@@ -3284,19 +4201,25 @@ export default function Home() {
                 <Link to="/case-studies" className="nd-btn-outline">View Our Work ↗</Link>
               </div>
               <div className="nd-rating-row">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <div className="nd-stars">{[...Array(5)].map((_,i) => <IconStar key={i} />)}</div>
+                <div className="nd-stars" aria-label="5 out of 5 stars">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
                 </div>
-                <div style={{ textAlign: 'left' }}>
-                  <div className="nd-rating-text" style={{ fontWeight: 700, color: '#0A0A2E' }}>
-                    Verified Milestone Delivery
-                  </div>
-                  <div style={{ fontSize: '12.5px', color: '#64748B' }}>
-                    Direct Founder Access • 100% IP &amp; Code Ownership
-                  </div>
+                <div>
+                  <div className="nd-rating-text">Verified Milestone Delivery</div>
+                  <div className="nd-rating-sub">Direct Founder Access • 100% IP &amp; Code Ownership</div>
                 </div>
               </div>
             </div>
+
+            <React.Suspense
+              fallback={
+                <div className="nd-hero-bento-stage" aria-hidden="true">
+                  <div className="nd-hero-3d-wrap" />
+                </div>
+              }
+            >
+              <HeroBentoShowcase />
+            </React.Suspense>
           </div>
         </section>
 
@@ -3324,23 +4247,42 @@ export default function Home() {
         <section className="nd-intro">
           <div className="nd-intro-inner">
             <div className="nd-intro-text">
+              <span className="nd-intro-eyebrow">Built Around Your Needs</span>
               <h2>Built for founders who are <em>tired of agency theater</em></h2>
-              <p>Direct access to a full-stack + AI builder who ships weekly milestones and answers your messages the same day.</p>
+              <p>Engineered in Kolkata for founders across West Bengal, Bihar, Odisha, and UP — direct access to full-stack + AI builders who ship weekly milestones and reply the same day.</p>
+              <div className="nd-intro-actions">
+                <Link to="/get-a-free-quote" className="nd-intro-btn-primary">
+                  Start a Project ↗
+                </Link>
+                <a href="#five-pillars" className="nd-intro-btn-secondary">
+                  Explore what we build ↓
+                </a>
+              </div>
             </div>
-            <div className="nd-intro-stats">
-              <div className="nd-intro-stat">
-                <div className="nd-intro-stat-num">3<sub>+</sub></div>
-                <div className="nd-intro-stat-label">Products Shipped</div>
+            <div className="nd-intro-grid-2x2">
+              <div className="nd-intro-cell">
+                <div className="nd-intro-cell-num">100%</div>
+                <div className="nd-intro-cell-dash" aria-hidden="true" />
+                <div className="nd-intro-cell-title">Code ownership</div>
+                <p className="nd-intro-cell-desc">Your code. Your product. Your ownership.</p>
               </div>
-              <div className="nd-intro-divider" />
-              <div className="nd-intro-stat">
-                <div className="nd-intro-stat-num">7<sub>day</sub></div>
-                <div className="nd-intro-stat-label">To First Milestone</div>
+              <div className="nd-intro-cell">
+                <div className="nd-intro-cell-num">0</div>
+                <div className="nd-intro-cell-dash" aria-hidden="true" />
+                <div className="nd-intro-cell-title">Hidden charges</div>
+                <p className="nd-intro-cell-desc">Clear scope and agreed pricing.</p>
               </div>
-              <div className="nd-intro-divider" />
-              <div className="nd-intro-stat">
-                <div className="nd-intro-stat-num">1<sub>dev</sub></div>
-                <div className="nd-intro-stat-label">Full Ownership</div>
+              <div className="nd-intro-cell">
+                <div className="nd-intro-cell-num">1:1</div>
+                <div className="nd-intro-cell-dash" aria-hidden="true" />
+                <div className="nd-intro-cell-title">Direct collaboration</div>
+                <p className="nd-intro-cell-desc">Work directly with the people building it.</p>
+              </div>
+              <div className="nd-intro-cell">
+                <div className="nd-intro-cell-num">24h</div>
+                <div className="nd-intro-cell-dash" aria-hidden="true" />
+                <div className="nd-intro-cell-title">Response commitment</div>
+                <p className="nd-intro-cell-desc">A reply within one business day.</p>
               </div>
             </div>
           </div>
@@ -3351,7 +4293,7 @@ export default function Home() {
           <div className="nd-logos-inner">
             <p className="nd-logos-title">Tech Stack We Ship With</p>
           </div>
-          
+
           <div className="nd-ticker-container">
             {/* Row 1: Left-to-Right */}
             <div className="nd-ticker-row">
@@ -3364,7 +4306,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            
+
             {/* Row 2: Right-to-Left */}
             <div className="nd-ticker-row">
               <div className="nd-ticker-track-rl">
@@ -3379,86 +4321,92 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 2. WHY NOVADESK EXISTS ── */}
-        <section className="nd-why-exist">
-          <div className="nd-why-exist-inner">
-            <div className="nd-why-exist-header">
-              <div>
-                <div className="nd-why-exist-tag">✦ Why NovaDesk Exists ✦</div>
-                <h2 className="nd-why-exist-h2">Built Because Most Software Partnerships Break Down.</h2>
+        {/* ── 2. WHY NOVADESK EXISTS (Commented Out - Not Required) ── */}
+        {/*
+          <section className="nd-why-exist">
+            <div className="nd-why-exist-inner">
+              <div className="nd-why-exist-header">
+                <div>
+                  <div className="nd-why-exist-tag">✦ Why NovaDesk Exists ✦</div>
+                  <h2 className="nd-why-exist-h2">Built Because Most Software Partnerships Break Down.</h2>
+                </div>
+                <div>
+                  <p className="nd-why-exist-sub">
+                    Most businesses don't need "another developer." They need a team that understands the product, ships on time, and doesn't disappear after the invoice is paid.
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="nd-why-exist-sub">
-                  Most businesses don't need "another developer." They need a team that understands the product, ships on time, and doesn't disappear after the invoice is paid.
+
+              <div className="nd-why-exist-grid">
+                <div className="nd-why-exist-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
+                    <h3 className="nd-why-exist-card-title">Freelancers<br />who vanish</h3>
+                    <div className="nd-why-exist-badge">⚠️</div>
+                  </div>
+                  <p className="nd-why-exist-card-desc">
+                    Leaving half-built code, zero documentation, and a scramble to find someone new who can pick up where they left off. You lose months, not just money.
+                  </p>
+                </div>
+
+                <div className="nd-why-exist-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
+                    <h3 className="nd-why-exist-card-title">Agencies that<br />oversell</h3>
+                    <div className="nd-why-exist-badge">⚠️</div>
+                  </div>
+                  <p className="nd-why-exist-card-desc">
+                    Impressive pitch decks followed by missed deadlines and features that don't actually work the way they were promised. You pay for process, not product.
+                  </p>
+                </div>
+
+                <div className="nd-why-exist-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
+                    <h3 className="nd-why-exist-card-title">In-house teams<br />stretched thin</h3>
+                    <div className="nd-why-exist-badge">⚠️</div>
+                  </div>
+                  <p className="nd-why-exist-card-desc">
+                    Your core team is busy keeping the lights on, and the new product idea sitting in your backlog never gets built. Growth stalls while competition moves.
+                  </p>
+                </div>
+
+                <div className="nd-why-exist-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
+                    <h3 className="nd-why-exist-card-title">AI hype without<br />real engineering</h3>
+                    <div className="nd-why-exist-badge">⚠️</div>
+                  </div>
+                  <p className="nd-why-exist-card-desc">
+                    Tools and vendors promising "AI-powered everything" without the underlying software discipline to make it reliable and secure in production.
+                  </p>
+                </div>
+              </div>
+
+              <div className="nd-why-exist-footer">
+                <p>
+                  <strong>NovaDesk exists to close that gap.</strong> We're a full-stack and AI development team that treats every project like it's our own product — because for us, your success is the only real measure of whether we did our job well.
+                </p>
+                <p>
+                  We're not a 500-person outsourcing shop, and we don't pretend to be. What we offer instead is direct access to the people actually building your product, clear communication at every step, and the technical range to handle a project end-to-end — from the first wireframe to the server it runs on.
                 </p>
               </div>
             </div>
-
-            <div className="nd-why-exist-grid">
-              {/* Card 1 */}
-              <div className="nd-why-exist-card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
-                  <h3 className="nd-why-exist-card-title">Freelancers<br />who vanish</h3>
-                  <div className="nd-why-exist-badge">⚠️</div>
-                </div>
-                <p className="nd-why-exist-card-desc">
-                  Leaving half-built code, zero documentation, and a scramble to find someone new who can pick up where they left off. You lose months, not just money.
-                </p>
-              </div>
-
-              {/* Card 2 */}
-              <div className="nd-why-exist-card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
-                  <h3 className="nd-why-exist-card-title">Agencies that<br />oversell</h3>
-                  <div className="nd-why-exist-badge">⚠️</div>
-                </div>
-                <p className="nd-why-exist-card-desc">
-                  Impressive pitch decks followed by missed deadlines and features that don't actually work the way they were promised. You pay for process, not product.
-                </p>
-              </div>
-
-              {/* Card 3 */}
-              <div className="nd-why-exist-card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
-                  <h3 className="nd-why-exist-card-title">In-house teams<br />stretched thin</h3>
-                  <div className="nd-why-exist-badge">⚠️</div>
-                </div>
-                <p className="nd-why-exist-card-desc">
-                  Your core team is busy keeping the lights on, and the new product idea sitting in your backlog never gets built. Growth stalls while competition moves.
-                </p>
-              </div>
-
-              {/* Card 4 */}
-              <div className="nd-why-exist-card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
-                  <h3 className="nd-why-exist-card-title">AI hype without<br />real engineering</h3>
-                  <div className="nd-why-exist-badge">⚠️</div>
-                </div>
-                <p className="nd-why-exist-card-desc">
-                  Tools and vendors promising "AI-powered everything" without the underlying software discipline to make it reliable and secure in production.
-                </p>
-              </div>
-            </div>
-
-            <div className="nd-why-exist-footer">
-              <p>
-                <strong>NovaDesk exists to close that gap.</strong> We're a full-stack and AI development team that treats every project like it's our own product — because for us, your success is the only real measure of whether we did our job well.
-              </p>
-              <p>
-                We're not a 500-person outsourcing shop, and we don't pretend to be. What we offer instead is direct access to the people actually building your product, clear communication at every step, and the technical range to handle a project end-to-end — from the first wireframe to the server it runs on.
-              </p>
-            </div>
-          </div>
-        </section>
+          </section>
+        */}
 
         {/* ── 3. FIVE PILLARS: ONE PRODUCT MINDSET (EXPERION REPLICA) ── */}
         <section className="nd-pillars-section" id="five-pillars">
           <div className="nd-pillars-container">
             <div className="nd-pillars-header">
-              <p className="nd-pillars-subhead">Five Pillars. One Product Mindset.</p>
-              <h2 className="nd-pillars-title">
-                Everything It Takes to Build<br />High-Impact Digital Products
-              </h2>
+              <div className="nd-pillars-header-left">
+                <p className="nd-pillars-subhead">Five Pillars • One Product Mindset</p>
+                <h2 className="nd-pillars-title">
+                  Everything It Takes to Build<br /><span>High-Impact Digital Products</span>
+                </h2>
+              </div>
+              <div className="nd-pillars-header-right">
+                <p className="nd-pillars-intro">
+                  From architecture and experience design to AI pipelines and QA — five unified engineering pillars working as one product team.
+                </p>
+                <span className="nd-pillars-hint">Hover any pillar to explore →</span>
+              </div>
             </div>
 
             {/* Desktop Flex Accordion Track (min-width: 992px) */}
@@ -3472,7 +4420,7 @@ export default function Home() {
                   aria-label={pillar.title + ' - ' + pillar.subhead}
                 >
                   {/* Background Fluid Texture Image */}
-                  <div 
+                  <div
                     className="nd-pillar-bg-layer"
                     style={{ backgroundImage: 'url(' + pillar.bgImage + ')' }}
                   />
@@ -3536,7 +4484,7 @@ export default function Home() {
                   <div
                     key={pillar.num}
                     className={'nd-pillar-mobile-card ' + (isActive ? 'is-active' : '')}
-                    style={{ '--accent': pillar.accent }}
+                    style={{ '--accent': pillar.accent, '--pillar-bg': `url(${pillar.bgImage})` }}
                   >
                     <div
                       className="nd-pillar-mobile-header"
@@ -3565,16 +4513,16 @@ export default function Home() {
                         <p className="expanded-summary" style={{ marginBottom: '18px' }}>
                           {pillar.summary}
                         </p>
-                        <Link 
-                          to={pillar.link} 
-                          style={{ 
-                            display: 'inline-flex', 
-                            alignItems: 'center', 
-                            gap: '8px', 
-                            color: '#ffffff', 
-                            textDecoration: 'none', 
+                        <Link
+                          to={pillar.link}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '8px',
+                            color: '#ffffff',
+                            textDecoration: 'none',
                             fontWeight: '600',
-                            fontSize: '14.5px' 
+                            fontSize: '14.5px'
                           }}
                         >
                           <span>Explore {pillar.title}</span>
@@ -3592,57 +4540,97 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── NEW: PORTFOLIO / PROJECT CATALOG ── */}
+        {/* ── WHY CHOOSE NOVADESK (Dark + 3 Animated Royal-Blue Cards) ── */}
         <section className="nd-achievements">
           <div className="nd-achievements-inner">
-            <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-              <div className="nd-section-tag">WHY CHOOSE NOVADESK</div>
-              <h2 className="nd-section-h2">What We Offer. Why It Matters.</h2>
-              <p className="nd-section-sub">We're not trying to be the biggest agency in the market. We're trying to be the most reliable technical partner for the businesses we work with.</p>
-            </div>
+            <div className="nd-why-top-bar" aria-hidden="true" />
+            <h2 className="nd-why-h2">
+              Why Choose <strong>NovaDesk?</strong>
+            </h2>
+            <p className="nd-why-sub">
+              Committed to delivering high-velocity software &amp; AI systems for your business needs.
+            </p>
 
-            <div className="nd-why-choose-slider-wrap">
-              <div className="nd-why-choose-slider-track">
-                {[
-                  { title: 'Full-Stack & AI Unified', desc: 'No juggling multiple vendors for design, development, and AI models. We handle it end-to-end.', image: '/assets/img/testimonials/why_choose_1.png', location: 'AI + Fullstack' },
-                  { title: 'Direct Access to Builders', desc: 'No account managers in the middle translating messages. Talk directly to the team coding your project.', image: '/assets/img/testimonials/why_choose_2.png', location: 'Direct Devs' },
-                  { title: 'Built to Scale', desc: 'Every product is architected with long-term growth in mind, using robust Next.js and Supabase structures.', image: '/assets/img/testimonials/why_choose_5.png', location: 'Scalable Stack' },
-                  { title: 'India-Rooted, Globally Capable', desc: 'We understand local business needs while holding ourselves to world-class engineering standards.', image: '/assets/img/testimonials/why_choose_6.png', location: 'India & Global' },
-                  { title: 'Post-Launch Partnership', desc: 'We do not disappear after deployment. Ongoing support and feature growth retainers keep you running.', image: '/assets/img/testimonials/why_choose_7.png', location: 'Ongoing Support' }
-                ].concat([
-                  { title: 'Full-Stack & AI Unified', desc: 'No juggling multiple vendors for design, development, and AI models. We handle it end-to-end.', image: '/assets/img/testimonials/why_choose_1.png', location: 'AI + Fullstack' },
-                  { title: 'Direct Access to Builders', desc: 'No account managers in the middle translating messages. Talk directly to the team coding your project.', image: '/assets/img/testimonials/why_choose_2.png', location: 'Direct Devs' },
-                  { title: 'Built to Scale', desc: 'Every product is architected with long-term growth in mind, using robust Next.js and Supabase structures.', image: '/assets/img/testimonials/why_choose_5.png', location: 'Scalable Stack' },
-                  { title: 'India-Rooted, Globally Capable', desc: 'We understand local business needs while holding ourselves to world-class engineering standards.', image: '/assets/img/testimonials/why_choose_6.png', location: 'India & Global' },
-                  { title: 'Post-Launch Partnership', desc: 'We do not disappear after deployment. Ongoing support and feature growth retainers keep you running.', image: '/assets/img/testimonials/why_choose_7.png', location: 'Ongoing Support' }
-                ]).map((item, i) => (
-                  <div key={i} className="nd-why-choose-card-container">
-                    <div style={{ height: '380px', display: 'flex', flexDirection: 'column', background: '#ffffff', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,0.06)', border: '1px solid rgba(46, 41, 255, 0.05)' }}>
-                      <div style={{ position: 'relative', width: '100%', height: '180px', overflow: 'hidden' }}>
-                        <img src={item.image} alt={item.title} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                      </div>
-                      <div style={{ flexGrow: 1, padding: '24px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', whiteSpace: 'normal' }}>
-                        <div>
-                          <p style={{ fontSize: '18px', fontWeight: '800', color: '#0A0A2E', margin: '0 0 8px 0', lineHeight: '1.3' }}>
-                            {item.title}
-                          </p>
-                          <span style={{ fontSize: '14.5px', color: '#555', display: 'block', fontWeight: '400', lineHeight: '1.5' }}>
-                            {item.desc}
-                          </span>
-                        </div>
-                        <div style={{ display: 'flex', justifyContent: 'flex-start', marginTop: '18px' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(46, 41, 255, 0.05)', padding: '6px 12px', borderRadius: '8px' }}>
-                            <svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M4.99967 13.6673C4.84412 13.6673 4.71079 13.6229 4.59968 13.534C4.48856 13.4451 4.40523 13.3284 4.34968 13.184C4.13856 12.5618 3.8719 11.9784 3.54967 11.434C3.23856 10.8895 2.79967 10.2507 2.23301 9.51732C1.66634 8.78398 1.20523 8.08398 0.849674 7.41732C0.50523 6.75065 0.333008 5.94509 0.333008 5.00065C0.333008 3.70065 0.783008 2.60065 1.68301 1.70065C2.59412 0.78954 3.69967 0.333984 4.99967 0.333984C6.29967 0.333984 7.39967 0.78954 8.29967 1.70065C9.21079 2.60065 9.66634 3.70065 9.66634 5.00065C9.66634 6.01176 9.4719 6.85621 9.08301 7.53398C8.70523 8.20065 8.26634 8.86176 7.76634 9.51732C7.16634 10.3173 6.71079 10.984 6.39967 11.5173C6.09968 12.0395 5.84968 12.5951 5.64967 13.184C5.59412 13.3395 5.50523 13.4618 5.38301 13.5507C5.2719 13.6284 5.14412 13.6673 4.99967 13.6673ZM4.99967 6.66732C5.46634 6.66732 5.86079 6.50621 6.18301 6.18398C6.50523 5.86176 6.66634 5.46732 6.66634 5.00065C6.66634 4.53398 6.50523 4.13954 6.18301 3.81732C5.86079 3.4951 5.46634 3.33398 4.99967 3.33398C4.53301 3.33398 4.13856 3.4951 3.81634 3.81732C3.49412 4.13954 3.33301 4.53398 3.33301 5.00065C3.33301 5.46732 3.49412 5.86176 3.81634 6.18398C4.13856 6.50621 4.53301 6.66732 4.99967 6.66732Z" fill="#2E29FF" />
-                            </svg>
-                            <span style={{ fontSize: '11px', color: '#2E29FF', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.6px' }}>{item.location}</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+            <div className="nd-why-dock-wrap">
+              <div className="nd-why-dock-bg" aria-hidden="true" />
+              <div className="nd-why-cards-3">
+                {/* Card 1 */}
+                <div className="nd-why-card-blue">
+                  <div className="nd-why-card-icon" aria-hidden="true">
+                    <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <polygon points="12 2 13.8 5.6 17.8 6.2 14.9 9 15.6 13 12 11.1 8.4 13 9.1 9 6.2 6.2 10.2 5.6 12 2" />
+                      <path d="M5 21a7 7 0 0 1 14 0" />
+                      <circle cx="12" cy="14" r="3" />
+                    </svg>
                   </div>
-                ))}
+                  <h3>Proven<br />Engineering</h3>
+                  <p>
+                    Years of shipping scalable web, SaaS, and AI products with consistent client satisfaction.
+                  </p>
+                </div>
+
+                {/* Card 2 */}
+                <div className="nd-why-card-blue">
+                  <div className="nd-why-card-icon" aria-hidden="true">
+                    <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="3.5" />
+                      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a3.5 3.5 0 0 1 0 6.74" />
+                    </svg>
+                  </div>
+                  <h3>Dedicated<br />Builders</h3>
+                  <p>
+                    Direct access to senior engineers working together without account-manager delays.
+                  </p>
+                </div>
+
+                {/* Card 3 */}
+                <div className="nd-why-card-blue">
+                  <div className="nd-why-card-icon" aria-hidden="true">
+                    <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                      <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                      <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+                      <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+                    </svg>
+                  </div>
+                  <h3>On-Time<br />Delivery</h3>
+                  <p>
+                    Projects shipped in weekly milestones with clean architecture and full code ownership.
+                  </p>
+                </div>
+
+                {/* Card 4 */}
+                <div className="nd-why-card-blue">
+                  <div className="nd-why-card-icon" aria-hidden="true">
+                    <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                      <polyline points="2 17 12 22 22 17" />
+                      <polyline points="2 12 12 17 22 12" />
+                    </svg>
+                  </div>
+                  <h3>Full-Stack &amp;<br />AI Unified</h3>
+                  <p>
+                    Design, cloud backend, and generative AI engineered together under one roof.
+                  </p>
+                </div>
+
+                {/* Card 5 */}
+                <div className="nd-why-card-blue">
+                  <div className="nd-why-card-icon" aria-hidden="true">
+                    <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <polyline points="9 12 11 14 15 10" />
+                    </svg>
+                  </div>
+                  <h3>Post-Launch<br />Partnership</h3>
+                  <p>
+                    Ongoing SLA monitoring, rapid iteration, and long-term scaling support.
+                  </p>
+                </div>
               </div>
+
             </div>
           </div>
         </section>
@@ -3651,15 +4639,15 @@ export default function Home() {
           <div className="nd-expertise-inner">
             <div className="nd-expertise-header">
               <div style={{ textAlign: 'left' }}>
-                <div className="nd-section-tag" style={{ color: '#2E29FF', margin: '0 0 12px 0', textAlign: 'left', justifyContent: 'flex-start' }}>✦ OUR SERVICES ✦</div>
-                <h2 className="nd-section-h2" style={{ fontSize: '40px', fontWeight: '800', color: '#0A0A2E', lineHeight: 1.2, textAlign: 'left' }}>Find The Right<br />Solutions For You</h2>
+                <div className="nd-section-tag" style={{ color: '#2E29FF', margin: '0 0 12px 0', textAlign: 'left', justifyContent: 'flex-start' }}>OUR SERVICES</div>
+                <h2 className="nd-expertise-h2">Find The Right<br /><span>Solutions For You</span></h2>
               </div>
               <div>
                 <p className="nd-expertise-desc">
                   NovaDesk operates like a mission-control center for your software needs — every service is built to integrate cleanly with the next, so your product scales without technical debt piling up behind it.
                 </p>
                 <p className="nd-expertise-desc">
-                  From custom web and mobile development to SaaS platforms, API systems, AI integration, and cloud infrastructure — we cover every layer of product development, so you get one reliable partner from idea to launch.
+                  From custom web and mobile development to SaaS platforms, API systems, AI integration, and cloud infrastructure — we cover every layer from idea to launch.
                 </p>
               </div>
             </div>
@@ -3667,43 +4655,52 @@ export default function Home() {
             <div className="nd-services-wrapper">
               <nav className="nd-service-nav" aria-label="Services navigation" role="tablist">
                 {Object.entries(tabs).map(([key, t]) => (
-                  <button 
-                    key={key} 
+                  <button
+                    key={key}
                     type="button"
                     role="tab"
                     id={`tab-${key}`}
                     aria-selected={activeTab === key}
                     aria-controls={`tabpanel-${key}`}
-                    className={`nd-tab-btn ${activeTab === key ? 'active' : ''}`} 
+                    className={`nd-tab-btn ${activeTab === key ? 'active' : ''}`}
                     onClick={() => setActiveTab(key)}
                   >
-                    {t.icon} {t.label}
+                    <span className="nd-tab-btn-main">{t.icon} {t.label}</span>
+                    <span className="nd-tab-btn-arrow" aria-hidden="true">→</span>
                   </button>
                 ))}
               </nav>
               <div className="nd-service-content">
                 {Object.entries(tabs).map(([key, t]) => (
-                  <article 
-                    key={key} 
+                  <article
+                    key={key}
                     role="tabpanel"
                     id={`tabpanel-${key}`}
                     aria-labelledby={`tab-${key}`}
                     className={`nd-service-article ${activeTab === key ? 'active' : ''}`}
                   >
-                    <h3 className="nd-service-title">{t.title}</h3>
+                    <div className="nd-service-top-row">
+                      <h3 className="nd-service-title">{t.title}</h3>
+                      <Link to="/get-a-free-quote" className="nd-service-pill-link">
+                        Start a Project ↗
+                      </Link>
+                    </div>
                     <p className="nd-service-desc-detail">{t.desc}</p>
                     <div className="nd-service-links">
                       {t.links.map((l, i) => (
                         <div key={i} className="nd-service-link-card">
-                          <span className="nd-service-link-title">{l.label}</span>
+                          <div className="nd-service-link-head">
+                            <span className="nd-service-link-num">{String(i + 1).padStart(2, '0')}</span>
+                            <span className="nd-service-link-title">{l.label}</span>
+                          </div>
                           <span className="nd-service-link-desc">{l.desc}</span>
                         </div>
                       ))}
                     </div>
                     {t.whothisfor && (
-                      <div style={{ marginTop: '24px', background: 'rgba(46,41,255,0.06)', borderLeft: '3px solid #2E29FF', borderRadius: '0 8px 8px 0', padding: '14px 20px' }}>
-                        <span style={{ fontSize: '12px', fontWeight: '700', color: '#2E29FF', textTransform: 'uppercase', letterSpacing: '0.8px' }}>Who this is for: </span>
-                        <span style={{ fontSize: '14px', color: '#555', fontWeight: '500' }}>{t.whothisfor}</span>
+                      <div className="nd-service-whofor">
+                        <span className="nd-service-whofor-tag">Who this is for</span>
+                        <span className="nd-service-whofor-text">{t.whothisfor}</span>
                       </div>
                     )}
                   </article>
@@ -3712,7 +4709,10 @@ export default function Home() {
             </div>
 
             <div className="nd-expertise-cta">
-              <h3>Ready to build something that actually works?</h3>
+              <div className="nd-expertise-cta-copy">
+                <h3>Ready to build something that actually works?</h3>
+                <p>Tell us what you&apos;re building — we&apos;ll map out the architecture, timeline, and engineering squad.</p>
+              </div>
               <Link to="/contact-us" className="nd-process-cta-btn" style={{ padding: '14px 28px', whiteSpace: 'nowrap' }}>
                 Schedule a Free Consultation ↗
               </Link>
@@ -3721,7 +4721,7 @@ export default function Home() {
         </section>
 
         {/* ── 6. PROJECT LOG ── */}
-        
+
 
         {/* ── 7. HOW WE WORK — OUR PROCESS ── */}
         <section id="how-i-work" className="nd-process">
@@ -3843,7 +4843,7 @@ export default function Home() {
                     <th></th>
                     <th>Freelancers</th>
                     <th>Large Agencies</th>
-                    <th style={{ background:'#120ee3' }}>NovaDesk ✦</th>
+                    <th style={{ background: '#120ee3' }}>NovaDesk ✦</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -3859,7 +4859,7 @@ export default function Home() {
                       <td data-label="Aspect"><strong>{f}</strong></td>
                       <td data-label="Freelancers">{a}</td>
                       <td data-label="Large Agencies">{b}</td>
-                      <td data-label="NovaDesk" style={{ color:'#2E29FF', fontWeight:'600' }}>{n}</td>
+                      <td data-label="NovaDesk" style={{ color: '#2E29FF', fontWeight: '600' }}>{n}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -3870,59 +4870,128 @@ export default function Home() {
         </section>
 
         {/* ── 8.5 INDUSTRIES WE SERVE ── */}
-        <section className="nd-industries-section" style={{ background:'#2E29FF', padding:'100px 0', overflow: 'hidden' }}>
-          <div style={{ maxWidth:'1650px', margin:'0 auto', padding:'0 30px' }}>
-            <div style={{ textAlign:'center', marginBottom:'40px' }}>
-              <div className="nd-section-tag" style={{ color: '#FFB6DB' }}>INDUSTRIES WE SERVE</div>
-              <h2 className="nd-section-h2" style={{ fontSize: '40px', fontWeight: '800', color: '#ffffff', marginTop: '12px' }}>Built for the Businesses That Drive Real Economies</h2>
-              <p className="nd-section-sub" style={{ marginTop: '10px', textAlign: 'center', color: 'rgba(255, 255, 255, 0.85)' }}>We work across both hyper-local businesses and broader India-wide and international clients — the same engineering discipline applies regardless of scale.</p>
-            </div>
+        <section className="nd-industries-section">
+          <div className="nd-industries-inner">
+            <div className="nd-why-top-bar" aria-hidden="true" />
+            <div className="nd-section-tag" style={{ color: '#FFB6DB', display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>INDUSTRIES WE SERVE</div>
+            <h2 className="nd-why-h2">
+              Built for the Businesses That <strong>Drive Real Economies</strong>
+            </h2>
+            <p className="nd-ind-sub">
+              We work across both hyper-local businesses and broader India-wide and international clients — the same engineering discipline applies regardless of scale.
+            </p>
 
-            <div className="nd-industries-slider-wrap">
-              <div className="nd-industries-slider-track">
+            <div className="nd-ind-dock-wrap">
+              <div className="nd-ind-dock-bg" aria-hidden="true" />
+              <div className="nd-ind-grid">
                 {[
-                  { title: 'Restaurants & Hospitality', desc: 'Online ordering systems, table booking platforms, and digital presence that drives footfall and repeat orders.', image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&auto=format&fit=crop&q=80', location: 'HOSPITALITY' },
-                  { title: 'Real Estate', desc: 'Property listing platforms, lead-capture systems, virtual tour integrations, and CRM connections for agents.', image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400&auto=format&fit=crop&q=80', location: 'REAL ESTATE' },
-                  { title: 'Startups & SaaS Founders', desc: 'MVP development, product scaling support, and technical guidance for founders without an in-house engineering team.', image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&auto=format&fit=crop&q=80', location: 'STARTUPS' },
-                  { title: 'EdTech', desc: 'Learning management systems, AI-assisted content tools, and student engagement platforms.', image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&auto=format&fit=crop&q=80', location: 'EDUCATION' },
-                  { title: 'Healthcare & Wellness', desc: 'Secure, privacy-conscious platforms for patient engagement, appointment booking, and digital health services.', image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400&auto=format&fit=crop&q=80', location: 'HEALTH' },
-                  { title: 'E-commerce', desc: 'Custom storefronts, inventory management, and conversion-optimized shopping experiences.', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&auto=format&fit=crop&q=80', location: 'ECOMMERCE' },
-                  { title: 'Professional Services', desc: 'Websites and internal tools that reflect credibility and streamline day-to-day operations.', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&auto=format&fit=crop&q=80', location: 'SERVICES' },
-                  { title: 'Local & Regional Businesses', desc: 'Digital transformation for businesses that have historically relied on offline growth — building an online presence.', image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=400&auto=format&fit=crop&q=80', location: 'LOCAL' }
-                ].concat([
-                  { title: 'Restaurants & Hospitality', desc: 'Online ordering systems, table booking platforms, and digital presence that drives footfall and repeat orders.', image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&auto=format&fit=crop&q=80', location: 'HOSPITALITY' },
-                  { title: 'Real Estate', desc: 'Property listing platforms, lead-capture systems, virtual tour integrations, and CRM connections for agents.', image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400&auto=format&fit=crop&q=80', location: 'REAL ESTATE' },
-                  { title: 'Startups & SaaS Founders', desc: 'MVP development, product scaling support, and technical guidance for founders without an in-house engineering team.', image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&auto=format&fit=crop&q=80', location: 'STARTUPS' },
-                  { title: 'EdTech', desc: 'Learning management systems, AI-assisted content tools, and student engagement platforms.', image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&auto=format&fit=crop&q=80', location: 'EDUCATION' },
-                  { title: 'Healthcare & Wellness', desc: 'Secure, privacy-conscious platforms for patient engagement, appointment booking, and digital health services.', image: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400&auto=format&fit=crop&q=80', location: 'HEALTH' },
-                  { title: 'E-commerce', desc: 'Custom storefronts, inventory management, and conversion-optimized shopping experiences.', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&auto=format&fit=crop&q=80', location: 'ECOMMERCE' },
-                  { title: 'Professional Services', desc: 'Websites and internal tools that reflect credibility and streamline day-to-day operations.', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&auto=format&fit=crop&q=80', location: 'SERVICES' },
-                  { title: 'Local & Regional Businesses', desc: 'Digital transformation for businesses that have historically relied on offline growth — helping them build an online presence.', image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=400&auto=format&fit=crop&q=80', location: 'LOCAL' }
-                ]).map((item, i) => (
-                  <div key={i} className="nd-industry-card-container">
-                    <div style={{ height: '380px', display: 'flex', flexDirection: 'column', background: '#ffffff', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,0.06)', border: '1px solid rgba(46, 41, 255, 0.05)' }}>
-                      <div style={{ position: 'relative', width: '100%', height: '180px', overflow: 'hidden' }}>
-                        <img src={item.image} alt={item.title} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  {
+                    title: 'Restaurants & Hospitality',
+                    desc: 'Online ordering systems, table booking platforms, and digital presence that drives footfall and repeat orders.',
+                    location: 'HOSPITALITY',
+                    icon: (
+                      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                        <path d="M7 2v20" />
+                        <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+                      </svg>
+                    )
+                  },
+                  {
+                    title: 'Real Estate',
+                    desc: 'Property listing platforms, lead-capture systems, virtual tour integrations, and CRM connections for agents.',
+                    location: 'REAL ESTATE',
+                    icon: (
+                      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M3 21h18" />
+                        <path d="M5 21V7l7-4 7 4v14" />
+                        <path d="M9 21v-6h6v6" />
+                        <path d="M9 9h.01" />
+                        <path d="M15 9h.01" />
+                        <path d="M9 12h.01" />
+                        <path d="M15 12h.01" />
+                      </svg>
+                    )
+                  },
+                  {
+                    title: 'Startups & SaaS Founders',
+                    desc: 'MVP development, product scaling support, and technical guidance for founders without an in-house engineering team.',
+                    location: 'STARTUPS',
+                    icon: (
+                      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                        <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+                        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+                      </svg>
+                    )
+                  },
+                  {
+                    title: 'EdTech',
+                    desc: 'Learning management systems, AI-assisted content tools, and student engagement platforms built for scale.',
+                    location: 'EDUCATION',
+                    icon: (
+                      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                      </svg>
+                    )
+                  },
+                  {
+                    title: 'Healthcare & Wellness',
+                    desc: 'Secure, privacy-conscious platforms for patient engagement, appointment booking, and digital health services.',
+                    location: 'HEALTH',
+                    icon: (
+                      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                        <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" />
+                      </svg>
+                    )
+                  },
+                  {
+                    title: 'E-commerce',
+                    desc: 'Custom storefronts, inventory management, and conversion-optimized shopping experiences.',
+                    location: 'ECOMMERCE',
+                    icon: (
+                      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="8" cy="21" r="1" />
+                        <circle cx="19" cy="21" r="1" />
+                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+                      </svg>
+                    )
+                  },
+                  {
+                    title: 'Professional Services',
+                    desc: 'Websites and internal tools that reflect credibility and streamline day-to-day operations.',
+                    location: 'SERVICES',
+                    icon: (
+                      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                      </svg>
+                    )
+                  },
+                  {
+                    title: 'Local & Regional Businesses',
+                    desc: 'Digital transformation for businesses that have historically relied on offline growth — building an online presence.',
+                    location: 'LOCAL',
+                    icon: (
+                      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                    )
+                  }
+                ].map((item, i) => (
+                  <div key={i} className="nd-ind-card-blue">
+                    <div>
+                      <div className="nd-ind-card-icon" aria-hidden="true">
+                        {item.icon}
                       </div>
-                      <div style={{ flexGrow: 1, padding: '24px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', whiteSpace: 'normal' }}>
-                        <div>
-                          <p style={{ fontSize: '18px', fontWeight: '800', color: '#0A0A2E', margin: '0 0 8px 0', lineHeight: '1.3' }}>
-                            {item.title}
-                          </p>
-                          <span style={{ fontSize: '14.5px', color: '#555', display: 'block', fontWeight: '400', lineHeight: '1.5' }}>
-                            {item.desc}
-                          </span>
-                        </div>
-                        <div style={{ display: 'flex', justifyContent: 'flex-start', marginTop: '18px' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(46, 41, 255, 0.05)', padding: '6px 12px', borderRadius: '8px' }}>
-                            <svg width="10" height="14" viewBox="0 0 10 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M4.99967 13.6673C4.84412 13.6673 4.71079 13.6229 4.59968 13.534C4.48856 13.4451 4.40523 13.3284 4.34968 13.184C4.13856 12.5618 3.8719 11.9784 3.54967 11.434C3.23856 10.8895 2.79967 10.2507 2.23301 9.51732C1.66634 8.78398 1.20523 8.08398 0.849674 7.41732C0.50523 6.75065 0.333008 5.94509 0.333008 5.00065C0.333008 3.70065 0.783008 2.60065 1.68301 1.70065C2.59412 0.78954 3.69967 0.333984 4.99967 0.333984C6.29967 0.333984 7.39967 0.78954 8.29967 1.70065C9.21079 2.60065 9.66634 3.70065 9.66634 5.00065C9.66634 6.01176 9.4719 6.85621 9.08301 7.53398C8.70523 8.20065 8.26634 8.86176 7.76634 9.51732C7.16634 10.3173 6.71079 10.984 6.39967 11.5173C6.09968 12.0395 5.84968 12.5951 5.64967 13.184C5.59412 13.3395 5.50523 13.4618 5.38301 13.5507C5.2719 13.6284 5.14412 13.6673 4.99967 13.6673ZM4.99967 6.66732C5.46634 6.66732 5.86079 6.50621 6.18301 6.18398C6.50523 5.86176 6.66634 5.46732 6.66634 5.00065C6.66634 4.53398 6.50523 4.13954 6.18301 3.81732C5.86079 3.4951 5.46634 3.33398 4.99967 3.33398C4.53301 3.33398 4.13856 3.4951 3.81634 3.81732C3.49412 4.13954 3.33301 4.53398 3.33301 5.00065C3.33301 5.46732 3.49412 5.86176 3.81634 6.18398C4.13856 6.50621 4.53301 6.66732 4.99967 6.66732Z" fill="#2E29FF" />
-                            </svg>
-                            <span style={{ fontSize: '11px', color: '#2E29FF', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.6px' }}>{item.location}</span>
-                          </div>
-                        </div>
-                      </div>
+                      <h3>{item.title}</h3>
+                      <p>{item.desc}</p>
                     </div>
+                    <span className="nd-ind-card-tag">{item.location}</span>
                   </div>
                 ))}
               </div>
@@ -3933,98 +5002,100 @@ export default function Home() {
 
 
         {/* ── 10. WHY CLIENTS WORK WITH US ── */}
-        <section className="services_expertise" style={{ background: '#F8F9FF', borderBottom: '1px solid rgba(46, 41, 255, 0.06)' }}>
-          <div className="container">
-            <div className="row">
-              <div className="col">
-                <div className="sticky-head">
-                  <span className="top-tag-blue">Why Clients Work With Us</span>
-                  <div className="head">
-                    <h2 style={{ fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: '38px', lineHeight: '48px', letterSpacing: '-0.5px', textTransform: 'capitalize', color: '#0F0D1D', paddingTop: '16px' }}>What You Can Expect Working With Us</h2>
-                    <p style={{ fontFamily: 'Space Grotesk', fontWeight: 400, fontSize: '15.5px', lineHeight: '25px', color: '#4B5563', paddingTop: '12px', margin: 0 }}>
-                      We're upfront about where we are as a company: NovaDesk is a focused, founder-led team — not a 500-person outsourcing operation. For many clients, that's exactly the point. You're not a ticket number in a queue. You get direct access to the people actually building your product, honest scoping instead of inflated promises, and a team that's genuinely invested in your product working.
-                    </p>
-                  </div>
-                  <div className="mt-5">
-                    <a href="/contact-us" className="btn-consultation-white">
-                      Get a free Consultation
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M16.0052 9.41421L7.39858 18.0208L5.98438 16.6066L14.591 8H7.00519V6H18.0052V17H16.0052V9.41421Z" fill="#2E29FF"></path>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
+        <section className="nd-why-work-section">
+          <div className="nd-why-work-inner">
+            <div className="nd-why-work-left">
+              <span className="nd-why-work-tag">Why Clients Work With Us</span>
+              <h2 className="nd-why-work-h2">
+                What You Can Expect<br /><span>Working With Us</span>
+              </h2>
+              <p className="nd-why-work-desc">
+                We&apos;re upfront about where we are as a company: NovaDesk is a focused, founder-led team — not a 500-person outsourcing operation. For many clients, that&apos;s exactly the point. You get direct access to the people building your product, honest scoping, and a team genuinely invested in your outcome.
+              </p>
+              <div className="nd-why-work-pills">
+                <span className="nd-why-work-pill">Founder-Led Delivery</span>
+                <span className="nd-why-work-pill">Honest Scoping</span>
+                <span className="nd-why-work-pill">Zero Black-Box Code</span>
               </div>
-              <div className="col">
-                <div className="services-card-scroll">
-                  {[
-                    { 
-                      title: 'Direct communication', 
-                      desc: 'Talk directly to the people writing your code — no relay through account managers.',
-                      icon: (
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                        </svg>
-                      )
-                    },
-                    { 
-                      title: 'Honest timelines & pricing', 
-                      desc: 'Even when that means saying "this will take longer than you\'d like".',
-                      icon: (
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <circle cx="12" cy="12" r="10"></circle>
-                          <polyline points="12 6 12 12 16 14"></polyline>
-                        </svg>
-                      )
-                    },
-                    { 
-                      title: 'Goal-oriented engineering', 
-                      desc: 'A team that pushes back when a request doesn\'t serve your actual business goals.',
-                      icon: (
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
-                          <circle cx="12" cy="12" r="6"></circle>
-                          <circle cx="12" cy="12" r="2"></circle>
-                        </svg>
-                      )
-                    },
-                    { 
-                      title: 'Documentation & handoffs', 
-                      desc: 'Your product is never a black box only we understand.',
-                      icon: (
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                          <polyline points="14 2 14 8 20 8"></polyline>
-                          <line x1="16" y1="13" x2="8" y2="13"></line>
-                          <line x1="16" y1="17" x2="8" y2="17"></line>
-                        </svg>
-                      )
-                    },
-                    { 
-                      title: 'Long-term partnership', 
-                      desc: 'We\'d rather build a lasting relationship than maximize one project\'s invoice.',
-                      icon: (
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                          <circle cx="9" cy="7" r="4"></circle>
-                          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                        </svg>
-                      )
-                    }
-                  ].map((bullet, i) => (
-                    <div key={i} className="service_card">
-                      <div className="nd-why-clients-icon-box">
-                        {bullet.icon}
-                      </div>
-                      <div className="textbox">
-                        <h3 style={{ fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: '19px', lineHeight: '26px', color: '#0F0D1D', margin: 0 }}>{bullet.title}</h3>
-                        <p style={{ fontFamily: 'Space Grotesk', fontWeight: 400, fontSize: '14.5px', lineHeight: '22px', color: '#4B5563', margin: '6px 0 0 0' }}>{bullet.desc}</p>
-                      </div>
+              <Link to="/contact-us" className="nd-why-work-cta">
+                Get a Free Consultation
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </Link>
+            </div>
+
+            <div className="nd-why-work-cards">
+              {[
+                {
+                  title: 'Direct communication',
+                  desc: 'Talk directly to the people writing your code — no relay through account managers.',
+                  icon: (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                  )
+                },
+                {
+                  title: 'Honest timelines & pricing',
+                  desc: 'Even when that means saying "this will take longer than you\'d like".',
+                  icon: (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                  )
+                },
+                {
+                  title: 'Goal-oriented engineering',
+                  desc: 'A team that pushes back when a request doesn\'t serve your actual business goals.',
+                  icon: (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                      <circle cx="12" cy="12" r="6"></circle>
+                      <circle cx="12" cy="12" r="2"></circle>
+                    </svg>
+                  )
+                },
+                {
+                  title: 'Documentation & handoffs',
+                  desc: 'Your product is never a black box only we understand.',
+                  icon: (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                  )
+                },
+                {
+                  title: 'Long-term partnership',
+                  desc: 'We\'d rather build a lasting relationship than maximize one project\'s invoice.',
+                  icon: (
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                  )
+                }
+              ].map((bullet, i) => (
+                <div key={i} className="nd-why-work-card">
+                  <div className="nd-why-work-icon" aria-hidden="true">
+                    {bullet.icon}
+                  </div>
+                  <div className="nd-why-work-card-body">
+                    <div className="nd-why-work-card-top">
+                      <h3>{bullet.title}</h3>
+                      <span className="nd-why-work-num">{String(i + 1).padStart(2, '0')}</span>
                     </div>
-                  ))}
+                    <p>{bullet.desc}</p>
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>
@@ -4153,23 +5224,14 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 9. TOOLS & TECHNOLOGIES WE WORK WITH / FAQs ── */}
-        <section className="nd-faq">
-          <div className="nd-faq-inner">
-            <div className="nd-faq-tag">✦ FAQs ✦</div>
-            <h2 className="nd-faq-title">Your Software Development Questions, Answered</h2>
-            <div className="nd-faq-list">
-              {faqs.map((f, i) => (
-                <FaqItem key={i} id={i} q={f.q} a={f.a} open={activeFaq === i} onToggle={() => setActiveFaq(activeFaq === i ? null : i)} />
-              ))}
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '40px' }}>
-              <Link to="/contact-us" className="nd-faq-cta-btn">
-                Still have questions? Talk to Us ↗
-              </Link>
-            </div>
-          </div>
-        </section>
+        {/* ── 9. FAQs (Lazy Loaded Below the Fold) ── */}
+        <React.Suspense fallback={null}>
+          <FaqSection
+            title="Your Software Development Questions, Answered"
+            faqs={faqs}
+            variant="home"
+          />
+        </React.Suspense>
 
       </div>
     </>

@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import SEO from '../../components/SEO';
+import FaqSection from '../../components/FaqSection';
 import { Link } from 'react-router-dom';
 
 // SVG Icons
@@ -4357,23 +4358,12 @@ export default function ChatbotDevelopment() {
 
 
 
-        {/* ── 11. FAQ SECTION (HOMEPAGE DESIGN - EXACT MATCH) ── */}
-        <section className="nd-faq">
-          <div className="nd-faq-inner">
-            <div className="nd-faq-tag">✦ FAQs ✦</div>
-            <h2 className="nd-faq-title">Your Chatbot Development Questions, Answered</h2>
-            <div className="nd-faq-list">
-              {faqs.map((f, i) => (
-                <FaqItem key={i} q={f.q} a={f.a} open={openFaq === i} onToggle={() => setOpenFaq(openFaq === i ? null : i)} />
-              ))}
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '40px' }}>
-              <Link to="/contact-us" className="nd-faq-cta-btn">
-                Still have questions? Talk to Us ↗
-              </Link>
-            </div>
-          </div>
-        </section>
+        {/* ── 11. FAQ SECTION (Sticky 3-Layer Indian Team Collage) ── */}
+        <FaqSection
+          title="Your Chatbot Development Questions, Answered"
+          faqs={faqs}
+          variant="chatbot-development"
+        />
 
         {/* 12. FINAL CALL TO ACTION (REDESIGNED COMPACT BANNER) */}
         <div className="fs-container" style={{ paddingBottom: '60px' }}>

@@ -3,7 +3,8 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { HelmetProvider } from 'react-helmet-async';
 import { Analytics } from '@vercel/analytics/react';
 import Header from './components/Header';
-import Footer from './components/Footer';
+const KolkataCtaBanner = React.lazy(() => import('./components/KolkataCtaBanner'));
+const Footer = React.lazy(() => import('./components/Footer'));
 import ScrollToTop from './components/ScrollToTop';
 import ErrorBoundary from './components/ErrorBoundary';
 
@@ -213,7 +214,10 @@ export default function App() {
             </React.Suspense>
           </ErrorBoundary>
         </main>
-          <Footer />
+          <React.Suspense fallback={null}>
+            <KolkataCtaBanner />
+            <Footer />
+          </React.Suspense>
           <DeferredWidgets />
           <Analytics />
         </div>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import NotFound from '../NotFound';
 import SEO from '../../components/SEO';
+import FaqSection from '../../components/FaqSection';
 
 const industryData = {
   'healthcare': {
@@ -625,32 +626,12 @@ export default function IndustryPage() {
         </div>
 
         {/* FAQs */}
-        <div className="ind-faq-box" style={{ marginTop: '60px' }}>
-          <div className="ind-sec-tag">FREQUENTLY ASKED QUESTIONS</div>
-          <h2 className="ind-sec-h2" style={{ fontSize: '28px' }}>Got Questions About Our {data.name} Software?</h2>
-          
-          <div style={{ marginTop: '24px' }}>
-            {data.faqs.map((faq, i) => (
-              <div key={i} className="ind-faq-item">
-                <button
-                  type="button"
-                  className="ind-faq-q"
-                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  aria-expanded={openFaq === i}
-                >
-                  <span>{faq.q}</span>
-                  <span style={{ transform: openFaq === i ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s ease', color: '#2E29FF' }}>
-                    ▼
-                  </span>
-                </button>
-                {openFaq === i && (
-                  <div className="ind-faq-a">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+        <div style={{ marginTop: '40px' }}>
+          <FaqSection
+            title={`Got Questions About Our ${data.name} Software?`}
+            faqs={data.faqs}
+            variant={`industry-${slug}`}
+          />
         </div>
 
         {/* Banner CTA */}

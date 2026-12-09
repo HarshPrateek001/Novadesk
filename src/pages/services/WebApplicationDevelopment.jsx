@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
+import FaqSection from '../../components/FaqSection';
 import './ai-service-template.css';
 
 // SVG Icons
@@ -1074,23 +1075,12 @@ export default function WebApplicationDevelopment() {
         </div>
       </section>
 
-      {/* ── 11. FAQS (CHATBOT MATCHED - MAXIMUM 6 ITEMS) ── */}
-      <section className="nd-faq">
-        <div className="nd-faq-inner">
-          <div className="nd-faq-tag">✦ FAQs ✦</div>
-          <h2 className="nd-faq-title">Custom Web Application FAQs</h2>
-          <div className="nd-faq-list">
-            {faqs.map((f, i) => (
-              <FaqItem key={i} q={f.q} a={f.a} open={openFaq === i} onToggle={() => setOpenFaq(openFaq === i ? null : i)} />
-            ))}
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '40px' }}>
-            <Link to="/contact-us" className="nd-faq-cta-btn">
-              Still have questions? Talk to Us ↗
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* ── 11. FAQS (Sticky 3-Layer Indian Team Collage) ── */}
+      <FaqSection
+        title="Custom Web Application FAQs"
+        faqs={faqs}
+        variant="web-application-development"
+      />
 
       {/* ── 12. EXPLORE RELATED SERVICES & ARCHITECTURAL SOLUTIONS (SEO INTERNAL LINKS) ── */}
       <section className="fs-section fs-section-bg-slate" style={{ borderTop: '1px solid #e2e8f0', padding: '60px 0' }}>
