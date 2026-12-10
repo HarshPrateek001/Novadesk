@@ -2708,7 +2708,7 @@ export default function Home() {
         .nd-work-media {
           position: relative;
           width: 100%;
-          aspect-ratio: 16 / 9;
+          aspect-ratio: 1024 / 486;
           padding: 0 !important;
           margin: 0 !important;
           border-radius: 0 !important;
@@ -2760,7 +2760,7 @@ export default function Home() {
           width: 100% !important;
           height: 100% !important;
           object-fit: cover !important;
-          object-position: center 22% !important;
+          object-position: center center !important;
           margin: 0 !important;
           padding: 0 !important;
           border-radius: 0 !important;
