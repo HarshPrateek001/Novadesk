@@ -30,6 +30,7 @@ const CheckIcon = () => (
 );
 
 function DetailHeroShowcaseMedia({ caseItem }) {
+  const hasVideo = Boolean(caseItem.video);
   const slides = Array.isArray(caseItem.images) && caseItem.images.length > 0 ? caseItem.images : [caseItem.image];
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -39,12 +40,12 @@ function DetailHeroShowcaseMedia({ caseItem }) {
   }, [caseItem.slug]);
 
   useEffect(() => {
-    if (slides.length <= 1 || paused) return undefined;
+    if (hasVideo || slides.length <= 1 || paused) return undefined;
     const timer = setInterval(() => {
       setIdx((prev) => (prev + 1) % slides.length);
     }, 3500);
     return () => clearInterval(timer);
-  }, [slides.length, paused]);
+  }, [hasVideo, slides.length, paused]);
 
   return (
     <div
@@ -63,12 +64,32 @@ function DetailHeroShowcaseMedia({ caseItem }) {
           {caseItem.liveUrl ? caseItem.liveUrl.replace(/^https?:\/\//, '') : `novadesk.site/case-studies/${caseItem.slug}`}
         </div>
         <div className="csd-heavy-meta-right">
-          {slides.length > 1 ? `Screen ${idx + 1} of ${slides.length}` : 'Production Build'}
+          {hasVideo
+            ? 'Product Promo · 16:9'
+            : slides.length > 1
+              ? `Screen ${idx + 1} of ${slides.length}`
+              : 'Production Build'}
         </div>
       </div>
 
-      {/* Full-Width Product Visual / Multi-Screen Slider */}
-      {slides.length === 1 ? (
+      {/* Full-Width Product Video or Visual / Multi-Screen Slider */}
+      {hasVideo ? (
+        <div className="csd-heavy-video-wrap">
+          <video
+            src={caseItem.video}
+            poster={caseItem.image}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label={`${caseItem.title} product promo video`}
+            onVolumeChange={(e) => {
+              if (!e.currentTarget.muted) e.currentTarget.muted = true;
+            }}
+          />
+        </div>
+      ) : slides.length === 1 ? (
         <div className="csd-heavy-single">
           <img src={slides[0]} alt={caseItem.title} loading="eager" decoding="async" />
         </div>
@@ -424,6 +445,21 @@ export default function CaseStudyDetail() {
           object-fit: cover;
           object-position: center top;
           display: block;
+        }
+        .csd-heavy-video-wrap {
+          width: 100%;
+          aspect-ratio: 16 / 9;
+          background: #060918;
+          line-height: 0;
+          overflow: hidden;
+        }
+        .csd-heavy-video-wrap video {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          object-position: center center;
+          display: block;
+          background: #060918;
         }
         .csd-heavy-slider {
           position: relative;
@@ -1030,7 +1066,30 @@ export default function CaseStudyDetail() {
                   to={rel.internalRoute || `/case-studies/${rel.slug}`}
                   className="csd-craft-rel-card"
                 >
-                  <img src={rel.image} alt={rel.title} loading="lazy" decoding="async" />
+                  {rel.video ? (
+                    <video
+                      src={rel.video}
+                      poster={rel.image}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      style={{
+                        width: '100%',
+                        aspectRatio: '16 / 9',
+                        objectFit: 'contain',
+                        background: '#070B22',
+                        display: 'block',
+                      }}
+                      aria-label={`${rel.title} promo video`}
+                      onVolumeChange={(e) => {
+                        if (!e.currentTarget.muted) e.currentTarget.muted = true;
+                      }}
+                    />
+                  ) : (
+                    <img src={rel.image} alt={rel.title} loading="lazy" decoding="async" />
+                  )}
                   <div className="csd-craft-rel-body">
                     <div className="csd-craft-rel-cat">{rel.categoryLabel || rel.industry}</div>
                     <h3 className="csd-craft-rel-title">{rel.title.split(' — ')[0]}</h3>

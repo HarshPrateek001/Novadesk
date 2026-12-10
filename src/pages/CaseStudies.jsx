@@ -39,18 +39,37 @@ const LayersIcon = () => (
   </svg>
 );
 
-function WorkCardMedia({ images, fallbackImage, alt }) {
+function WorkCardMedia({ video, images, fallbackImage, alt }) {
   const slides = Array.isArray(images) && images.length > 0 ? images : [fallbackImage];
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (slides.length <= 1 || paused) return undefined;
+    if (video || slides.length <= 1 || paused) return undefined;
     const timer = setInterval(() => {
       setIdx((prev) => (prev + 1) % slides.length);
     }, 3000);
     return () => clearInterval(timer);
-  }, [slides.length, paused]);
+  }, [video, slides.length, paused]);
+
+  if (video) {
+    return (
+      <video
+        src={video}
+        poster={fallbackImage}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        className="cs-craft-video"
+        aria-label={`${alt} promo video`}
+        onVolumeChange={(e) => {
+          if (!e.currentTarget.muted) e.currentTarget.muted = true;
+        }}
+      />
+    );
+  }
 
   if (slides.length === 1) {
     return (
@@ -406,6 +425,14 @@ export default function CaseStudies() {
         .cs-craft-card:hover .cs-craft-single-img {
           transform: scale(1.03);
         }
+        .cs-craft-video {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          object-position: center center;
+          background: #070B22;
+          display: block;
+        }
         .cs-craft-badge {
           position: absolute;
           top: 14px;
@@ -711,6 +738,7 @@ export default function CaseStudies() {
                   <article key={project.id} className="cs-craft-card">
                     <Link to={detailRoute} className="cs-craft-media" aria-label={shortTitle}>
                       <WorkCardMedia
+                        video={project.video}
                         images={project.images}
                         fallbackImage={project.image}
                         alt={shortTitle}

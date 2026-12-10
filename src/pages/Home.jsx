@@ -84,18 +84,36 @@ function FaqItem({ q, a, open, onToggle, id = 0 }) {
 }
 */
 
-function WorkMediaSlider({ images, fallbackImage, alt }) {
+function WorkMediaSlider({ video, images, fallbackImage, alt }) {
   const slides = Array.isArray(images) && images.length > 0 ? images : [fallbackImage];
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (slides.length <= 1 || paused) return undefined;
+    if (video || slides.length <= 1 || paused) return undefined;
     const timer = setInterval(() => {
       setIdx((prev) => (prev + 1) % slides.length);
     }, 3000);
     return () => clearInterval(timer);
-  }, [slides.length, paused]);
+  }, [video, slides.length, paused]);
+
+  if (video) {
+    return (
+      <video
+        src={video}
+        poster={fallbackImage}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={`${alt} promo video`}
+        onVolumeChange={(e) => {
+          if (!e.currentTarget.muted) e.currentTarget.muted = true;
+        }}
+      />
+    );
+  }
 
   if (slides.length === 1) {
     return (
@@ -2733,6 +2751,17 @@ export default function Home() {
         .nd-work-card:hover .nd-work-media > img {
           transform: scale(1.03);
         }
+        .nd-work-media > video {
+          width: 100% !important;
+          height: 100% !important;
+          object-fit: contain !important;
+          object-position: center center !important;
+          background: #070B22;
+          margin: 0 !important;
+          padding: 0 !important;
+          border-radius: 0 !important;
+          display: block !important;
+        }
         .nd-work-slider {
           position: relative;
           width: 100%;
@@ -4804,6 +4833,7 @@ export default function Home() {
                   <div key={project.id} className="nd-work-card">
                     <Link to={detailRoute} className="nd-work-media" aria-label={shortTitle}>
                       <WorkMediaSlider
+                        video={project.video}
                         images={project.images}
                         fallbackImage={project.image}
                         alt={shortTitle}
