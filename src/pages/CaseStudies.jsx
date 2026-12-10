@@ -39,18 +39,35 @@ const LayersIcon = () => (
   </svg>
 );
 
-function WorkCardMedia({ video, images, fallbackImage, alt }) {
+function getMutedYoutubeEmbedUrl(youtubeId) {
+  return `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&playsinline=1&controls=0&disablekb=1&rel=0&modestbranding=1&iv_load_policy=3`;
+}
+
+function WorkCardMedia({ youtubeId, video, images, fallbackImage, alt }) {
   const slides = Array.isArray(images) && images.length > 0 ? images : [fallbackImage];
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (video || slides.length <= 1 || paused) return undefined;
+    if (youtubeId || video || slides.length <= 1 || paused) return undefined;
     const timer = setInterval(() => {
       setIdx((prev) => (prev + 1) % slides.length);
     }, 3000);
     return () => clearInterval(timer);
-  }, [video, slides.length, paused]);
+  }, [youtubeId, video, slides.length, paused]);
+
+  if (youtubeId) {
+    return (
+      <iframe
+        src={getMutedYoutubeEmbedUrl(youtubeId)}
+        title={`${alt} promo video`}
+        loading="lazy"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        referrerPolicy="strict-origin-when-cross-origin"
+        className="cs-craft-iframe"
+      />
+    );
+  }
 
   if (video) {
     return (
@@ -433,6 +450,14 @@ export default function CaseStudies() {
           background: #070B22;
           display: block;
         }
+        .cs-craft-iframe {
+          width: 100%;
+          height: 100%;
+          border: 0;
+          display: block;
+          background: #070B22;
+          pointer-events: none;
+        }
         .cs-craft-badge {
           position: absolute;
           top: 14px;
@@ -738,6 +763,7 @@ export default function CaseStudies() {
                   <article key={project.id} className="cs-craft-card">
                     <Link to={detailRoute} className="cs-craft-media" aria-label={shortTitle}>
                       <WorkCardMedia
+                        youtubeId={project.youtubeId}
                         video={project.video}
                         images={project.images}
                         fallbackImage={project.image}

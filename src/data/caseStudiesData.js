@@ -24,7 +24,7 @@ export const caseStudies = [
     region: 'India (Offline-First / Desktop & Web)',
     timeline: 'Production Release (2026)',
     liveUrl: 'https://payrollmanagementsystem-gamma.vercel.app/',
-    video: '/videos/vetancore-hrms-promo.mp4',
+    youtubeId: 'kCx9JslVpWk',
     image: '/images/projects/vetancore-dashboard.webp',
     images: [
       '/images/projects/vetancore-dashboard.webp',

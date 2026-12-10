@@ -29,7 +29,12 @@ const CheckIcon = () => (
   </svg>
 );
 
+function getMutedYoutubeEmbedUrl(youtubeId) {
+  return `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&playsinline=1&controls=0&disablekb=1&rel=0&modestbranding=1&iv_load_policy=3`;
+}
+
 function DetailHeroShowcaseMedia({ caseItem }) {
+  const hasYoutube = Boolean(caseItem.youtubeId);
   const hasVideo = Boolean(caseItem.video);
   const slides = Array.isArray(caseItem.images) && caseItem.images.length > 0 ? caseItem.images : [caseItem.image];
   const [idx, setIdx] = useState(0);
@@ -40,12 +45,12 @@ function DetailHeroShowcaseMedia({ caseItem }) {
   }, [caseItem.slug]);
 
   useEffect(() => {
-    if (hasVideo || slides.length <= 1 || paused) return undefined;
+    if (hasYoutube || hasVideo || slides.length <= 1 || paused) return undefined;
     const timer = setInterval(() => {
       setIdx((prev) => (prev + 1) % slides.length);
     }, 3500);
     return () => clearInterval(timer);
-  }, [hasVideo, slides.length, paused]);
+  }, [hasYoutube, hasVideo, slides.length, paused]);
 
   return (
     <div
@@ -64,7 +69,7 @@ function DetailHeroShowcaseMedia({ caseItem }) {
           {caseItem.liveUrl ? caseItem.liveUrl.replace(/^https?:\/\//, '') : `novadesk.site/case-studies/${caseItem.slug}`}
         </div>
         <div className="csd-heavy-meta-right">
-          {hasVideo
+          {hasYoutube || hasVideo
             ? 'Product Promo · 16:9'
             : slides.length > 1
               ? `Screen ${idx + 1} of ${slides.length}`
@@ -73,7 +78,17 @@ function DetailHeroShowcaseMedia({ caseItem }) {
       </div>
 
       {/* Full-Width Product Video or Visual / Multi-Screen Slider */}
-      {hasVideo ? (
+      {hasYoutube ? (
+        <div className="csd-heavy-video-wrap">
+          <iframe
+            src={getMutedYoutubeEmbedUrl(caseItem.youtubeId)}
+            title={`${caseItem.title} product promo video`}
+            loading="eager"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        </div>
+      ) : hasVideo ? (
         <div className="csd-heavy-video-wrap">
           <video
             src={caseItem.video}
@@ -453,13 +468,16 @@ export default function CaseStudyDetail() {
           line-height: 0;
           overflow: hidden;
         }
-        .csd-heavy-video-wrap video {
+        .csd-heavy-video-wrap video,
+        .csd-heavy-video-wrap iframe {
           width: 100%;
           height: 100%;
+          border: 0;
           object-fit: contain;
           object-position: center center;
           display: block;
           background: #060918;
+          pointer-events: none;
         }
         .csd-heavy-slider {
           position: relative;
@@ -1066,7 +1084,23 @@ export default function CaseStudyDetail() {
                   to={rel.internalRoute || `/case-studies/${rel.slug}`}
                   className="csd-craft-rel-card"
                 >
-                  {rel.video ? (
+                  {rel.youtubeId ? (
+                    <iframe
+                      src={getMutedYoutubeEmbedUrl(rel.youtubeId)}
+                      title={`${rel.title} promo video`}
+                      loading="lazy"
+                      allow="autoplay; encrypted-media; picture-in-picture"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      style={{
+                        width: '100%',
+                        aspectRatio: '16 / 9',
+                        border: 0,
+                        background: '#070B22',
+                        display: 'block',
+                        pointerEvents: 'none',
+                      }}
+                    />
+                  ) : rel.video ? (
                     <video
                       src={rel.video}
                       poster={rel.image}
