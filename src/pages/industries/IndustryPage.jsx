@@ -282,6 +282,77 @@ const industryData = {
   }
 };
 
+const INDUSTRY_VISUALS = {
+  healthcare: {
+    hero: '/insights/healthcare-ai.webp',
+    showcase: '/why_us_dashboard.webp',
+    tiles: [
+      '/insights/healthcare-ai.webp',
+      '/webapp_hero_illustration.webp',
+      '/pillars/data-ai.webp',
+      '/insights/cloud-modernization.webp',
+      '/pillars/quality-engineering.webp',
+    ],
+  },
+  default: {
+    hero: '/insights/business-web-platform.webp',
+    showcase: '/why_us_dashboard.webp',
+    tiles: [
+      '/pillars/engineering.webp',
+      '/insights/generative-ai-dev.webp',
+      '/pillars/data-ai.webp',
+      '/insights/multi-tenant-saas.webp',
+      '/pillars/experience-design.webp',
+    ],
+  },
+};
+
+const DELIVERY_STAGES = [
+  {
+    step: 'STAGE 01',
+    title: 'Discovery & Compliance',
+    desc: 'Deep-dive workflow audit, regulatory mapping, and system architecture blueprints before code begins.',
+  },
+  {
+    step: 'STAGE 02',
+    title: 'UX Systems & Prototyping',
+    desc: 'High-clarity interfaces, clinical/operational dashboards, and interactive prototypes built for real users.',
+  },
+  {
+    step: 'STAGE 03',
+    title: 'Iterative Engineering',
+    desc: 'Weekly staging builds, API/EHR/ERP integrations, automated QA suites, and security hardening.',
+  },
+  {
+    step: 'STAGE 04',
+    title: 'Launch & SLA Care',
+    desc: 'Zero-downtime cloud deployment, telemetry monitoring, and dedicated post-launch engineering support.',
+  },
+];
+
+const PRINCIPLES = [
+  {
+    num: '01',
+    title: 'Domain-first architecture',
+    desc: 'Every platform is engineered around real operational workflows — eliminating manual handoffs and legacy bottlenecks.',
+  },
+  {
+    num: '02',
+    title: 'Security & compliance built in',
+    desc: 'Role-based access control, AES-256 encryption, audit trails, and strict data governance from day one.',
+  },
+  {
+    num: '03',
+    title: 'Sub-second speed at scale',
+    desc: 'Optimized React interfaces, resilient APIs, and CDN caching built to handle peak enterprise traffic smoothly.',
+  },
+  {
+    num: '04',
+    title: '100% source-code ownership',
+    desc: 'Clean Git repositories, complete technical documentation, and zero vendor lock-in on your own cloud accounts.',
+  },
+];
+
 export default function IndustryPage() {
   const { slug } = useParams();
   const [openFaq, setOpenFaq] = useState(0);
@@ -324,327 +395,739 @@ export default function IndustryPage() {
       />
 
       <style>{`
-        .ind-page-hero {
-          padding: 100px 24px 70px;
-          background: linear-gradient(180deg, #F8FAFD 0%, #FFFFFF 100%);
-          text-align: center;
-        }
-        .ind-page-inner {
-          max-width: 1100px;
-          margin: 0 auto;
-        }
-        .ind-badge {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          background: rgba(46, 41, 255, 0.08);
-          border: 1px solid rgba(46, 41, 255, 0.18);
-          color: #2E29FF;
-          font-size: 12px;
-          font-weight: 700;
-          letter-spacing: 0.8px;
-          text-transform: uppercase;
-          padding: 6px 16px;
-          border-radius: 30px;
-          margin-bottom: 20px;
-        }
-        .ind-h1 {
-          font-size: 46px;
-          font-weight: 800;
-          line-height: 1.18;
+        .ind2-page {
+          font-family: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
           color: #0A0A2E;
-          letter-spacing: -1.2px;
-          margin-bottom: 20px;
-          font-family: 'Space Grotesk', sans-serif;
-        }
-        .ind-sub {
-          font-size: 18px;
-          color: #4B5563;
-          line-height: 1.65;
-          max-width: 800px;
-          margin: 0 auto 32px;
-        }
-        .ind-cta-row {
-          display: flex;
-          justify-content: center;
-          gap: 16px;
-          flex-wrap: wrap;
-          margin-bottom: 50px;
-        }
-        .ind-btn-primary {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          padding: 14px 32px;
-          background: #2E29FF;
-          color: #FFFFFF;
-          border-radius: 50px;
-          font-weight: 700;
-          font-size: 15px;
-          text-decoration: none;
-          box-shadow: 0 8px 24px rgba(46, 41, 255, 0.25);
-          transition: transform 0.2s, background 0.2s;
-        }
-        .ind-btn-primary:hover {
-          background: #1D18E0;
-          transform: translateY(-2px);
-          color: #FFFFFF;
-        }
-        .ind-btn-sec {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          padding: 14px 28px;
           background: #FFFFFF;
-          color: #1F2937;
-          border: 1px solid #E5E7EB;
-          border-radius: 50px;
-          font-weight: 600;
-          font-size: 15px;
-          text-decoration: none;
-          transition: background 0.2s;
+          overflow-x: hidden;
         }
-        .ind-btn-sec:hover {
-          background: #F9FAFB;
-        }
-        .ind-metrics-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 24px;
-          margin-top: 20px;
-        }
-        .ind-metric-card {
-          background: #FFFFFF;
-          border: 1px solid #E8EEF5;
-          border-radius: 16px;
-          padding: 24px;
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-        }
-        .ind-metric-num {
-          font-size: 38px;
-          font-weight: 800;
-          color: #2E29FF;
-          margin-bottom: 6px;
-          font-family: 'Space Grotesk', sans-serif;
-        }
-        .ind-metric-lbl {
-          font-size: 13px;
-          color: #6B7280;
-          font-weight: 600;
-          text-transform: uppercase;
-          letter-spacing: 0.5px;
-        }
-
-        /* Solutions Section */
-        .ind-section {
-          padding: 70px 24px;
-          max-width: 1100px;
-          margin: 0 auto;
-        }
-        .ind-sec-tag {
-          font-size: 12px;
-          font-weight: 800;
-          color: #2E29FF;
-          text-transform: uppercase;
-          letter-spacing: 0.8px;
-          margin-bottom: 8px;
-        }
-        .ind-sec-h2 {
-          font-size: 34px;
-          font-weight: 800;
-          color: #0A0A2E;
-          letter-spacing: -0.8px;
-          margin-bottom: 16px;
-          font-family: 'Space Grotesk', sans-serif;
-        }
-        .ind-sec-desc {
-          font-size: 16.5px;
-          color: #4B5563;
-          line-height: 1.6;
-          max-width: 760px;
-          margin-bottom: 40px;
-        }
-        .ind-cards-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 24px;
-        }
-        .ind-solution-card {
-          background: #FFFFFF;
-          border: 1px solid #EAEFF5;
-          border-radius: 18px;
-          padding: 30px;
-          transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .ind-solution-card:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 12px 30px rgba(46, 41, 255, 0.08);
-          border-color: rgba(46, 41, 255, 0.3);
-        }
-        .ind-solution-title {
-          font-size: 19px;
-          font-weight: 700;
-          color: #0A0A2E;
-          margin-bottom: 10px;
-          display: flex;
-          align-items: center;
-          gap: 8px;
-        }
-        .ind-solution-desc {
-          font-size: 14.5px;
-          color: #555;
-          line-height: 1.6;
-          margin: 0;
-        }
-
-        /* FAQ Section */
-        .ind-faq-box {
-          border-top: 1px solid #EAEFF5;
-          padding-top: 50px;
-        }
-        .ind-faq-item {
-          border-bottom: 1px solid #EDF2F7;
-          margin-bottom: 12px;
-        }
-        .ind-faq-q {
+        .ind2-container {
+          max-width: 1520px;
           width: 100%;
-          text-align: left;
-          background: none;
-          border: none;
-          padding: 18px 0;
-          font-size: 16.5px;
-          font-weight: 700;
-          color: #0A0A2E;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          cursor: pointer;
+          margin: 0 auto;
+          padding: 0 44px;
+          box-sizing: border-box;
         }
-        .ind-faq-a {
-          padding: 0 0 20px 0;
-          font-size: 15px;
-          color: #555;
-          line-height: 1.65;
+        .ind2-index-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          padding-bottom: 18px;
+          border-bottom: 1px solid #DDE4F4;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+        }
+        .ind2-index-left { color: #2E29FF; }
+        .ind2-index-right { color: #64748B; }
+        .ind2-overline {
+          display: block;
+          font-size: 11.5px;
+          font-weight: 700;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #2E29FF;
+        }
+        .ind2-h2 {
+          margin: 0;
+          font-size: clamp(32px, 3.5vw, 50px);
+          font-weight: 800;
+          line-height: 1.1;
+          letter-spacing: -0.025em;
+          color: #0A0A2E;
+        }
+        .ind2-h2 span {
+          background: linear-gradient(90deg, #2E29FF 0%, #6864FF 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
         }
 
-        /* CTA Banner */
-        .ind-banner-cta {
-          background: linear-gradient(135deg, #2E29FF 0%, #1D18E0 100%);
-          border-radius: 24px;
-          padding: 48px;
-          text-align: center;
+        /* ── 1. CONCEPT 3: FULL-BLEED CINEMATIC HERO + FLUENT BLUE OVERLAY ── */
+        @keyframes ind2HeroKenBurns {
+          0%, 100% { transform: scale(1.02); }
+          50% { transform: scale(1.08); }
+        }
+        .ind2-hero {
+          position: relative;
+          min-height: 580px;
+          padding: 142px 0 88px;
           color: #FFFFFF;
-          margin: 60px 0 20px;
+          overflow: hidden;
+          background: #060918;
+          display: flex;
+          align-items: center;
         }
-        .ind-banner-h2 {
-          font-size: 32px;
-          font-weight: 800;
-          margin-bottom: 14px;
-          color: #FFFFFF;
-          font-family: 'Space Grotesk', sans-serif;
+        .ind2-hero-bg {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center center;
+          opacity: 0.56;
+          animation: ind2HeroKenBurns 22s ease-in-out infinite;
+          will-change: transform;
+          pointer-events: none;
         }
-        .ind-banner-p {
-          font-size: 16px;
-          color: rgba(255, 255, 255, 0.88);
-          max-width: 650px;
-          margin: 0 auto 28px;
-          line-height: 1.6;
+        .ind2-hero-overlay {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            95deg,
+            rgba(5, 8, 26, 0.96) 0%,
+            rgba(11, 21, 78, 0.88) 42%,
+            rgba(46, 41, 255, 0.52) 76%,
+            rgba(46, 41, 255, 0.22) 100%
+          );
+          pointer-events: none;
+          z-index: 1;
         }
-        .ind-banner-btn {
+        .ind2-hero-inner {
+          position: relative;
+          z-index: 2;
+          max-width: 820px;
+        }
+        .ind2-badge {
           display: inline-flex;
           align-items: center;
-          gap: 8px;
-          padding: 14px 34px;
-          background: #FFFFFF;
-          color: #2E29FF;
-          border-radius: 50px;
-          font-weight: 800;
-          font-size: 15.5px;
-          text-decoration: none;
-          transition: transform 0.2s, background 0.2s;
+          gap: 10px;
+          padding: 7px 16px;
+          border-radius: 9999px;
+          background: rgba(255, 255, 255, 0.1);
+          border: 1px solid rgba(255, 255, 255, 0.24);
+          backdrop-filter: blur(8px);
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: #C7D2FE;
         }
-        .ind-banner-btn:hover {
+        .ind2-h1 {
+          margin: 20px 0 0;
+          font-size: clamp(36px, 4.6vw, 64px);
+          font-weight: 800;
+          line-height: 1.07;
+          letter-spacing: -0.03em;
+          color: #FFFFFF;
+        }
+        .ind2-sub {
+          margin: 20px 0 0;
+          max-width: 680px;
+          font-size: clamp(17px, 1.4vw, 20px);
+          line-height: 1.62;
+          color: rgba(235, 240, 255, 0.88);
+        }
+        .ind2-cta-row {
+          margin-top: 34px;
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 14px;
+        }
+        .ind2-btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 14px 28px;
+          border-radius: 9999px;
+          background: #FFFFFF;
+          color: #131196;
+          font-size: 15px;
+          font-weight: 700;
+          text-decoration: none;
+          box-shadow: 0 14px 30px rgba(4, 8, 28, 0.35);
+          transition: transform 0.22s ease, background 0.22s ease;
+        }
+        .ind2-btn-primary:hover {
           transform: translateY(-2px);
-          background: #F3F4F6;
-          color: #2E29FF;
+          background: #EEF2FF;
+        }
+        .ind2-btn-sec {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 14px 26px;
+          border-radius: 9999px;
+          background: rgba(255, 255, 255, 0.1);
+          border: 1px solid rgba(255, 255, 255, 0.32);
+          color: #FFFFFF;
+          font-size: 15px;
+          font-weight: 600;
+          text-decoration: none;
+          backdrop-filter: blur(8px);
+          transition: transform 0.22s ease, background 0.22s ease;
+        }
+        .ind2-btn-sec:hover {
+          transform: translateY(-2px);
+          background: rgba(255, 255, 255, 0.18);
         }
 
-        @media (max-width: 768px) {
-          .ind-h1 { font-size: 32px; }
-          .ind-sub { font-size: 16px; }
-          .ind-metrics-grid { grid-template-columns: 1fr; gap: 14px; }
-          .ind-cards-grid { grid-template-columns: 1fr; gap: 16px; }
-          .ind-banner-cta { padding: 32px 20px; }
-          .ind-banner-h2 { font-size: 24px; }
+        /* ── 2. CONCEPT 3: 5-TILE STAGGERED AFTERNOW PHOTO COLLAGE ── */
+        .ind2-collage-sec {
+          background: #FFFFFF;
+          padding: 80px 0 92px;
+        }
+        .ind2-sec-head {
+          margin-top: 38px;
+          display: grid;
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          gap: 44px;
+          align-items: end;
+        }
+        .ind2-sec-desc {
+          margin: 0;
+          font-size: 17px;
+          line-height: 1.68;
+          color: #475569;
+        }
+        .ind2-collage-grid {
+          margin-top: 46px;
+          display: grid;
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+          gap: 22px;
+        }
+        .ind2-tile {
+          position: relative;
+          overflow: hidden;
+          border-radius: 14px;
+          background: #09123B;
+          min-height: 330px;
+          border: 1px solid #DCE3F5;
+          box-shadow: 0 14px 36px rgba(10, 10, 46, 0.06);
+          transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+        }
+        .ind2-tile--0 { grid-column: span 7; min-height: 360px; }
+        .ind2-tile--1 { grid-column: span 5; min-height: 360px; }
+        .ind2-tile--2 { grid-column: span 4; }
+        .ind2-tile--3 { grid-column: span 4; }
+        .ind2-tile--4 { grid-column: span 4; }
+        .ind2-tile:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 24px 52px rgba(46, 41, 255, 0.16);
+        }
+        .ind2-tile-img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+          will-change: transform;
+        }
+        .ind2-tile:hover .ind2-tile-img {
+          transform: scale(1.09);
+        }
+        .ind2-tile-overlay {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            180deg,
+            rgba(5, 10, 34, 0.15) 0%,
+            rgba(6, 12, 42, 0.56) 48%,
+            rgba(5, 9, 32, 0.94) 100%
+          );
+          z-index: 1;
+        }
+        .ind2-tile-body {
+          position: relative;
+          z-index: 2;
+          height: 100%;
+          padding: 28px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          box-sizing: border-box;
+        }
+        .ind2-tile-num {
+          align-self: flex-start;
+          padding: 5px 12px;
+          border-radius: 9999px;
+          background: rgba(255, 255, 255, 0.14);
+          border: 1px solid rgba(255, 255, 255, 0.25);
+          backdrop-filter: blur(8px);
+          font-size: 11.5px;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          color: #FFFFFF;
+        }
+        .ind2-tile-title {
+          margin: 0 0 8px;
+          font-size: 22px;
+          font-weight: 700;
+          color: #FFFFFF;
+          line-height: 1.25;
+        }
+        .ind2-tile-desc {
+          margin: 0;
+          font-size: 14.5px;
+          line-height: 1.58;
+          color: rgba(226, 232, 255, 0.88);
+        }
+
+        /* ── 3. CONCEPT 4: PRECISION SYSTEMS BUILT FOR SCALE (#F0F4FF) ── */
+        .ind2-showcase-sec {
+          background: #F0F4FF;
+          padding: 84px 0 92px;
+          border-top: 1px solid #DCE3F5;
+          border-bottom: 1px solid #DCE3F5;
+        }
+        .ind2-browser-frame {
+          margin-top: 44px;
+          border-radius: 18px;
+          overflow: hidden;
+          border: 1px solid #CBD5E1;
+          background: #0A1130;
+          box-shadow: 0 28px 70px rgba(10, 10, 46, 0.14);
+        }
+        .ind2-browser-top {
+          height: 40px;
+          background: #0A1130;
+          padding: 0 18px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ind2-browser-dots {
+          display: flex;
+          gap: 7px;
+        }
+        .ind2-browser-dots span {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.25);
+        }
+        .ind2-browser-dots span:nth-child(1) { background: #FF5F56; }
+        .ind2-browser-dots span:nth-child(2) { background: #FFBD2E; }
+        .ind2-browser-dots span:nth-child(3) { background: #27C93F; }
+        .ind2-browser-label {
+          font-size: 12px;
+          font-weight: 600;
+          color: #93A8FF;
+        }
+        .ind2-browser-media {
+          background: #FFFFFF;
+          line-height: 0;
+          overflow: hidden;
+        }
+        .ind2-browser-media img {
+          width: 100%;
+          height: auto;
+          max-height: 620px;
+          object-fit: cover;
+          object-position: center top;
+          display: block;
+          transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .ind2-browser-frame:hover .ind2-browser-media img {
+          transform: scale(1.02);
+        }
+        .ind2-kpi-strip {
+          margin-top: 40px;
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 24px;
+        }
+        .ind2-kpi-cell {
+          text-align: center;
+          padding: 20px 16px;
+          border-radius: 14px;
+          background: #FFFFFF;
+          border: 1px solid #DCE3F5;
+        }
+        .ind2-kpi-num {
+          font-size: clamp(26px, 2.5vw, 34px);
+          font-weight: 800;
+          color: #2E29FF;
+          line-height: 1.15;
+        }
+        .ind2-kpi-lbl {
+          margin-top: 6px;
+          font-size: 13.5px;
+          font-weight: 600;
+          color: #475569;
+        }
+
+        /* ── 4. CONCEPT 3: WHY LEADERS CHOOSE NOVADESK (DARK GLOW MESH) ── */
+        @keyframes ind2GlowDriftA {
+          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+          50% { transform: translate3d(55px, 35px, 0) scale(1.12); }
+        }
+        @keyframes ind2GlowDriftB {
+          0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+          50% { transform: translate3d(-50px, -35px, 0) scale(0.94); }
+        }
+        .ind2-why-sec {
+          position: relative;
+          overflow: hidden;
+          background: linear-gradient(155deg, #070D2C 0%, #0D1852 50%, #081038 100%);
+          padding: 88px 0;
+          color: #FFFFFF;
+        }
+        .ind2-glow-a,
+        .ind2-glow-b {
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(72px);
+          pointer-events: none;
+          will-change: transform;
+          z-index: 0;
+        }
+        .ind2-glow-a {
+          top: -120px;
+          left: -80px;
+          width: 520px;
+          height: 520px;
+          background: radial-gradient(circle, rgba(46, 41, 255, 0.44) 0%, transparent 72%);
+          animation: ind2GlowDriftA 15s ease-in-out infinite;
+        }
+        .ind2-glow-b {
+          bottom: -140px;
+          right: -80px;
+          width: 560px;
+          height: 560px;
+          background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(46, 41, 255, 0.22) 50%, transparent 75%);
+          animation: ind2GlowDriftB 18s ease-in-out infinite;
+        }
+        .ind2-why-sec .ind2-container {
+          position: relative;
+          z-index: 2;
+        }
+        .ind2-why-sec .ind2-index-bar { border-bottom-color: rgba(255, 255, 255, 0.14); }
+        .ind2-why-sec .ind2-index-left { color: #93A8FF; }
+        .ind2-why-sec .ind2-index-right { color: rgba(207, 218, 255, 0.72); }
+        .ind2-why-sec .ind2-h2 { color: #FFFFFF; }
+        .ind2-why-sec .ind2-h2 span {
+          background: linear-gradient(90deg, #93A8FF 0%, #60A5FA 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+        .ind2-why-sec .ind2-sec-desc { color: rgba(226, 232, 255, 0.82); }
+        .ind2-principles-list {
+          margin-top: 48px;
+          border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .ind2-principle-row {
+          display: grid;
+          grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 6fr);
+          gap: 32px;
+          align-items: baseline;
+          padding: 30px 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .ind2-principle-num {
+          font-size: clamp(28px, 2.8vw, 38px);
+          font-weight: 800;
+          color: #93A8FF;
+        }
+        .ind2-principle-title {
+          margin: 0;
+          font-size: clamp(20px, 1.8vw, 24px);
+          font-weight: 700;
+          color: #FFFFFF;
+        }
+        .ind2-principle-desc {
+          margin: 0;
+          font-size: 16.5px;
+          line-height: 1.68;
+          color: rgba(226, 232, 255, 0.82);
+        }
+
+        /* ── 5. CONCEPT 1: HOW WE DELIVER (4-STAGE TIMELINE) + FAQ (#FFFFFF) ── */
+        .ind2-deliver-sec {
+          background: #FFFFFF;
+          padding: 88px 0 72px;
+        }
+        .ind2-timeline {
+          margin-top: 52px;
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 32px;
+          border-top: 2px solid #DCE3F5;
+          padding-top: 34px;
+        }
+        .ind2-timeline-step {
+          position: relative;
+        }
+        .ind2-timeline-dot {
+          position: absolute;
+          top: -42px;
+          left: 0;
+          width: 14px;
+          height: 14px;
+          border-radius: 50%;
+          background: #FFFFFF;
+          border: 3px solid #2E29FF;
+          box-sizing: border-box;
+        }
+        .ind2-timeline-step h3 {
+          margin: 10px 0 0;
+          font-size: 21px;
+          font-weight: 700;
+          color: #0A0A2E;
+        }
+        .ind2-timeline-step p {
+          margin: 10px 0 0;
+          font-size: 15.5px;
+          line-height: 1.66;
+          color: #475569;
+        }
+        .ind2-faq-wrap {
+          margin-top: 68px;
+          padding-top: 52px;
+          border-top: 1px solid #E2E8F0;
+        }
+
+        @media (max-width: 1080px) {
+          .ind2-container { padding: 0 24px; }
+          .ind2-sec-head { grid-template-columns: 1fr; gap: 18px; }
+          .ind2-tile--0, .ind2-tile--1, .ind2-tile--2, .ind2-tile--3, .ind2-tile--4 { grid-column: span 6; min-height: 300px; }
+          .ind2-tile--4 { grid-column: span 12; }
+          .ind2-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .ind2-timeline {
+            grid-template-columns: 1fr;
+            border-top: none;
+            border-left: 2px solid #DCE3F5;
+            padding-top: 0;
+            padding-left: 26px;
+            gap: 28px;
+          }
+          .ind2-timeline-dot { top: 4px; left: -34px; }
+        }
+        @media (max-width: 720px) {
+          .ind2-container { padding: 0 18px; }
+          .ind2-hero { min-height: auto; padding: 112px 0 56px; }
+          .ind2-hero-overlay {
+            background: linear-gradient(180deg, rgba(5, 8, 26, 0.92) 0%, rgba(11, 21, 78, 0.88) 55%, rgba(27, 21, 212, 0.78) 100%);
+          }
+          .ind2-cta-row a { width: 100%; justify-content: center; }
+          .ind2-collage-sec,
+          .ind2-showcase-sec,
+          .ind2-why-sec,
+          .ind2-deliver-sec { padding: 56px 0; }
+          .ind2-index-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
+          .ind2-collage-grid { grid-template-columns: 1fr; gap: 16px; }
+          .ind2-tile--0, .ind2-tile--1, .ind2-tile--2, .ind2-tile--3, .ind2-tile--4 {
+            grid-column: span 1;
+            min-height: 270px;
+          }
+          .ind2-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+          .ind2-principle-row { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
         }
       `}</style>
 
-      {/* Hero */}
-      <section className="ind-page-hero">
-        <div className="ind-page-inner">
-          <div className="ind-badge">
-            <span>✦</span> {data.badge}
-          </div>
-          <h1 className="ind-h1">{data.h1}</h1>
-          <p className="ind-sub">{data.subtitle}</p>
+      {(() => {
+        const visualSet = INDUSTRY_VISUALS[cleanSlug] || INDUSTRY_VISUALS.default;
+        const collageTiles = [
+          ...data.solutions.map((sol, idx) => ({
+            num: `0${idx + 1}`,
+            title: sol.title,
+            desc: sol.desc,
+            img: visualSet.tiles[idx % visualSet.tiles.length],
+          })),
+          {
+            num: '05',
+            title: `${data.name} Security, Scale & SLA`,
+            desc: `End-to-end encrypted cloud architecture, audit logging, and 99.99% uptime engineered specifically for ${data.name.toLowerCase()} teams.`,
+            img: visualSet.tiles[4 % visualSet.tiles.length],
+          },
+        ];
 
-          <div className="ind-cta-row">
-            <Link to="/get-a-free-quote" className="ind-btn-primary">
-              Calculate Project Quote ↗
-            </Link>
-            <Link to="/contact-us" className="ind-btn-sec">
-              Talk to Industry Specialist
-            </Link>
-          </div>
+        const kpiMetrics =
+          data.metrics.length >= 4
+            ? data.metrics.slice(0, 4)
+            : [...data.metrics, { num: '100%', lbl: 'Source-Code Ownership' }];
 
-          <div className="ind-metrics-grid">
-            {data.metrics.map((m, idx) => (
-              <div key={idx} className="ind-metric-card">
-                <div className="ind-metric-num">{m.num}</div>
-                <div className="ind-metric-lbl">{m.lbl}</div>
+        return (
+          <div className="ind2-page">
+            {/* ── 1. CONCEPT 3: FULL-BLEED CINEMATIC HERO ── */}
+            <section className="ind2-hero">
+              <img
+                src={visualSet.hero}
+                alt={`${data.name} Software Engineering`}
+                className="ind2-hero-bg"
+                loading="eager"
+              />
+              <div className="ind2-hero-overlay" aria-hidden="true" />
+              <div className="ind2-container">
+                <div className="ind2-hero-inner">
+                  <div className="ind2-badge">
+                    <span>✦</span> {data.badge}
+                  </div>
+                  <h1 className="ind2-h1">{data.h1}</h1>
+                  <p className="ind2-sub">{data.subtitle}</p>
+                  <div className="ind2-cta-row">
+                    <Link to="/get-a-free-quote" className="ind2-btn-primary">
+                      Calculate Project Quote →
+                    </Link>
+                    <a href="#capabilities" className="ind2-btn-sec">
+                      Explore Capabilities ↓
+                    </a>
+                  </div>
+                </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+            </section>
 
-      {/* Solutions */}
-      <section className="ind-section">
-        <div className="ind-sec-tag">WHAT WE BUILD</div>
-        <h2 className="ind-sec-h2">Tailored Software Solutions for {data.name}</h2>
-        <p className="ind-sec-desc">{data.overview}</p>
+            {/* ── 2. CONCEPT 3: 5-TILE STAGGERED AFTERNOW PHOTO COLLAGE ── */}
+            <section className="ind2-collage-sec" id="capabilities">
+              <div className="ind2-container">
+                <div className="ind2-index-bar">
+                  <span className="ind2-index-left">CORE CAPABILITIES</span>
+                  <span className="ind2-index-right">TAILORED FOR {data.name.toUpperCase()}</span>
+                </div>
 
-        <div className="ind-cards-grid">
-          {data.solutions.map((sol, idx) => (
-            <div key={idx} className="ind-solution-card">
-              <div className="ind-solution-title">
-                <span style={{ color: '#2E29FF' }}>✓</span> {sol.title}
+                <div className="ind2-sec-head">
+                  <h2 className="ind2-h2">
+                    Tailored Software Solutions for <span>{data.name}.</span>
+                  </h2>
+                  <p className="ind2-sec-desc">{data.overview}</p>
+                </div>
+
+                <div className="ind2-collage-grid">
+                  {collageTiles.map((tile, idx) => (
+                    <article key={tile.num} className={`ind2-tile ind2-tile--${idx}`}>
+                      <img
+                        src={tile.img}
+                        alt={tile.title}
+                        className="ind2-tile-img"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="ind2-tile-overlay" aria-hidden="true" />
+                      <div className="ind2-tile-body">
+                        <span className="ind2-tile-num">{tile.num}</span>
+                        <div>
+                          <h3 className="ind2-tile-title">{tile.title}</h3>
+                          <p className="ind2-tile-desc">{tile.desc}</p>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
               </div>
-              <p className="ind-solution-desc">{sol.desc}</p>
-            </div>
-          ))}
-        </div>
+            </section>
 
-        {/* FAQs */}
-        <div style={{ marginTop: '40px' }}>
-          <FaqSection
-            title={`Got Questions About Our ${data.name} Software?`}
-            faqs={data.faqs}
-            variant={`industry-${slug}`}
-          />
-        </div>
+            {/* ── 3. CONCEPT 4: PRECISION SYSTEMS BUILT FOR SCALE ── */}
+            <section className="ind2-showcase-sec">
+              <div className="ind2-container">
+                <div className="ind2-sec-head" style={{ marginTop: 0 }}>
+                  <h2 className="ind2-h2">
+                    Precision {cleanSlug === 'healthcare' ? 'Clinical' : data.name} Systems{' '}
+                    <span>Built for Scale.</span>
+                  </h2>
+                  <p className="ind2-sec-desc">
+                    Live operational visibility, encrypted integrations, and sub-second dashboards built around your {data.name.toLowerCase()} workflows.
+                  </p>
+                </div>
 
-        {/* Banner CTA */}
-        <div className="ind-banner-cta">
-          <h2 className="ind-banner-h2">Ready to Engineer Your {data.name} Product?</h2>
-          <p className="ind-banner-p">
-            Let's discuss your scope, tech architecture, timeline, and estimate with direct access to our senior engineering team.
-          </p>
-          <Link to="/contact-us" className="ind-banner-btn">
-            Schedule a Discovery Call ↗
-          </Link>
-        </div>
-      </section>
+                <div className="ind2-browser-frame">
+                  <div className="ind2-browser-top">
+                    <div className="ind2-browser-dots" aria-hidden="true">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                    <span className="ind2-browser-label">
+                      NovaDesk {data.name} Operations Suite
+                    </span>
+                  </div>
+                  <div className="ind2-browser-media">
+                    <img
+                      src={visualSet.showcase}
+                      alt={`${data.name} Operations Dashboard`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+
+                <div className="ind2-kpi-strip">
+                  {kpiMetrics.map((m, idx) => (
+                    <div key={idx} className="ind2-kpi-cell">
+                      <div className="ind2-kpi-num">{m.num}</div>
+                      <div className="ind2-kpi-lbl">{m.lbl}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* ── 4. CONCEPT 3: WHY LEADERS CHOOSE NOVADESK (DARK GLOW MESH) ── */}
+            <section className="ind2-why-sec">
+              <div className="ind2-glow-a" aria-hidden="true" />
+              <div className="ind2-glow-b" aria-hidden="true" />
+              <div className="ind2-container">
+                <div className="ind2-index-bar">
+                  <span className="ind2-index-left">WHY NOVADESK</span>
+                  <span className="ind2-index-right">FOUR ENGINEERING PRINCIPLES</span>
+                </div>
+
+                <div className="ind2-sec-head">
+                  <h2 className="ind2-h2">
+                    Why {data.name} Leaders <span>Choose NovaDesk.</span>
+                  </h2>
+                  <p className="ind2-sec-desc">
+                    Direct founder-led engineering, verifiable security standards, and zero middleman overhead from kickoff to launch.
+                  </p>
+                </div>
+
+                <div className="ind2-principles-list">
+                  {PRINCIPLES.map((p) => (
+                    <div key={p.num} className="ind2-principle-row">
+                      <div className="ind2-principle-num">{p.num}</div>
+                      <h3 className="ind2-principle-title">{p.title}</h3>
+                      <p className="ind2-principle-desc">{p.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* ── 5. CONCEPT 1: HOW WE DELIVER + FAQ ── */}
+            <section className="ind2-deliver-sec">
+              <div className="ind2-container">
+                <div className="ind2-index-bar">
+                  <span className="ind2-index-left">HOW WE DELIVER</span>
+                  <span className="ind2-index-right">FOUR-STAGE {data.name.toUpperCase()} LIFECYCLE</span>
+                </div>
+
+                <div className="ind2-sec-head">
+                  <h2 className="ind2-h2">
+                    How we deliver <span>{data.name.toLowerCase()} platforms.</span>
+                  </h2>
+                  <p className="ind2-sec-desc">
+                    Weekly live staging demos, transparent milestones, and production-hardened launches with zero guesswork.
+                  </p>
+                </div>
+
+                <div className="ind2-timeline">
+                  {DELIVERY_STAGES.map((st) => (
+                    <div key={st.step} className="ind2-timeline-step">
+                      <span className="ind2-timeline-dot" aria-hidden="true" />
+                      <span className="ind2-overline">{st.step}</span>
+                      <h3>{st.title}</h3>
+                      <p>{st.desc}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="ind2-faq-wrap">
+                  <FaqSection
+                    title={`Got Questions About Our ${data.name} Software?`}
+                    faqs={data.faqs}
+                    variant={`industry-${slug}`}
+                  />
+                </div>
+              </div>
+            </section>
+          </div>
+        );
+      })()}
     </div>
   );
 }
