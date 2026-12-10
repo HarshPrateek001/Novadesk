@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { blogService } from '../services/blogService';
+import { caseStudies } from '../data/caseStudiesData';
 
 const FaqSection = React.lazy(() => import('../components/FaqSection'));
 const HeroBentoShowcase = React.lazy(() => import('../components/HeroBentoShowcase'));
@@ -724,6 +725,7 @@ export default function Home() {
           animation: ndHeroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         .nd-pillars-section,
+        .nd-projects-showcase,
         .nd-achievements,
         .nd-expertise,
         .nd-process,
@@ -2534,6 +2536,285 @@ export default function Home() {
           font-size: 12px !important;
           color: #FFB6DB !important;
           display: inline-block !important;
+        }
+
+        /* ── SELECTED WORK (3-Column Parallel Projects Showcase) ── */
+        .nd-projects-showcase {
+          position: relative;
+          overflow: hidden;
+          background: #060918;
+          padding: 84px 0 92px 0;
+          color: #FFFFFF;
+        }
+        .nd-projects-showcase::before {
+          content: '';
+          position: absolute;
+          top: -120px;
+          right: -80px;
+          width: 620px;
+          height: 620px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(46, 41, 255, 0.28) 0%, rgba(46, 41, 255, 0.06) 52%, transparent 72%);
+          filter: blur(70px);
+          pointer-events: none;
+          z-index: 0;
+        }
+        .nd-projects-showcase::after {
+          content: '';
+          position: absolute;
+          bottom: -140px;
+          left: -100px;
+          width: 560px;
+          height: 560px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(79, 70, 229, 0.2) 0%, transparent 70%);
+          filter: blur(70px);
+          pointer-events: none;
+          z-index: 0;
+        }
+        .nd-projects-inner {
+          position: relative;
+          z-index: 2;
+          max-width: 1360px;
+          margin: 0 auto;
+          padding: 0 36px;
+        }
+        .nd-projects-topbar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          padding-bottom: 18px;
+          margin-bottom: 24px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .nd-projects-topbar-label {
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 1.5px;
+          text-transform: uppercase;
+          color: #93A3FF;
+        }
+        .nd-projects-topbar-link {
+          font-size: 11.5px;
+          font-weight: 700;
+          letter-spacing: 1.2px;
+          text-transform: uppercase;
+          color: rgba(255, 255, 255, 0.78);
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          transition: color 0.2s ease, transform 0.2s ease;
+        }
+        .nd-projects-topbar-link:hover {
+          color: #FFFFFF;
+          transform: translateX(2px);
+        }
+        .nd-projects-head-row {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 28px;
+          margin-bottom: 34px;
+          flex-wrap: wrap;
+        }
+        .nd-projects-eyebrow {
+          display: inline-block;
+          font-size: 11.5px;
+          font-weight: 700;
+          letter-spacing: 1.3px;
+          text-transform: uppercase;
+          color: #FFB6DB;
+          margin-bottom: 10px;
+        }
+        .nd-projects-h2 {
+          margin: 0;
+          font-size: clamp(28px, 3vw, 40px);
+          font-weight: 800;
+          line-height: 1.12;
+          letter-spacing: -1px;
+          color: #FFFFFF;
+        }
+        .nd-projects-h2 span {
+          color: #6B7BFF;
+        }
+        .nd-projects-sub {
+          margin: 0;
+          max-width: 440px;
+          font-size: 14.5px;
+          line-height: 1.6;
+          color: rgba(255, 255, 255, 0.72);
+        }
+        .nd-projects-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 22px;
+        }
+        .nd-project-card {
+          background: rgba(255, 255, 255, 0.03);
+          border: 1px solid rgba(255, 255, 255, 0.11);
+          border-radius: 18px;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .nd-project-card:hover {
+          transform: translateY(-6px);
+          border-color: rgba(46, 41, 255, 0.65);
+          box-shadow: 0 22px 48px rgba(46, 41, 255, 0.22);
+        }
+        .nd-project-media {
+          position: relative;
+          aspect-ratio: 16 / 10;
+          overflow: hidden;
+          background: #0D122A;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .nd-project-media img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nd-project-card:hover .nd-project-media img {
+          transform: scale(1.04);
+        }
+        .nd-project-badge {
+          position: absolute;
+          top: 12px;
+          left: 12px;
+          background: rgba(6, 9, 24, 0.82);
+          backdrop-filter: blur(8px);
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          color: #FFFFFF;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.9px;
+          text-transform: uppercase;
+          padding: 5px 10px;
+          border-radius: 9999px;
+        }
+        .nd-project-body {
+          padding: 20px 22px 20px 22px;
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          text-align: left;
+        }
+        .nd-project-cat {
+          font-size: 10.5px;
+          font-weight: 700;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          color: #8B97FF;
+          margin-bottom: 6px;
+        }
+        .nd-project-title {
+          margin: 0 0 8px 0;
+          font-size: 18px;
+          font-weight: 800;
+          line-height: 1.3;
+          color: #FFFFFF;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        .nd-project-desc {
+          margin: 0 0 14px 0;
+          font-size: 13.5px;
+          line-height: 1.55;
+          color: rgba(255, 255, 255, 0.72);
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        .nd-project-stack {
+          font-size: 11.5px;
+          font-weight: 600;
+          color: rgba(255, 255, 255, 0.5);
+          margin-top: auto;
+          padding-bottom: 14px;
+        }
+        .nd-project-actions {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding-top: 14px;
+          border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .nd-project-link {
+          font-size: 13px;
+          font-weight: 700;
+          color: #FFB6DB;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          transition: color 0.2s ease, transform 0.2s ease;
+        }
+        .nd-project-link:hover {
+          color: #FFFFFF;
+          transform: translateX(2px);
+        }
+        .nd-project-live {
+          font-size: 12.5px;
+          font-weight: 600;
+          color: rgba(255, 255, 255, 0.65);
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          transition: color 0.2s ease;
+        }
+        .nd-project-live:hover {
+          color: #FFFFFF;
+        }
+        .nd-projects-footer {
+          margin-top: 32px;
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+        }
+        .nd-projects-all-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 13px 26px;
+          background: linear-gradient(135deg, #2E29FF 0%, #1D18E0 100%);
+          color: #FFFFFF;
+          border-radius: 9999px;
+          font-size: 14px;
+          font-weight: 700;
+          text-decoration: none;
+          box-shadow: 0 10px 26px rgba(46, 41, 255, 0.34);
+          transition: transform 0.24s ease, box-shadow 0.24s ease;
+        }
+        .nd-projects-all-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 14px 34px rgba(46, 41, 255, 0.45);
+        }
+        @media (max-width: 1024px) {
+          .nd-projects-inner { padding: 0 24px; }
+          .nd-projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+          .nd-project-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        }
+        @media (max-width: 640px) {
+          .nd-projects-showcase { padding: 56px 0 64px 0; }
+          .nd-projects-inner { padding: 0 16px; }
+          .nd-projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+          .nd-project-body { padding: 14px 12px; }
+          .nd-project-title { font-size: 14.5px; }
+          .nd-project-desc { font-size: 12px; }
+          .nd-project-stack { font-size: 10.5px; padding-bottom: 10px; }
+          .nd-project-actions { padding-top: 10px; }
+          .nd-project-link { font-size: 12px; }
+          .nd-project-live { font-size: 11.5px; }
         }
 
         /* ── FIVE PILLARS: ONE PRODUCT MINDSET (Redesigned Section Chrome, Cards Untouched) ── */
@@ -4390,6 +4671,84 @@ export default function Home() {
             </div>
           </section>
         */}
+
+        {/* ── 2.5 SELECTED WORK — 3 PARALLEL LATEST PROJECTS ── */}
+        <section className="nd-projects-showcase" id="selected-work">
+          <div className="nd-projects-inner">
+            <div className="nd-projects-topbar">
+              <span className="nd-projects-topbar-label">Selected Work</span>
+              <Link to="/case-studies" className="nd-projects-topbar-link">
+                Explore All Projects →
+              </Link>
+            </div>
+
+            <div className="nd-projects-head-row">
+              <div>
+                <span className="nd-projects-eyebrow">Latest Shipped Releases</span>
+                <h2 className="nd-projects-h2">
+                  Ideas explored. <span>Products shipped.</span>
+                </h2>
+              </div>
+              <p className="nd-projects-sub">
+                A live showcase of our newest production software, e-commerce engines, and AI platforms engineered in Kolkata.
+              </p>
+            </div>
+
+            <div className="nd-projects-grid">
+              {caseStudies.slice(0, 3).map((project) => {
+                const detailRoute = project.internalRoute || `/case-studies/${project.slug}`;
+                const shortTitle = project.title.split(' — ')[0];
+                const externalLive = project.liveUrl && project.liveUrl.startsWith('http') && !project.liveUrl.includes('novadesk.site');
+                return (
+                  <article key={project.id} className="nd-project-card">
+                    <Link to={detailRoute} className="nd-project-media" aria-label={shortTitle}>
+                      <img
+                        src={project.image}
+                        alt={shortTitle}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span className="nd-project-badge">{project.categoryLabel || 'Project'}</span>
+                    </Link>
+                    <div className="nd-project-body">
+                      <span className="nd-project-cat">{project.industry || project.categoryLabel}</span>
+                      <h3 className="nd-project-title">{shortTitle}</h3>
+                      <p className="nd-project-desc">{project.desc}</p>
+                      <div className="nd-project-stack">
+                        {(project.techStack || []).slice(0, 3).join(' · ')}
+                      </div>
+                      <div className="nd-project-actions">
+                        <Link to={detailRoute} className="nd-project-link">
+                          View Project →
+                        </Link>
+                        {externalLive ? (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="nd-project-live"
+                          >
+                            Live ↗
+                          </a>
+                        ) : (
+                          <Link to={detailRoute} className="nd-project-live">
+                            Explore ↗
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            <div className="nd-projects-footer">
+              <Link to="/case-studies" className="nd-projects-all-btn">
+                Explore all projects →
+              </Link>
+            </div>
+          </div>
+        </section>
 
         {/* ── 3. FIVE PILLARS: ONE PRODUCT MINDSET (EXPERION REPLICA) ── */}
         <section className="nd-pillars-section" id="five-pillars">
