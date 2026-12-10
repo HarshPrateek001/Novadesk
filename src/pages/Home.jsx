@@ -84,6 +84,63 @@ function FaqItem({ q, a, open, onToggle, id = 0 }) {
 }
 */
 
+function WorkMediaSlider({ images, fallbackImage, alt }) {
+  const slides = Array.isArray(images) && images.length > 0 ? images : [fallbackImage];
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (slides.length <= 1 || paused) return undefined;
+    const timer = setInterval(() => {
+      setIdx((prev) => (prev + 1) % slides.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [slides.length, paused]);
+
+  if (slides.length === 1) {
+    return (
+      <img
+        src={slides[0]}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+      />
+    );
+  }
+
+  return (
+    <div
+      className="nd-work-slider"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div
+        className="nd-work-slider-track"
+        style={{ transform: `translate3d(-${idx * 100}%, 0, 0)` }}
+      >
+        {slides.map((src, sIdx) => (
+          <div key={src} className="nd-work-slider-slide">
+            <img
+              src={src}
+              alt={`${alt} preview ${sIdx + 1}`}
+              loading={sIdx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          </div>
+        ))}
+      </div>
+      <div className="nd-work-slider-dots" aria-hidden="true">
+        {slides.map((src, sIdx) => (
+          <span
+            key={src}
+            className={`nd-work-slider-dot ${sIdx === idx ? 'active' : ''}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ─── TECH STACK DATA FOR TICKER ───────────────────────────────────────────
 const techRow1 = [
   { name: 'Next.js', icon: <svg viewBox="0 0 180 180" fill="none"><circle cx="90" cy="90" r="80" stroke="#000000" strokeWidth="12" /><path d="M136.5 125L94.5 73.5V125H82.5V55H92.5L134.5 106.5V55H146.5V125H136.5Z" fill="#000000" /></svg> },
@@ -2672,6 +2729,60 @@ export default function Home() {
         .nd-work-card:hover .nd-work-media img {
           transform: scale(1.02);
         }
+        .nd-work-slider {
+          position: relative;
+          width: 100%;
+          overflow: hidden;
+          background: #0B1235;
+        }
+        .nd-work-slider-track {
+          display: flex;
+          width: 100%;
+          transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+          will-change: transform;
+        }
+        .nd-work-slider-slide {
+          flex: 0 0 100%;
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          aspect-ratio: 16 / 9;
+          background: #0B1235;
+        }
+        .nd-work-slider-slide img {
+          width: 100% !important;
+          height: 100% !important;
+          object-fit: contain !important;
+          display: block !important;
+          transform: none !important;
+        }
+        .nd-work-slider-dots {
+          position: absolute;
+          bottom: 10px;
+          left: 50%;
+          transform: translateX(-50%);
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          padding: 4px 9px;
+          border-radius: 9999px;
+          background: rgba(6, 9, 24, 0.65);
+          backdrop-filter: blur(6px);
+          z-index: 3;
+        }
+        .nd-work-slider-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.38);
+          transition: width 0.25s ease, background 0.25s ease;
+        }
+        .nd-work-slider-dot.active {
+          width: 16px;
+          border-radius: 9999px;
+          background: #FFFFFF;
+        }
         .nd-work-body {
           padding: 24px 24px 22px 24px;
           display: flex;
@@ -4681,11 +4792,10 @@ export default function Home() {
                 return (
                   <div key={project.id} className="nd-work-card">
                     <Link to={detailRoute} className="nd-work-media" aria-label={shortTitle}>
-                      <img
-                        src={project.image}
+                      <WorkMediaSlider
+                        images={project.images}
+                        fallbackImage={project.image}
                         alt={shortTitle}
-                        loading="lazy"
-                        decoding="async"
                       />
                     </Link>
                     <div className="nd-work-body">

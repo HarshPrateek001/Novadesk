@@ -10,6 +10,82 @@
 
 export const caseStudies = [
   {
+    id: 'vetancore-hrms',
+    slug: 'vetancore-hrms',
+    isFlagship: true,
+    title: 'VetanCore HRMS — Offline Indian Payroll, Biometric Attendance & Compliance Suite',
+    subtitle: 'Air-Gapped Local-First Workforce, Muster Roll, Loans/Advances & Statutory Payroll System',
+    tagline: 'Complete Offline Indian HRMS & Payroll Engine with Biometric Attendance, PF/ESI/TDS & F&F Settlement',
+    client: 'NovaDesk Enterprise Products',
+    clientProfile: 'Engineered as a complete offline-capable Indian HRMS & Payroll Management System built for factories, precision workshops, and multi-department SMBs that need biometric attendance, muster roll tracking, loans & advances, and statutory compliance without relying on internet connectivity.',
+    category: 'saas',
+    categoryLabel: 'Offline HRMS & Payroll',
+    industry: 'Enterprise HRMS & Workforce Operations',
+    region: 'India (Offline-First / Desktop & Web)',
+    timeline: 'Production Release (2026)',
+    liveUrl: 'https://payrollmanagementsystem-gamma.vercel.app/',
+    image: '/images/projects/vetancore-dashboard.webp',
+    images: [
+      '/images/projects/vetancore-dashboard.webp',
+      '/images/projects/vetancore-attendance.webp',
+      '/images/projects/vetancore-login.webp'
+    ],
+    desc: 'Complete offline HRMS & Indian payroll management platform featuring biometric attendance, 30-day muster roll matrix, salary & CTC rules, loans & advances, F&F settlement, and PF/ESI/TDS statutory compliance.',
+    heroSummary: 'Designed and built VetanCore HRMS from the ground up — a zero-internet, workstation-ready HRMS and Indian payroll system with role-based access (Admin, HR, Accounts, Viewer), biometric attendance sync, automated LOP/overtime calculation, loans & advances ledger, and one-click Excel & payslip exports.',
+    theClient: 'Indian manufacturing plants and operational businesses frequently face unreliable internet connectivity and strict data privacy requirements. Cloud-only HR tools lock them into recurring per-seat SaaS fees and break when local networks drop. VetanCore HRMS solves this with a fast local-first architecture.',
+    challengesSolutions: [
+      {
+        challengeTitle: 'Unreliable Factory Internet & Data Sovereignty',
+        challengeDesc: 'Manufacturing units and regional offices cannot afford payroll or attendance delays when internet connectivity drops.',
+        solutionTitle: '100% Offline-First Local Storage & Encrypted Backup Engine',
+        solutionDesc: 'Engineered local-first persistence with one-click workstation backup/restore, ensuring full payroll runs work seamlessly without internet.'
+      },
+      {
+        challengeTitle: 'Complex Indian Attendance, Shifts & Muster Roll Math',
+        challengeDesc: 'Managing Present, Absent, Half-Day, Leave, Week-Off, Holiday, biometric punches, and LOP adjustments manually in spreadsheets caused monthly errors.',
+        solutionTitle: 'Interactive 30-Day Muster Roll & Biometric Sync Engine',
+        solutionDesc: 'Built a high-density interactive monthly attendance sheet with instant status cycling, automatic LOP/payable days calculation, and Excel export.'
+      },
+      {
+        challengeTitle: 'Loans, Advances, Reimbursements & F&F Settlements',
+        challengeDesc: 'Tracking employee salary advances, EMI deductions, reimbursements, and final settlements across disconnected files created accounting mismatches.',
+        solutionTitle: 'Unified Payroll Ledger & Statutory Compliance (PF/ESI/TDS)',
+        solutionDesc: 'Integrated salary & CTC structure rules, advance/loan recovery schedules, F&F settlement workflows, and statutory due-date tracking in one dashboard.'
+      }
+    ],
+    outcomes: [
+      'Works 100% offline without internet dependency or per-employee cloud SaaS fees',
+      'Automates 30-day muster roll, biometric attendance, LOP, and payable day calculations',
+      'Tracks employee loans, salary advances, reimbursements, and F&F settlements accurately',
+      'Generates Indian statutory PF, ESI, TDS summaries, payslips, and Excel exports in one click',
+      'Includes instant role-based access switching for Admin, HR, Accounts, and Viewer'
+    ],
+    metricsList: [
+      { label: 'Offline Reliability', val: '100%' },
+      { label: 'Payroll Modules', val: '16+' },
+      { label: 'User Roles', val: '4 RBAC' },
+      { label: 'Export Formats', val: 'Excel / PDF' }
+    ],
+    architecture: [
+      { layer: 'Workstation UI', title: 'High-Density Executive & HR Workspace', detail: 'Fast React interface with Executive Operations Overview, 6-month payroll outlay charts, and 14-day attendance trends.', tech: 'React, Vite, Custom Design System' },
+      { layer: 'Attendance Engine', title: 'Biometric & Monthly Muster Roll Matrix', detail: '30-day interactive grid with P/A/H/L/WO/HD state cycling, shift regularization, and leave ledger.', tech: 'TypeScript, Local State Engine' },
+      { layer: 'Payroll & Compliance', title: 'Indian CTC, Advances & Statutory Core', detail: 'Automated gross/net salary computation, loan & advance EMI deduction, PF/ESI/TDS due tracking, and F&F settlement.', tech: 'Modular Payroll Rules Engine' },
+      { layer: 'Storage & Security', title: 'Local-First Persistence & Backup', detail: 'Zero-internet local data storage with instant JSON backup/restore and 4-tier RBAC login.', tech: 'IndexedDB / LocalStorage, RBAC' }
+    ],
+    techStack: ['React', 'Vite', 'Offline-First Storage', 'Biometric & Payroll Engine'],
+    testimonial: {
+      quote: 'VetanCore HRMS brings enterprise-grade Indian payroll, biometric attendance, advances, and statutory compliance into an ultra-fast offline workspace with zero recurring SaaS lock-in.',
+      author: 'Harsh Prateek',
+      role: 'Founder & Lead Architect',
+      company: 'NovaDesk Labs'
+    },
+    seo: {
+      title: 'VetanCore HRMS Case Study | Offline Indian Payroll & Biometric Attendance System | NovaDesk',
+      description: 'Explore VetanCore HRMS built by NovaDesk: a complete offline Indian payroll, biometric attendance, muster roll, advances, and PF/ESI/TDS compliance system.',
+      keywords: 'VetanCore HRMS, offline payroll software India, biometric attendance HRMS, muster roll software, PF ESI TDS payroll system, NovaDesk portfolio'
+    }
+  },
+  {
     id: 'forge-ai',
     slug: 'forge-ai',
     isFlagship: true,
