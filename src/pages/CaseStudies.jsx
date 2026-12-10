@@ -40,7 +40,7 @@ const LayersIcon = () => (
 );
 
 function getMutedYoutubeEmbedUrl(youtubeId) {
-  return `https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&playsinline=1&controls=0&rel=0`;
+  return `https://www.youtube.com/embed/${youtubeId}?si=bdCwhRqd8mEqyczs&controls=0&mute=1&autoplay=1&playsinline=1`;
 }
 
 function WorkCardMedia({ youtubeId, video, images, fallbackImage, alt }) {
@@ -64,6 +64,7 @@ function WorkCardMedia({ youtubeId, video, images, fallbackImage, alt }) {
         loading="lazy"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
         className="cs-craft-iframe"
       />
     );

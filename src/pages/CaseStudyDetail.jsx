@@ -30,7 +30,7 @@ const CheckIcon = () => (
 );
 
 function getMutedYoutubeEmbedUrl(youtubeId) {
-  return `https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&playsinline=1&controls=0&rel=0`;
+  return `https://www.youtube.com/embed/${youtubeId}?si=bdCwhRqd8mEqyczs&controls=0&mute=1&autoplay=1&playsinline=1`;
 }
 
 function DetailHeroShowcaseMedia({ caseItem }) {
@@ -86,6 +86,7 @@ function DetailHeroShowcaseMedia({ caseItem }) {
             loading="eager"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
           />
         </div>
       ) : hasVideo ? (
@@ -1091,6 +1092,7 @@ export default function CaseStudyDetail() {
                       loading="lazy"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       referrerPolicy="strict-origin-when-cross-origin"
+                      allowFullScreen
                       style={{
                         width: '100%',
                         aspectRatio: '16 / 9',
