@@ -1,227 +1,147 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Breadcrumb from '../components/Breadcrumb';
-import './about-us.css';
 
-// ─── SVG ICONS (Royal Blue #2E29FF & Crisp White) ───────────────────────────
-const ArrowRight = ({ size = 18 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+const ArrowRight = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M5 12h14M12 5l7 7-7 7" />
   </svg>
 );
 
-const ArrowUpRight = ({ size = 18 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+const ArrowUpRight = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M7 17L17 7M17 7H7M17 7V17" />
   </svg>
 );
 
-const CheckCircleIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E29FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-    <polyline points="22 4 12 14.01 9 11.01" />
-  </svg>
-);
-
-const GlobeIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="10" />
-    <line x1="2" y1="12" x2="22" y2="12" />
-    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-  </svg>
-);
-
-const CpuIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="4" y="4" width="16" height="16" rx="2" />
-    <rect x="9" y="9" width="6" height="6" />
-    <line x1="9" y1="1" x2="9" y2="4" />
-    <line x1="15" y1="1" x2="15" y2="4" />
-    <line x1="9" y1="20" x2="9" y2="23" />
-    <line x1="15" y1="20" x2="15" y2="23" />
-    <line x1="20" y1="9" x2="23" y2="9" />
-    <line x1="20" y1="14" x2="23" y2="14" />
-    <line x1="1" y1="9" x2="4" y2="9" />
-    <line x1="1" y1="14" x2="4" y2="14" />
-  </svg>
-);
-
-const HeartHandshakeIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-  </svg>
-);
-
 const LinkedinIcon = () => (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
   </svg>
 );
 
-const MailIcon = () => (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-    <polyline points="22,6 12,13 2,6" />
-  </svg>
-);
+const PRINCIPLES = [
+  {
+    num: '01',
+    title: 'Direct access, zero layers',
+    desc: 'You work directly with the engineer architecting and writing your product. No account managers, no telephone game, and no lost context.',
+  },
+  {
+    num: '02',
+    title: 'Plain-language clarity',
+    desc: 'Every technical decision, trade-off, timeline, and cost is explained clearly before work begins — so you always know what is being built and why.',
+  },
+  {
+    num: '03',
+    title: 'Built for speed and longevity',
+    desc: 'We ship clean, maintainable React, Node.js, and Python codebases engineered for sub-second load times, strong SEO, and effortless scaling.',
+  },
+  {
+    num: '04',
+    title: 'Full ownership, no lock-in',
+    desc: '100% source-code ownership, clean documentation, and your own cloud accounts from day one. We earn long-term partnerships by delivering results.',
+  },
+];
 
-// ─── AUTHENTIC TECH STACK SVG BRAND LOGOS ──────────────────────────────────
-const NextJsIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 128 128" fill="none" aria-hidden="true">
-    <circle cx="64" cy="64" r="64" fill="#0A0A0A" />
-    <path d="M101.5 106.6L48.4 38.4H36.3V89.6H46.4V51.7L94.5 113.3C96.9 111.3 99.3 109 101.5 106.6Z" fill="#FFFFFF" />
-    <path d="M81.6 38.4H91.7V89.6H81.6V38.4Z" fill="#FFFFFF" />
-  </svg>
-);
+const PROCESS_STEPS = [
+  {
+    step: 'STEP 01',
+    title: 'Discovery & Scoping',
+    desc: 'We map your business goals, user journeys, and technical constraints before writing a single line of code.',
+  },
+  {
+    step: 'STEP 02',
+    title: 'Architecture & Design',
+    desc: 'Wireframes, UI systems, database schemas, and API contracts designed for clarity, speed, and conversion.',
+  },
+  {
+    step: 'STEP 03',
+    title: 'Iterative Engineering',
+    desc: 'Weekly live staging previews so you see real progress, test features early, and steer every milestone.',
+  },
+  {
+    step: 'STEP 04',
+    title: 'Launch & Ongoing Care',
+    desc: 'Production deployment, Search Console & analytics setup, plus responsive post-launch support and optimization.',
+  },
+];
 
-const ReactIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <ellipse cx="12" cy="12" rx="4.2" ry="10.5" stroke="#00D8FF" strokeWidth="1.5" transform="rotate(30 12 12)" />
-    <ellipse cx="12" cy="12" rx="4.2" ry="10.5" stroke="#00D8FF" strokeWidth="1.5" transform="rotate(90 12 12)" />
-    <ellipse cx="12" cy="12" rx="4.2" ry="10.5" stroke="#00D8FF" strokeWidth="1.5" transform="rotate(150 12 12)" />
-    <circle cx="12" cy="12" r="2.2" fill="#00D8FF" />
-  </svg>
-);
+const CAPABILITIES = [
+  {
+    title: 'Web Applications & Portals',
+    desc: 'High-speed React & Next.js platforms, client portals, and B2B dashboards.',
+    to: '/services/web-development',
+  },
+  {
+    title: 'AI Systems & Automation',
+    desc: 'Custom LLM agents, RAG workflows, and intelligent business automation.',
+    to: '/services/ai-development',
+  },
+  {
+    title: 'SaaS & Custom Software',
+    desc: 'Multi-tenant SaaS products, offline-first HRMS, and ERP/CRM engines.',
+    to: '/services/saas-development',
+  },
+  {
+    title: 'Mobile App Engineering',
+    desc: 'Cross-platform iOS & Android apps engineered for native performance.',
+    to: '/services/mobile-app-development',
+  },
+  {
+    title: 'E-Commerce Platforms',
+    desc: 'Conversion-focused D2C & B2B storefronts with custom checkout & logistics.',
+    to: '/services/ecommerce-development',
+  },
+];
 
-const TypeScriptIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <rect width="24" height="24" rx="4" fill="#3178C6" />
-    <path d="M11.5 8H5.5V10H7.5V17H9.5V10H11.5V8Z" fill="#FFFFFF" />
-    <path d="M13 15C13.5 16 14.5 17 16 17C17.5 17 18.5 16.2 18.5 15C18.5 13.8 17.5 13.2 16.2 12.6C14.2 11.8 13.2 11 13.2 9.5C13.2 8 14.5 7 16.2 7C17.5 7 18.6 7.6 19.2 8.6L17.8 9.8C17.4 9.2 16.8 8.8 16.2 8.8C15.4 8.8 15 9.2 15 9.6C15 10.2 15.6 10.6 17 11.2C18.8 12 20.2 12.8 20.2 14.8C20.2 16.8 18.5 18.8 16 18.8C14.2 18.8 12.6 17.8 11.8 16.2L13 15Z" fill="#FFFFFF" />
-  </svg>
-);
-
-const FastApiIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <circle cx="12" cy="12" r="12" fill="#009688" />
-    <path d="M12.5 4L7 13H12L11.5 20L17 11H12L12.5 4Z" fill="#FFFFFF" />
-  </svg>
-);
-
-const PythonIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M11.9 2C8.6 2 6.7 3.5 6.7 5.5V7H12.3V7.8H4.6C2.6 7.8 1 9.5 1 12.2C1 14.9 2.5 16.4 4.5 16.4H6V14.5C6 12.5 7.8 10.8 9.9 10.8H15.4C16.8 10.8 17.8 9.7 17.8 8.4V5.5C17.8 3.5 15.2 2 11.9 2ZM9.4 3.7C10 3.7 10.5 4.2 10.5 4.8C10.5 5.4 10 5.9 9.4 5.9C8.8 5.9 8.3 5.4 8.3 4.8C8.3 4.2 8.8 3.7 9.4 3.7Z" fill="#3776AB" />
-    <path d="M12.1 22C15.4 22 17.3 20.5 17.3 18.5V17H11.7V16.2H19.4C21.4 16.2 23 14.5 23 11.8C23 9.1 21.5 7.6 19.5 7.6H18V9.5C18 11.5 16.2 13.2 14.1 13.2H8.6C7.2 13.2 6.2 14.3 6.2 15.6V18.5C6.2 20.5 8.8 22 12.1 22ZM14.6 20.3C14 20.3 13.5 19.8 13.5 19.2C13.5 18.6 14 18.1 14.6 18.1C15.2 18.1 15.7 18.6 15.7 19.2C15.7 19.8 15.2 20.3 14.6 20.3Z" fill="#FFD43B" />
-  </svg>
-);
-
-const SupabaseIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M13.2 2.1C12.8 1.5 11.8 1.7 11.6 2.4L6.2 14.4C5.8 15.2 6.5 16.1 7.4 16L12.3 15.3L10.8 21.9C10.6 22.5 11.6 22.8 11.9 22.1L17.8 10.1C18.2 9.3 17.5 8.4 16.6 8.5L11.7 9.2L13.2 2.1Z" fill="#3ECF8E" />
-  </svg>
-);
-
-const N8nIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <circle cx="5" cy="12" r="3" fill="#EA4B71" />
-    <circle cx="12" cy="7" r="3" fill="#FF6D5A" />
-    <circle cx="12" cy="17" r="3" fill="#EA4B71" />
-    <circle cx="19" cy="12" r="3" fill="#FF6D5A" />
-    <path d="M5 12H19M12 7V17" stroke="#EA4B71" strokeWidth="2" strokeLinecap="round" />
-  </svg>
-);
-
-const AiModelsIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <circle cx="8" cy="12" r="5" fill="#10A37F" fillOpacity="0.25" stroke="#10A37F" strokeWidth="1.5" />
-    <path d="M8 9V15M5 12H11" stroke="#10A37F" strokeWidth="1.5" strokeLinecap="round" />
-    <path d="M16 6L17.5 10.5L22 12L17.5 13.5L16 18L14.5 13.5L10 12L14.5 10.5L16 6Z" fill="#D97757" />
-  </svg>
-);
+const TECH_GROUPS = [
+  {
+    label: 'FRONTEND & INTERFACE',
+    items: ['React 19', 'Next.js', 'TypeScript', 'Vite', 'Tailwind CSS', 'Three.js'],
+  },
+  {
+    label: 'BACKEND & APIS',
+    items: ['Node.js', 'Express', 'Python', 'FastAPI', 'REST & GraphQL', 'WebSockets'],
+  },
+  {
+    label: 'DATA & INFRASTRUCTURE',
+    items: ['PostgreSQL', 'MongoDB', 'Redis', 'Vercel', 'AWS / Docker', 'Cloudflare'],
+  },
+  {
+    label: 'AI & AUTOMATION',
+    items: ['OpenAI / Gemini', 'LangChain', 'RAG Pipelines', 'Playwright', 'Webhooks'],
+  },
+];
 
 export default function AboutUs() {
-  const pageRef = useRef(null);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-
-    // Scroll reveal observer for buttery smooth viewport entrance animations
-    const observerCallback = (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('au-revealed');
-          observer.unobserve(entry.target);
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(observerCallback, {
-      threshold: 0.1,
-      rootMargin: '0px 0px -40px 0px'
-    });
-
-    const elements = document.querySelectorAll('.au-reveal');
-    elements.forEach((el) => observer.observe(el));
-
-    return () => {
-      elements.forEach((el) => observer.unobserve(el));
-      observer.disconnect();
-    };
-  }, []);
-
   const breadcrumbs = [
-    { name: "Home", url: "/" },
-    { name: "About Us", url: "/about-us" }
-  ];
-
-  // 8 Verified Tools with authentic SVG marks and role tags
-  const tools = [
-    { name: "Next.js", icon: <NextJsIcon />, badge: "Frontend & SSR" },
-    { name: "React", icon: <ReactIcon />, badge: "UI Framework" },
-    { name: "TypeScript", icon: <TypeScriptIcon />, badge: "Type Safety" },
-    { name: "FastAPI", icon: <FastApiIcon />, badge: "High-Perf API" },
-    { name: "Python", icon: <PythonIcon />, badge: "AI & Backend" },
-    { name: "Supabase", icon: <SupabaseIcon />, badge: "Auth & DB" },
-    { name: "n8n", icon: <N8nIcon />, badge: "Automation" },
-    { name: "OpenAI & Claude APIs", icon: <AiModelsIcon />, badge: "Foundational AI" }
-  ];
-
-  const selectedProjects = [
-    {
-      name: "Buy Elaichi Online",
-      slug: "buy-elaichi-online",
-      category: "D2C Agri-Commerce",
-      image: "/assets/img/testimonials/case_study_1.webp",
-      outcome: "Direct-from-farm single-origin spices e-commerce store with 0.72s load times and a +145% increase in mobile checkout conversions."
-    },
-    {
-      name: "Mahaveer Herbals",
-      slug: "mahaveer-herbals",
-      category: "B2B Export Catalog",
-      image: "/assets/img/testimonials/case_study_2.webp",
-      outcome: "Global botanical extracts and essential oils catalog and RFQ engine that multiplied international wholesale inquiries by 3.8x."
-    },
-    {
-      name: "FORGE AI",
-      slug: "forge-ai",
-      category: "Indigenous AI Engine",
-      image: "/why_us_dashboard.webp",
-      outcome: "Indigenous real-time interactive canvas AI engine delivering locked 60fps frame scrubbing, <12ms scrub latency, and zero video buffering."
-    }
+    { name: 'Home', url: '/' },
+    { name: 'About Us', url: '/about-us' },
   ];
 
   const aboutSchema = {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "name": "About NovaDesk | Founder-Led Web Development and AI Studio",
-    "description": "Meet NovaDesk, a founder-led studio building fast, modern websites and AI-powered tools for growing businesses. Honest advice, personal service, real results.",
-    "url": "https://www.novadesk.site/about-us",
-    "publisher": {
-      "@type": "Organization",
-      "name": "NovaDesk",
-      "founder": {
-        "@type": "Person",
-        "name": "Harsh Prateek",
-        "jobTitle": "Founder & Lead Developer",
-        "url": "https://www.linkedin.com/in/itsharshprateek/"
-      }
-    }
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About NovaDesk | Founder-Led Web Development and AI Studio',
+    description:
+      'Meet NovaDesk, a founder-led studio building fast, modern websites and AI-powered tools for growing businesses. Honest advice, personal service, real results.',
+    url: 'https://www.novadesk.site/about-us',
+    publisher: {
+      '@type': 'Organization',
+      name: 'NovaDesk',
+      founder: {
+        '@type': 'Person',
+        name: 'Harsh Prateek',
+        jobTitle: 'Founder & Lead Developer',
+        url: 'https://www.linkedin.com/in/itsharshprateek/',
+      },
+    },
   };
 
   return (
-    <div className="au-page" ref={pageRef}>
-      <SEO 
+    <div className="au2-page">
+      <SEO
         title="About NovaDesk | Founder-Led Web Development and AI Studio"
         description="Meet NovaDesk, a founder-led studio building fast, modern websites and AI-powered tools for growing businesses. Honest advice, personal service, real results."
         url="/about-us"
@@ -230,64 +150,711 @@ export default function AboutUs() {
         schema={aboutSchema}
       />
 
-      {/* ─── 1. HERO SECTION (PURE WHITE #FFFFFF) ───────────────────── */}
-      <section className="au-hero au-section-white">
-        <div className="au-ambient-glow" aria-hidden="true" />
-        <div className="au-container">
-          <div className="au-breadcrumb-wrap">
+      <style>{`
+        .au2-page {
+          font-family: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
+          color: #0A0A2E;
+          background: #FFFFFF;
+          overflow-x: hidden;
+        }
+        .au2-container {
+          max-width: 1560px;
+          width: 100%;
+          margin: 0 auto;
+          padding: 0 44px;
+          box-sizing: border-box;
+        }
+        .au2-top-accent {
+          height: 2px;
+          width: 100%;
+          background: linear-gradient(90deg, #2E29FF 0%, #7B78FF 48%, transparent 100%);
+        }
+        .au2-top-accent--soft {
+          opacity: 0.5;
+        }
+        .au2-index-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          padding-bottom: 18px;
+          border-bottom: 1px solid #DDE4F4;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+        }
+        .au2-index-left {
+          color: #2E29FF;
+        }
+        .au2-index-right {
+          color: #64748B;
+        }
+        .au2-overline {
+          display: block;
+          font-size: 11.5px;
+          font-weight: 700;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #2E29FF;
+        }
+        .au2-heading {
+          margin: 0;
+          font-size: clamp(34px, 3.6vw, 54px);
+          font-weight: 800;
+          line-height: 1.08;
+          letter-spacing: -0.025em;
+          color: #0A0A2E;
+        }
+        .au2-heading-accent {
+          background: linear-gradient(90deg, #2E29FF 0%, #6864FF 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+
+        /* ─── 1. DARK ROYAL-BLUE HERO ─────────────────────────────────── */
+        .au2-hero {
+          position: relative;
+          background: linear-gradient(135deg, #050817 0%, #0B1445 48%, #1817A8 84%, #2E29FF 100%);
+          padding: 136px 0 76px;
+          color: #FFFFFF;
+          overflow: hidden;
+        }
+        .au2-hero-glow {
+          position: absolute;
+          top: -120px;
+          right: -100px;
+          width: 680px;
+          height: 680px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(110, 120, 255, 0.28) 0%, transparent 70%);
+          filter: blur(50px);
+          pointer-events: none;
+        }
+        .au2-hero-breadcrumb {
+          margin-bottom: 20px;
+        }
+        .au2-hero-breadcrumb a,
+        .au2-hero-breadcrumb span,
+        .au2-hero-breadcrumb li {
+          color: rgba(226, 232, 255, 0.78) !important;
+        }
+        .au2-hero-grid {
+          position: relative;
+          z-index: 2;
+          display: grid;
+          grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+          gap: 56px;
+          align-items: center;
+        }
+        .au2-kicker {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 12.5px;
+          font-weight: 700;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #A5B4FF;
+        }
+        .au2-live-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #4ADE80;
+          box-shadow: 0 0 10px #4ADE80;
+        }
+        .au2-hero-h1 {
+          margin: 16px 0 0;
+          font-size: clamp(38px, 4.9vw, 70px);
+          font-weight: 800;
+          line-height: 1.05;
+          letter-spacing: -0.03em;
+          color: #FFFFFF;
+        }
+        .au2-hero-h1 span {
+          color: #93A8FF;
+        }
+        .au2-hero-lead {
+          margin: 24px 0 0;
+          max-width: 720px;
+          font-size: clamp(18px, 1.5vw, 22px);
+          font-weight: 500;
+          line-height: 1.55;
+          color: rgba(255, 255, 255, 0.92);
+        }
+        .au2-hero-sub {
+          margin: 14px 0 0;
+          max-width: 680px;
+          font-size: 17px;
+          line-height: 1.65;
+          color: rgba(226, 232, 255, 0.76);
+        }
+        .au2-hero-actions {
+          margin-top: 34px;
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 14px;
+        }
+        .au2-btn-primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 14px 26px;
+          border-radius: 12px;
+          background: #FFFFFF;
+          color: #131196;
+          font-size: 15px;
+          font-weight: 700;
+          text-decoration: none;
+          box-shadow: 0 12px 30px rgba(4, 8, 28, 0.28);
+          transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .au2-btn-primary:hover {
+          transform: translateY(-2px);
+          background: #EEF2FF;
+        }
+        .au2-btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 14px 24px;
+          border-radius: 12px;
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.28);
+          color: #FFFFFF;
+          font-size: 15px;
+          font-weight: 600;
+          text-decoration: none;
+          backdrop-filter: blur(8px);
+          transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+        .au2-btn-secondary:hover {
+          transform: translateY(-2px);
+          background: rgba(255, 255, 255, 0.16);
+          border-color: rgba(255, 255, 255, 0.6);
+        }
+        .au2-hero-trust {
+          margin-top: 40px;
+          padding-top: 24px;
+          border-top: 1px solid rgba(255, 255, 255, 0.14);
+          display: flex;
+          flex-wrap: wrap;
+          gap: 14px 28px;
+          font-size: 14px;
+          font-weight: 500;
+          color: rgba(235, 240, 255, 0.88);
+        }
+        .au2-hero-trust-item {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+        }
+        .au2-hero-trust-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #7B78FF;
+        }
+        .au2-hero-visual {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+        .au2-hero-visual img {
+          width: 100%;
+          max-width: 460px;
+          height: auto;
+          filter: drop-shadow(0 28px 50px rgba(4, 8, 30, 0.45));
+        }
+
+        /* ─── 2. OUR STORY (SOFT WHITE #FFFFFF) ───────────────────────── */
+        .au2-story {
+          background: #FFFFFF;
+          padding: 0 0 84px;
+        }
+        .au2-section-body {
+          padding-top: 64px;
+        }
+        .au2-story-grid {
+          margin-top: 44px;
+          display: grid;
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          gap: 64px;
+          align-items: start;
+        }
+        .au2-story-copy {
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+        }
+        .au2-story-sublead {
+          margin: 4px 0 0;
+          font-size: 21px;
+          font-weight: 600;
+          line-height: 1.48;
+          color: #1E293B;
+        }
+        .au2-story-p {
+          margin: 0;
+          font-size: 17.5px;
+          line-height: 1.72;
+          color: #475569;
+        }
+        .au2-story-quote {
+          margin: 8px 0 0;
+          padding: 4px 0 4px 22px;
+          border-left: 3px solid #2E29FF;
+          font-size: 18.5px;
+          font-weight: 600;
+          line-height: 1.55;
+          color: #0A0A2E;
+        }
+        .au2-practice-card {
+          background: #FFFFFF;
+          border: 1px solid #DCE3F5;
+          border-radius: 24px;
+          padding: 34px;
+          box-shadow: 0 20px 50px rgba(10, 10, 46, 0.05);
+        }
+        .au2-practice-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          padding-bottom: 18px;
+          border-bottom: 1px solid #E5EAF8;
+        }
+        .au2-practice-avatar {
+          width: 58px;
+          height: 58px;
+          border-radius: 14px;
+          object-fit: cover;
+          border: 1px solid #DCE3F5;
+        }
+        .au2-practice-list {
+          margin: 24px 0 0;
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+        }
+        .au2-practice-item {
+          padding-top: 18px;
+          border-top: 1px solid #E5EAF8;
+        }
+        .au2-practice-item:first-child {
+          padding-top: 0;
+          border-top: none;
+        }
+        .au2-practice-item dt {
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #2E29FF;
+        }
+        .au2-practice-item dd {
+          margin: 6px 0 0;
+        }
+        .au2-practice-item strong {
+          display: block;
+          font-size: 18px;
+          font-weight: 700;
+          color: #0A0A2E;
+          margin-bottom: 4px;
+        }
+        .au2-practice-item span {
+          display: block;
+          font-size: 15px;
+          line-height: 1.6;
+          color: #475569;
+        }
+
+        /* ─── 3. PRINCIPLES (ICE-MIST #F0F4FF) ────────────────────────── */
+        .au2-principles {
+          background: #F0F4FF;
+          padding: 0 0 88px;
+        }
+        .au2-principles-head {
+          margin-top: 44px;
+          display: grid;
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          gap: 48px;
+          align-items: end;
+        }
+        .au2-principles-intro {
+          margin: 0;
+          font-size: 17.5px;
+          line-height: 1.68;
+          color: #475569;
+        }
+        .au2-principles-list {
+          margin-top: 48px;
+          border-top: 1px solid #D5DEF3;
+        }
+        .au2-principle-row {
+          display: grid;
+          grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 6fr);
+          gap: 32px;
+          align-items: baseline;
+          padding: 32px 0;
+          border-bottom: 1px solid #D5DEF3;
+        }
+        .au2-principle-num {
+          font-size: clamp(28px, 2.8vw, 38px);
+          font-weight: 800;
+          color: #2E29FF;
+          letter-spacing: -0.02em;
+        }
+        .au2-principle-title {
+          margin: 0;
+          font-size: clamp(21px, 1.8vw, 25px);
+          font-weight: 700;
+          color: #0A0A2E;
+          line-height: 1.25;
+        }
+        .au2-principle-desc {
+          margin: 0;
+          font-size: 17px;
+          line-height: 1.68;
+          color: #475569;
+        }
+
+        /* ─── 4. PROCESS TIMELINE (#FFFFFF) ───────────────────────────── */
+        .au2-process {
+          background: #FFFFFF;
+          padding: 0 0 88px;
+        }
+        .au2-process-intro {
+          margin-top: 44px;
+          max-width: 780px;
+        }
+        .au2-process-sub {
+          margin: 16px 0 0;
+          font-size: 18px;
+          line-height: 1.65;
+          color: #475569;
+        }
+        .au2-timeline {
+          margin-top: 52px;
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 32px;
+          border-top: 2px solid #DCE3F5;
+          padding-top: 34px;
+        }
+        .au2-timeline-step {
+          position: relative;
+        }
+        .au2-timeline-dot {
+          position: absolute;
+          top: -42px;
+          left: 0;
+          width: 14px;
+          height: 14px;
+          border-radius: 50%;
+          background: #FFFFFF;
+          border: 3px solid #2E29FF;
+          box-sizing: border-box;
+        }
+        .au2-timeline-step h3 {
+          margin: 10px 0 0;
+          font-size: 22px;
+          font-weight: 700;
+          color: #0A0A2E;
+          line-height: 1.25;
+        }
+        .au2-timeline-step p {
+          margin: 10px 0 0;
+          font-size: 16px;
+          line-height: 1.68;
+          color: #475569;
+        }
+
+        /* ─── 5. CAPABILITIES & TECH STACK (#F0F4FF) ─────────────────── */
+        .au2-capabilities {
+          background: #F0F4FF;
+          padding: 0 0 88px;
+        }
+        .au2-cap-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 64px;
+          align-items: start;
+        }
+        .au2-cap-h2 {
+          margin: 12px 0 0;
+          font-size: clamp(28px, 2.8vw, 38px);
+          font-weight: 800;
+          line-height: 1.15;
+          letter-spacing: -0.02em;
+          color: #0A0A2E;
+        }
+        .au2-cap-intro {
+          margin: 14px 0 0;
+          font-size: 17px;
+          line-height: 1.65;
+          color: #475569;
+        }
+        .au2-cap-list {
+          margin-top: 30px;
+          border-top: 1px solid #D5DEF3;
+        }
+        .au2-cap-link {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 18px;
+          padding: 20px 0;
+          border-bottom: 1px solid #D5DEF3;
+          text-decoration: none;
+          color: inherit;
+          transition: transform 0.2s ease;
+        }
+        .au2-cap-link:hover {
+          transform: translateX(6px);
+        }
+        .au2-cap-link h3 {
+          margin: 0;
+          font-size: 18.5px;
+          font-weight: 700;
+          color: #0A0A2E;
+          transition: color 0.2s ease;
+        }
+        .au2-cap-link:hover h3 {
+          color: #2E29FF;
+        }
+        .au2-cap-link p {
+          margin: 4px 0 0;
+          font-size: 15px;
+          color: #475569;
+          line-height: 1.5;
+        }
+        .au2-cap-arrow {
+          color: #2E29FF;
+          flex-shrink: 0;
+        }
+        .au2-tech-card {
+          margin-top: 30px;
+          background: rgba(255, 255, 255, 0.9);
+          border: 1px solid #DCE3F5;
+          border-radius: 22px;
+          padding: 32px;
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+        }
+        .au2-tech-pills {
+          margin-top: 10px;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 9px;
+        }
+        .au2-tech-pill {
+          padding: 7px 14px;
+          border-radius: 8px;
+          background: #F6F8FF;
+          border: 1px solid #DCE3F5;
+          font-size: 14px;
+          font-weight: 600;
+          color: #1E293B;
+        }
+
+        /* ─── 6. FOUNDER / TEAM (#FFFFFF) ─────────────────────────────── */
+        .au2-founder {
+          background: #FFFFFF;
+          padding: 0 0 88px;
+        }
+        .au2-founder-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+          gap: 64px;
+          align-items: center;
+        }
+        .au2-founder-card {
+          background: #FFFFFF;
+          border: 1px solid #DCE3F5;
+          border-radius: 24px;
+          padding: 36px;
+          box-shadow: 0 18px 46px rgba(10, 10, 46, 0.05);
+        }
+        .au2-founder-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 16px;
+          padding-bottom: 20px;
+          border-bottom: 1px solid #E5EAF8;
+        }
+        .au2-founder-id {
+          display: flex;
+          align-items: center;
+          gap: 18px;
+        }
+        .au2-founder-img {
+          width: 78px;
+          height: 78px;
+          border-radius: 16px;
+          object-fit: cover;
+          object-position: center top;
+          border: 1px solid #DCE3F5;
+          flex-shrink: 0;
+        }
+        .au2-founder-id h3 {
+          margin: 0;
+          font-size: 24px;
+          font-weight: 800;
+          color: #0A0A2E;
+        }
+        .au2-founder-id span {
+          display: block;
+          margin-top: 3px;
+          font-size: 15px;
+          font-weight: 600;
+          color: #2E29FF;
+        }
+        .au2-founder-loc {
+          font-size: 13px;
+          font-weight: 600;
+          color: #64748B;
+        }
+        .au2-founder-bio {
+          margin: 22px 0 0;
+          font-size: 17px;
+          line-height: 1.72;
+          color: #475569;
+        }
+        .au2-founder-foot {
+          margin-top: 24px;
+          padding-top: 20px;
+          border-top: 1px solid #E5EAF8;
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+        .au2-pill-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 10px 18px;
+          border-radius: 9999px;
+          background: #F4F6FF;
+          border: 1px solid #DCE3F5;
+          font-size: 14.5px;
+          font-weight: 600;
+          color: #0A0A2E;
+          text-decoration: none;
+          transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+        .au2-pill-btn:hover {
+          background: #2E29FF;
+          border-color: #2E29FF;
+          color: #FFFFFF;
+        }
+
+        /* ─── RESPONSIVE (TABLET & MOBILE) ────────────────────────────── */
+        @media (max-width: 1080px) {
+          .au2-container { padding: 0 24px; }
+          .au2-hero { padding: 120px 0 56px; }
+          .au2-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+          .au2-hero-visual img { max-width: 340px; }
+          .au2-story-grid,
+          .au2-principles-head,
+          .au2-cap-grid,
+          .au2-founder-grid { grid-template-columns: 1fr; gap: 36px; }
+          .au2-timeline {
+            grid-template-columns: 1fr;
+            border-top: none;
+            border-left: 2px solid #DCE3F5;
+            padding-top: 0;
+            padding-left: 26px;
+            gap: 28px;
+          }
+          .au2-timeline-dot {
+            top: 4px;
+            left: -34px;
+          }
+        }
+        @media (max-width: 640px) {
+          .au2-container { padding: 0 18px; }
+          .au2-hero { padding: 104px 0 44px; }
+          .au2-hero-actions a { width: 100%; justify-content: center; }
+          .au2-section-body { padding-top: 40px; }
+          .au2-story,
+          .au2-principles,
+          .au2-process,
+          .au2-capabilities,
+          .au2-founder { padding-bottom: 52px; }
+          .au2-index-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
+          .au2-principle-row { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
+          .au2-practice-card,
+          .au2-tech-card,
+          .au2-founder-card { padding: 24px 20px; border-radius: 18px; }
+        }
+      `}</style>
+
+      {/* ─── 1. DARK ROYAL-BLUE HERO ───────────────────────────────────── */}
+      <section className="au2-hero">
+        <div className="au2-hero-glow" aria-hidden="true" />
+        <div className="au2-container">
+          <div className="au2-hero-breadcrumb">
             <Breadcrumb items={breadcrumbs} />
           </div>
 
-          <div className="au-hero-grid">
-            <div className="au-hero-content au-reveal">
-              <div className="au-kicker-badge">
-                <span className="au-live-dot" />
-                <span>Small Studio • Big Care For Every Build</span>
+          <div className="au2-hero-grid">
+            <div>
+              <div className="au2-kicker">
+                <span className="au2-live-dot" aria-hidden="true" />
+                <span>ABOUT NOVADESK STUDIO</span>
               </div>
 
-              <h1 className="au-hero-title">
-                Small studio. <span className="au-blue-gradient">Big care for every build.</span>
+              <h1 className="au2-hero-h1">
+                Small studio.<br />
+                <span>Big care for every build.</span>
               </h1>
 
-              <p className="au-hero-subtext">
-                NovaDesk is a founder-led studio that designs and builds websites and AI-powered tools for businesses that want to grow without the agency runaround. You talk to the person who actually does the work.
+              <p className="au2-hero-lead">
+                NovaDesk is a founder-led software and AI engineering studio that builds fast, modern web platforms and automation systems for growing businesses.
+              </p>
+              <p className="au2-hero-sub">
+                No agency runaround, no middlemen. You talk directly to the engineer designing your architecture and shipping your product.
               </p>
 
-              <div className="au-hero-cta-group">
-                <Link to="/get-a-free-quote" className="au-btn-primary">
+              <div className="au2-hero-actions">
+                <Link to="/get-a-free-quote" className="au2-btn-primary">
                   <span>Start a conversation</span>
-                  <ArrowRight size={16} />
+                  <ArrowRight size={17} />
                 </Link>
-                <Link to="/case-studies" className="au-btn-outline">
+                <Link to="/case-studies" className="au2-btn-secondary">
                   <span>See our work</span>
-                  <ArrowUpRight size={16} />
+                  <ArrowUpRight size={17} />
                 </Link>
               </div>
 
-              <div className="au-hero-trust-tag">
-                <div className="au-hero-trust-item">
-                  <CheckCircleIcon />
+              <div className="au2-hero-trust">
+                <div className="au2-hero-trust-item">
+                  <span className="au2-hero-trust-dot" aria-hidden="true" />
                   <span>Zero account managers</span>
                 </div>
-                <span className="au-hero-trust-sep">•</span>
-                <div className="au-hero-trust-item">
-                  <CheckCircleIcon />
+                <div className="au2-hero-trust-item">
+                  <span className="au2-hero-trust-dot" aria-hidden="true" />
                   <span>Direct developer access</span>
                 </div>
-                <span className="au-hero-trust-sep">•</span>
-                <div className="au-hero-trust-item">
-                  <CheckCircleIcon />
-                  <span>Real results</span>
+                <div className="au2-hero-trust-item">
+                  <span className="au2-hero-trust-dot" aria-hidden="true" />
+                  <span>100% source-code ownership</span>
                 </div>
               </div>
             </div>
 
-            {/* Modern 3D Floating Studio Illustration (NO BOX CONTAINER!) */}
-            <div className="au-hero-visual-wrap au-reveal au-delay-2">
-              <img 
-                src="/about_us_hero_3d_transparent.webp" 
-                alt="NovaDesk Studio Digital Engineering Visual" 
-                className="au-hero-3d-img"
+            <div className="au2-hero-visual">
+              <img
+                src="/about_us_hero_3d_transparent.webp"
+                alt="NovaDesk Studio Digital Engineering Visual"
                 loading="eager"
               />
             </div>
@@ -295,343 +862,242 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* ─── 2. OUR STORY SECTION (SOFT ICE-BLUE #F0F4FF) ─────────────── */}
-      <section className="au-story-section au-section-ice">
-        <div className="au-container">
-          <div className="au-story-grid">
-            <div className="au-story-heading-sticky au-reveal">
-              <span className="au-section-kicker">Our Story</span>
-              <h2 className="au-section-title">Why NovaDesk exists</h2>
-              <p className="au-section-desc">
-                Understanding the real business challenge before writing a single line of code.
-              </p>
-              <div className="au-story-portrait-wrap">
-                <img 
-                  src="/novadesk_founders_duo_feathered.webp" 
-                  alt="NovaDesk Studio Founders" 
-                  className="au-story-portrait-img" 
-                  loading="lazy" 
-                />
-                <span className="au-story-portrait-caption">Founders • NovaDesk Studio</span>
-              </div>
-            </div>
-
-            <div className="au-story-content au-reveal au-delay-1">
-              <p className="au-story-p">
-                I started NovaDesk because I kept seeing the same thing: good businesses with weak websites, and agencies that disappeared behind account managers the moment the invoice was paid.
-              </p>
-              <p className="au-story-p">
-                I am a developer and a product thinker at heart. I like understanding how a business really works before I write a single line of code. What do your customers ask first? Where do leads slip away? What is eating your team’s time every day?
-              </p>
-              <p className="au-story-p">
-                NovaDesk is my answer to that. A small studio where every project gets my full attention, every decision is explained in plain language, and what we ship is something you can be proud of and actually use.
-              </p>
-              <div className="au-story-highlight-box">
-                <p>
-                  We are not the biggest agency, and we do not want to be. We want to be the one you remember for doing it right.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 3. WHAT WE BELIEVE SECTION (PURE WHITE #FFFFFF) ─────────── */}
-      <section className="au-believe-section au-section-white">
-        <div className="au-container">
-          <div className="au-section-header au-reveal">
-            <span className="au-section-kicker">What We Believe</span>
-            <h2 className="au-section-title">Four things we hold on to</h2>
-            <p className="au-section-desc">
-              Values in action that guide every client interaction and engineering decision.
-            </p>
+      {/* ─── 2. OUR STORY & STUDIO PRACTICE (#FFFFFF) ──────────────────── */}
+      <section className="au2-story">
+        <div className="au2-top-accent" aria-hidden="true" />
+        <div className="au2-container au2-section-body">
+          <div className="au2-index-bar">
+            <span className="au2-index-left">OUR STORY</span>
+            <span className="au2-index-right">INDEPENDENT STUDIO · GREATER KOLKATA, INDIA</span>
           </div>
 
-          <div className="au-believe-grid">
-            <div className="au-believe-card au-reveal au-delay-1">
-              <span className="au-believe-num">01 / INTEGRITY</span>
-              <h3>Honest over impressive.</h3>
-              <p>
-                We will tell you what will work, what will not, and what it will cost, even when a bigger promise would be easier to sell.
+          <div className="au2-story-grid">
+            <div className="au2-story-copy">
+              <h2 className="au2-heading">
+                Why NovaDesk <span className="au2-heading-accent">exists.</span>
+              </h2>
+              <p className="au2-story-sublead">
+                Understanding how a business really works before writing a single line of code.
               </p>
-            </div>
-
-            <div className="au-believe-card au-reveal au-delay-2">
-              <span className="au-believe-num">02 / USABILITY</span>
-              <h3>Simple beats clever.</h3>
-              <p>
-                A fast, clear website converts better than a fancy one nobody understands. We build what your customers can use in seconds.
+              <p className="au2-story-p">
+                We started NovaDesk because we kept seeing the same pattern: ambitious businesses held back by slow websites, and traditional agencies disappearing behind account managers the moment an invoice was paid.
               </p>
-            </div>
-
-            <div className="au-believe-card au-reveal au-delay-3">
-              <span className="au-believe-num">03 / TRANSPARENCY</span>
-              <h3>You should never be in the dark.</h3>
-              <p>
-                Regular updates, clear timelines, and one person to ask. No jargon walls and no corporate handoffs.
+              <p className="au2-story-p">
+                Every engagement starts with your actual bottlenecks — where leads slip away, what slows down operations, and what your customers need first. Then we engineer clean, fast software tailored to solve it.
               </p>
+              <blockquote className="au2-story-quote">
+                &ldquo;A small studio where every build gets founder-level focus, plain-language clarity, and production-grade engineering.&rdquo;
+              </blockquote>
             </div>
 
-            <div className="au-believe-card au-reveal au-delay-4">
-              <span className="au-believe-num">04 / PARTNERSHIP</span>
-              <h3>Launch is the beginning.</h3>
-              <p>
-                A website is a living thing. We stay around after go-live to fix, improve, and grow it with you.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 4. HOW WE WORK (DEEP ROYAL BLUE GRADIENT #2E29FF) ───────── */}
-      <section className="au-process-section au-section-blue">
-        <div className="au-container">
-          <div className="au-section-header au-section-header-white au-reveal">
-            <span className="au-section-kicker-white">How We Work</span>
-            <h2 className="au-section-title-white">From first call to launch, in four steps</h2>
-            <p className="au-section-desc-white">
-              A predictable, collaborative roadmap with zero surprises along the way.
-            </p>
-          </div>
-
-          <div className="au-process-track-wrapper">
-            <div className="au-process-timeline-bar" aria-hidden="true" />
-            <div className="au-process-grid">
-              <div className="au-process-card au-reveal au-delay-1">
-                <div className="au-step-pill-blue">01</div>
-                <h3>Listen</h3>
-                <p>
-                  We start with a conversation about your business, your customers, and what success looks like for you.
-                </p>
-              </div>
-
-              <div className="au-process-card au-reveal au-delay-2">
-                <div className="au-step-pill-blue">02</div>
-                <h3>Design</h3>
-                <p>
-                  You see the direction early, in real screens, not vague descriptions. We refine it together before anything is built.
-                </p>
-              </div>
-
-              <div className="au-process-card au-reveal au-delay-3">
-                <div className="au-step-pill-blue">03</div>
-                <h3>Build</h3>
-                <p>
-                  We build with modern, reliable tools so your site is fast, secure, and easy to grow. You get regular progress updates the whole way.
-                </p>
-              </div>
-
-              <div className="au-process-card au-reveal au-delay-4">
-                <div className="au-step-pill-blue">04</div>
-                <h3>Support</h3>
-                <p>
-                  After launch we handle fixes, updates, and next steps, so your site keeps working as hard as you do.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 5. WHAT WE BUILD (PURE WHITE #FFFFFF) ───────────────────── */}
-      <section className="au-build-section au-section-white">
-        <div className="au-container">
-          <div className="au-section-header au-reveal">
-            <span className="au-section-kicker">What We Build</span>
-            <h2 className="au-section-title">What we can do for you</h2>
-            <p className="au-section-desc">
-              Focused software and web solutions engineered to turn visitors into long-term customers.
-            </p>
-          </div>
-
-          <div className="au-build-grid">
-            <div className="au-build-card au-reveal au-delay-1">
-              <div>
-                <div className="au-build-icon-wrap">
-                  <GlobeIcon />
-                </div>
-                <h3>Websites that work for you.</h3>
-                <p>
-                  Business websites, landing pages, and web apps designed to look sharp and turn visitors into enquiries.
-                </p>
-              </div>
-              <Link to="/services/web-development" className="au-build-link">
-                <span>Explore web development</span>
-                <ArrowRight size={14} />
-              </Link>
-            </div>
-
-            <div className="au-build-card au-reveal au-delay-2">
-              <div>
-                <div className="au-build-icon-wrap">
-                  <CpuIcon />
-                </div>
-                <h3>AI and automation.</h3>
-                <p>
-                  Chatbots that capture and qualify leads, workflows that cut repetitive manual work, and smart integrations built around how your team already operates.
-                </p>
-              </div>
-              <Link to="/services/ai-development" className="au-build-link">
-                <span>Explore AI solutions</span>
-                <ArrowRight size={14} />
-              </Link>
-            </div>
-
-            <div className="au-build-card au-reveal au-delay-3">
-              <div>
-                <div className="au-build-icon-wrap">
-                  <HeartHandshakeIcon />
-                </div>
-                <h3>Ongoing care.</h3>
-                <p>
-                  Hosting guidance, updates, SEO basics, and improvements after launch, so you are never left alone with a site that has stopped growing.
-                </p>
-              </div>
-              <Link to="/services/website-maintenance" className="au-build-link">
-                <span>Explore maintenance care</span>
-                <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 6. MEET THE FOUNDER (SOFT ICE-BLUE #EEF2FF) ─────────────── */}
-      <section className="au-founder-section au-section-ice">
-        <div className="au-container">
-          <div className="au-founder-card au-reveal">
-            <div className="au-founder-img-col">
-              <div className="au-founder-img-wrap">
-                <img 
-                  src="/hero-my-image.webp" 
-                  alt="Harsh Prateek - Founder of NovaDesk" 
-                  className="au-founder-img"
+            <div className="au2-practice-card">
+              <div className="au2-practice-head">
+                <span className="au2-overline">STUDIO PRACTICE</span>
+                <img
+                  src="/novadesk_founders_duo_feathered.webp"
+                  alt="NovaDesk Studio Founders"
+                  className="au2-practice-avatar"
                   loading="lazy"
                 />
               </div>
-              <div className="au-founder-status-pill">
-                <span className="au-live-dot" />
-                <span>Harsh • Founder & Lead Developer</span>
+
+              <dl className="au2-practice-list">
+                <div className="au2-practice-item">
+                  <dt>MODEL</dt>
+                  <dd>
+                    <strong>Founder-Led Engineering</strong>
+                    <span>Direct Slack, WhatsApp, and call access with the developer building your system.</span>
+                  </dd>
+                </div>
+                <div className="au2-practice-item">
+                  <dt>FOCUS</dt>
+                  <dd>
+                    <strong>Web, SaaS &amp; Practical AI</strong>
+                    <span>Production React platforms, offline-capable HRMS/ERP, and real-world AI workflows.</span>
+                  </dd>
+                </div>
+                <div className="au2-practice-item">
+                  <dt>OWNERSHIP</dt>
+                  <dd>
+                    <strong>100% Client-Owned Code</strong>
+                    <span>Clean Git repositories, zero vendor lock-in, and documented cloud handoff.</span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 3. FOUR GUIDING PRINCIPLES (#F0F4FF) ───────────────────────── */}
+      <section className="au2-principles">
+        <div className="au2-top-accent au2-top-accent--soft" aria-hidden="true" />
+        <div className="au2-container au2-section-body">
+          <div className="au2-index-bar">
+            <span className="au2-index-left">WHAT WE BELIEVE</span>
+            <span className="au2-index-right">FOUR GUIDING PRINCIPLES</span>
+          </div>
+
+          <div className="au2-principles-head">
+            <h2 className="au2-heading">
+              Principles that guide <span className="au2-heading-accent">every build.</span>
+            </h2>
+            <p className="au2-principles-intro">
+              Great software comes from disciplined engineering, transparent communication, and respecting your time and budget.
+            </p>
+          </div>
+
+          <div className="au2-principles-list">
+            {PRINCIPLES.map((item) => (
+              <div key={item.num} className="au2-principle-row">
+                <div className="au2-principle-num">{item.num}</div>
+                <h3 className="au2-principle-title">{item.title}</h3>
+                <p className="au2-principle-desc">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 4. FOUR-STAGE DELIVERY PROCESS (#FFFFFF) ──────────────────── */}
+      <section className="au2-process">
+        <div className="au2-top-accent" aria-hidden="true" />
+        <div className="au2-container au2-section-body">
+          <div className="au2-index-bar">
+            <span className="au2-index-left">HOW WE WORK</span>
+            <span className="au2-index-right">FOUR-STAGE DELIVERY</span>
+          </div>
+
+          <div className="au2-process-intro">
+            <h2 className="au2-heading">
+              From idea to <span className="au2-heading-accent">production launch.</span>
+            </h2>
+            <p className="au2-process-sub">
+              A clear, predictable workflow with weekly live demos so there are zero surprises on launch day.
+            </p>
+          </div>
+
+          <div className="au2-timeline">
+            {PROCESS_STEPS.map((s) => (
+              <div key={s.step} className="au2-timeline-step">
+                <span className="au2-timeline-dot" aria-hidden="true" />
+                <span className="au2-overline">{s.step}</span>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 5. CAPABILITIES & TECH STACK (#F0F4FF) ────────────────────── */}
+      <section className="au2-capabilities">
+        <div className="au2-top-accent au2-top-accent--soft" aria-hidden="true" />
+        <div className="au2-container au2-section-body">
+          <div className="au2-cap-grid">
+            <div>
+              <span className="au2-overline">WHAT WE BUILD</span>
+              <h2 className="au2-cap-h2">Systems engineered for growth</h2>
+              <p className="au2-cap-intro">
+                Every product is built from scratch around your workflows, brand, and performance goals.
+              </p>
+
+              <div className="au2-cap-list">
+                {CAPABILITIES.map((cap) => (
+                  <Link key={cap.to} to={cap.to} className="au2-cap-link">
+                    <div>
+                      <h3>{cap.title}</h3>
+                      <p>{cap.desc}</p>
+                    </div>
+                    <span className="au2-cap-arrow">
+                      <ArrowRight size={18} />
+                    </span>
+                  </Link>
+                ))}
               </div>
             </div>
 
-            <div className="au-founder-content">
-              <span className="au-section-kicker">Meet The Founder</span>
-              <h2 className="au-founder-greeting">Hi, I am Harsh.</h2>
-              <p className="au-founder-bio">
-                I am the founder of NovaDesk and the person you will work with from the first call to launch day and beyond. I build with Next.js, Python, and modern AI tools, and I care as much about the business problem as I do about the code.
-              </p>
-              <p className="au-founder-bio">
-                I am based in India, I like turning messy ideas into clean products, and I answer my own emails.
+            <div>
+              <span className="au2-overline">OUR TECHNOLOGY</span>
+              <h2 className="au2-cap-h2">Modern, battle-tested stack</h2>
+              <p className="au2-cap-intro">
+                We choose reliable, mainstream technologies that are fast to ship and easy for any future team to maintain.
               </p>
 
-              <div className="au-founder-promise-box">
-                <p className="au-founder-promise">
-                  “If I would not put it on my own business, I will not ship it on yours.”
-                </p>
+              <div className="au2-tech-card">
+                {TECH_GROUPS.map((grp) => (
+                  <div key={grp.label}>
+                    <span className="au2-overline">{grp.label}</span>
+                    <div className="au2-tech-pills">
+                      {grp.items.map((tech) => (
+                        <span key={tech} className="au2-tech-pill">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 6. THE PEOPLE BEHIND THE WORK (#FFFFFF) ───────────────────── */}
+      <section className="au2-founder">
+        <div className="au2-top-accent" aria-hidden="true" />
+        <div className="au2-container au2-section-body">
+          <div className="au2-founder-grid">
+            <div>
+              <span className="au2-overline">THE PEOPLE BEHIND THE WORK</span>
+              <h2 className="au2-heading" style={{ marginTop: '12px' }}>
+                Led by an <span className="au2-heading-accent">engineer,</span> not a sales desk.
+              </h2>
+              <p className="au2-principles-intro" style={{ marginTop: '18px' }}>
+                When you partner with NovaDesk, you collaborate directly with the founder who architects your codebase and cares about every detail.
+              </p>
+            </div>
+
+            <div className="au2-founder-card">
+              <div className="au2-founder-head">
+                <div className="au2-founder-id">
+                  <img
+                    src="/hero-my-image.webp"
+                    alt="Harsh Prateek — Founder & Lead Developer at NovaDesk"
+                    className="au2-founder-img"
+                    loading="lazy"
+                  />
+                  <div>
+                    <h3>Harsh Prateek</h3>
+                    <span>Founder &amp; Lead Engineer</span>
+                  </div>
+                </div>
+                <span className="au2-founder-loc">Greater Kolkata, WB</span>
               </div>
 
-              <div className="au-founder-btn-group">
-                <a 
-                  href="https://www.linkedin.com/in/itsharshprateek/" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="au-btn-linkedin"
+              <p className="au2-founder-bio">
+                Full-stack architect and AI product builder focused on helping businesses replace clunky workflows with fast web applications, custom SaaS systems, and practical automation. Every project is built with direct communication, clean code, and measurable business impact.
+              </p>
+
+              <div className="au2-founder-foot">
+                <a
+                  href="https://www.linkedin.com/in/itsharshprateek/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="au2-pill-btn"
                 >
                   <LinkedinIcon />
                   <span>Connect on LinkedIn</span>
                 </a>
-                <a 
-                  href="mailto:contact@novadesk.site" 
-                  className="au-btn-email"
-                >
-                  <MailIcon />
-                  <span>Email me directly</span>
-                </a>
+                <Link to="/get-a-free-quote" className="au2-pill-btn">
+                  <span>Get a Free Quote</span>
+                  <ArrowUpRight size={15} />
+                </Link>
               </div>
             </div>
           </div>
         </div>
       </section>
-
-      {/* ─── 7. TOOLS WE BUILD WITH (PURE WHITE #FFFFFF & FULLY CENTERED) ─ */}
-      <section className="au-tools-section au-section-white">
-        <div className="au-container">
-          <div className="au-tools-header au-reveal">
-            <span className="au-section-kicker">Tech We Trust</span>
-            <h2 className="au-section-title">Tools we build with</h2>
-            <p className="au-section-desc">
-              We pick technology that is proven, fast, and easy to maintain, so you are never locked into something fragile.
-            </p>
-          </div>
-
-          <div className="au-tools-grid au-reveal au-delay-1">
-            {tools.map((tool, idx) => (
-              <div key={idx} className="au-tool-card">
-                <div className="au-tool-icon-wrap">
-                  {tool.icon}
-                </div>
-                <div className="au-tool-info">
-                  <span className="au-tool-name">{tool.name}</span>
-                  <span className="au-tool-badge">{tool.badge}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 8. SELECTED WORK (SOFT ICE-BLUE #F0F4FF) ────────────────── */}
-      <section className="au-work-section au-section-ice">
-        <div className="au-container">
-          <div className="au-section-header au-reveal">
-            <span className="au-section-kicker">Selected Work</span>
-            <h2 className="au-section-title">A few things we have built</h2>
-            <p className="au-section-desc">
-              Real projects with verified outcomes. Honest engineering that delivered measurable business results.
-            </p>
-          </div>
-
-          <div className="au-work-grid">
-            {selectedProjects.map((proj, idx) => (
-              <Link 
-                key={idx} 
-                to={`/case-studies/${proj.slug}`} 
-                className={`au-work-card au-reveal au-delay-${idx + 1}`}
-              >
-                <div className="au-work-media">
-                  <img 
-                    src={proj.image} 
-                    alt={proj.name} 
-                    className="au-work-img"
-                    loading="lazy" 
-                  />
-                  <span className="au-work-category-badge">{proj.category}</span>
-                </div>
-                <div className="au-work-body">
-                  <div>
-                    <h3 className="au-work-title">{proj.name}</h3>
-                    <p className="au-work-outcome">{proj.outcome}</p>
-                  </div>
-                  <span className="au-work-link">
-                    <span>Read case study</span>
-                    <ArrowRight size={14} />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <div className="au-work-center-btn au-reveal au-delay-3">
-            <Link to="/case-studies" className="au-btn-outline">
-              <span>View all case studies</span>
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 9. CLOSING CTA BANNER (ROYAL BLUE GRADIENT) ─────────────── */}
     </div>
   );
 }
