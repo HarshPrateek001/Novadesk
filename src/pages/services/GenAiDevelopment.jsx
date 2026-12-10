@@ -1623,40 +1623,6 @@ export default function GenAiDevelopment() {
           ctaText="Have a unique technical requirement? Talk to Our Engineers"
         />
 
-        {/* 11. FINAL CALL TO ACTION (REDESIGNED COMPACT BANNER) */}
-        <div className="fs-container" style={{ paddingBottom: '60px' }}>
-          <section className="fs-cta-bottom">
-            <div className="fs-cta-content-grid">
-              <div className="fs-cta-text-left">
-                <span className="fs-cta-badge">
-                  <span className="fs-cta-badge-dot"></span> Direct Founder & Lead AI Engineer Access
-                </span>
-                <h2>Ready to Build Custom Generative AI for Your Business?</h2>
-                <p>
-                  Eliminate manual document workflows, automate high-value reasoning tasks, and deploy secure AI tailored to your private data.
-                </p>
-                <div className="fs-cta-trust-items">
-                  <span>✓ 100% Code & Model Ownership</span>
-                  <span>✓ Zero Data Egress / Air-Gapped Ready</span>
-                  <span>✓ Production SLA Support</span>
-                </div>
-              </div>
-
-              <div className="fs-cta-actions-right">
-                <Link to="/contact-us" className="fs-btn-cta-primary">
-                  Book Free Architecture Call <ArrowRight />
-                </Link>
-                <Link to="/get-a-free-quote" className="fs-btn-cta-secondary">
-                  Request Custom Quote
-                </Link>
-                <div className="fs-cta-email-note">
-                  Or email directly: <a href="mailto:novadesk.site@gmail.com">novadesk.site@gmail.com</a>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-
       </div>
     </>
   );

@@ -475,31 +475,6 @@ export default function CaseStudies() {
         </div>
       </section>
 
-      {/* ─── Bottom High-Converting CTA Banner ──────────────────────── */}
-      <section className="cs-container">
-        <div className="cs-cta-box">
-          <h2>Ready to Ship Your Product with Proven Engineers?</h2>
-          <p>
-            Tell us about your product vision, timeline, and goals. We will provide a comprehensive architecture breakdown,
-            milestone deliverables, and transparent pricing within 24 hours.
-          </p>
-          <div className="cs-cta-btn-group">
-            <Link to="/get-a-free-quote" className="cs-btn-white">
-              <span>Get a Detailed Scope Estimate</span>
-              <ArrowRight size={17} />
-            </Link>
-            <a 
-              href="https://calendly.com/itsharshprateek/30min" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="cs-btn-outline-white"
-            >
-              <span>Book Founder Strategy Call</span>
-              <ArrowUpRight size={17} />
-            </a>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

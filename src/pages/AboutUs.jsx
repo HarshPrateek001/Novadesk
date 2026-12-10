@@ -632,43 +632,6 @@ export default function AboutUs() {
       </section>
 
       {/* ─── 9. CLOSING CTA BANNER (ROYAL BLUE GRADIENT) ─────────────── */}
-      <section className="au-cta-section au-section-white">
-        <div className="au-container">
-          <div className="au-cta-box au-reveal">
-            <div className="au-cta-mesh-glow" aria-hidden="true" />
-            <div className="au-cta-kicker">
-              <span className="au-cta-kicker-dot" />
-              <span>Direct Founder Access</span>
-            </div>
-            <h2>Have an idea or a problem worth solving?</h2>
-            <p className="au-cta-desc" style={{ textAlign: 'center', marginLeft: 'auto', marginRight: 'auto', display: 'block', width: '100%', maxWidth: '640px' }}>
-              Tell us about it. We will reply personally, usually within one working day, with honest thoughts and a clear next step. No pressure, no sales script.
-            </p>
-            <div className="au-cta-btn-group">
-              <Link to="/get-a-free-quote" className="au-btn-white">
-                <span>Let’s talk</span>
-                <ArrowRight size={17} />
-              </Link>
-              <a 
-                href="https://calendly.com/itsharshprateek/30min" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="au-btn-outline-white"
-              >
-                <span>Book Founder Strategy Call</span>
-                <ArrowUpRight size={17} />
-              </a>
-            </div>
-            <div className="au-cta-trust-bar">
-              <span>⚡ Direct Engineer Reply</span>
-              <span className="au-cta-trust-dot">•</span>
-              <span>🔒 Zero Spam or Sales Scripts</span>
-              <span className="au-cta-trust-dot">•</span>
-              <span>💬 Free Technical Consultation</span>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

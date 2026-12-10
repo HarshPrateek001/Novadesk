@@ -363,30 +363,6 @@ export default function CaseStudyDetail() {
         </section>
       )}
 
-      {/* ─── Bottom High-Converting CTA Banner ──────────────────────── */}
-      <section className="csd-container">
-        <div className="csd-cta-box">
-          <h2>Ready to Engineer Your Next Digital Milestone?</h2>
-          <p>
-            Share your technical requirements, business goals, and timeline. Our founding team will provide a transparent architecture scope and estimate within 24 hours.
-          </p>
-          <div className="csd-cta-btn-group">
-            <Link to="/get-a-free-quote" className="csd-btn-white">
-              <span>Get a Detailed Scope Estimate</span>
-              <ArrowRight size={17} />
-            </Link>
-            <a
-              href="https://calendly.com/itsharshprateek/30min"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="csd-btn-outline-white"
-            >
-              <span>Book Founder Strategy Call</span>
-              <ArrowUpRight size={17} />
-            </a>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

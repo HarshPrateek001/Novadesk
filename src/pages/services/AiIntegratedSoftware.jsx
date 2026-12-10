@@ -1617,40 +1617,6 @@ export default function AiIntegratedSoftware() {
           ctaText="Have specific database or API questions? Talk to Our Engineers"
         />
 
-        {/* 11. FINAL CALL TO ACTION (REDESIGNED COMPACT BANNER) */}
-        <div className="fs-container" style={{ paddingBottom: '60px' }}>
-          <section className="fs-cta-bottom">
-            <div className="fs-cta-content-grid">
-              <div className="fs-cta-text-left">
-                <span className="fs-cta-badge">
-                  <span className="fs-cta-badge-dot"></span> Direct Founder & Lead Systems Engineer Access
-                </span>
-                <h2>Ready to Upgrade Your Software with Production AI?</h2>
-                <p>
-                  Eliminate manual back-office entry, supercharge databases with semantic search, and build intelligent features with zero platform rewrites.
-                </p>
-                <div className="fs-cta-trust-items">
-                  <span>✓ 100% Source Code Ownership</span>
-                  <span>✓ Zero Risky Database Regressions</span>
-                  <span>✓ Production SLA Support</span>
-                </div>
-              </div>
-
-              <div className="fs-cta-actions-right">
-                <Link to="/contact-us" className="fs-btn-cta-primary">
-                  Book Technical Discovery Call <ArrowRight />
-                </Link>
-                <Link to="/get-a-free-quote" className="fs-btn-cta-secondary">
-                  Request Integration Estimate
-                </Link>
-                <div className="fs-cta-email-note">
-                  Or email directly: <a href="mailto:novadesk.site@gmail.com">novadesk.site@gmail.com</a>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-
       </div>
     </>
   );

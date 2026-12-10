@@ -316,28 +316,6 @@ export default function WebsiteMaintenance() {
         variant="website-maintenance"
       />
 
-      {/* Bottom Conversion Banner */}
-      <section className="nd-service-cta-banner">
-        <div className="container">
-          <div className="nd-cta-box text-center">
-            <h2>Give Your Website the Engineering Care It Deserves</h2>
-            <p>Ensure maximum uptime, watertight security, and blazing-fast loading speeds with our dedicated website maintenance plans.</p>
-            <div className="nd-service-cta-group justify-content-center">
-              <Link to="/get-a-free-quote" className="nd-btn-primary">
-                Explore Maintenance Retainers <ArrowRight />
-              </Link>
-              <a 
-                href="https://calendly.com/itsharshprateek/30min" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="nd-btn-outline"
-              >
-                Schedule Support Consultation
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

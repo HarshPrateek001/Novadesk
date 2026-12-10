@@ -1380,28 +1380,6 @@ export default function Fintech() {
         </div>
       </section>
 
-    {/* Contact Us */}
-    <section className="fintech-contact">
-        <div className="container">
-          <div className="row">
-            <div className="fintech-cta">
-              <div className="head" data-aos="fade-up" data-aos-duration="800">
-                <h2> Partner with the Best Fintech App Development Company in India</h2>
-                <p className="text text-white">
-                  Novadesk has powered fintech platforms with innovation and reliability. Your fintech app idea could be the next big success, we’ll help you make it real.
-                </p>
-                <div className="mt-5" data-aos="fade-up" data-aos-duration="800">
-                  <a href="/contact-us" className="btn-consultation">Get a free Consultation
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M16.0032 9.41421L7.39663 18.0208L5.98242 16.6066L14.589 8H7.00324V6H18.0032V17H16.0032V9.41421Z" fill="white"></path> </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-    </section>
-
-
       {/* FAQs */}
       <FaqSection
         title="Frequently Asked Questions"

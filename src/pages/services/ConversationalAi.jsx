@@ -1642,40 +1642,6 @@ export default function ConversationalAi() {
           ctaText="Need a custom telephony audit? Talk to Our Engineers"
         />
 
-        {/* 11. FINAL CALL TO ACTION (REDESIGNED COMPACT BANNER) */}
-        <div className="fs-container" style={{ paddingBottom: '60px' }}>
-          <section className="fs-cta-bottom">
-            <div className="fs-cta-content-grid">
-              <div className="fs-cta-text-left">
-                <span className="fs-cta-badge">
-                  <span className="fs-cta-badge-dot"></span> Direct Founder & Lead Voice Engineer Access
-                </span>
-                <h2>Ready to Deploy Autonomous Voice Agents for Your Business?</h2>
-                <p>
-                  Eliminate hold queues, resolve routine support calls 24/7, and deliver responsive human-like customer service.
-                </p>
-                <div className="fs-cta-trust-items">
-                  <span>✓ 100% Code & Telephony Ownership</span>
-                  <span>✓ Sub-400ms Turnaround Latency</span>
-                  <span>✓ Production SLA Support</span>
-                </div>
-              </div>
-
-              <div className="fs-cta-actions-right">
-                <Link to="/contact-us" className="fs-btn-cta-primary">
-                  Book Voice AI Strategy Call <ArrowRight />
-                </Link>
-                <Link to="/get-a-free-quote" className="fs-btn-cta-secondary">
-                  Request Telephony Quote
-                </Link>
-                <div className="fs-cta-email-note">
-                  Or email directly: <a href="mailto:novadesk.site@gmail.com">novadesk.site@gmail.com</a>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-
       </div>
     </>
   );

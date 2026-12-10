@@ -1180,39 +1180,6 @@ export default function EcommerceDevelopment() {
         </div>
       </section>
 
-      {/* ── 13. HIGH-IMPACT BOTTOM CTA (CHATBOT MATCHED) ── */}
-      <div className="fs-container" style={{ paddingBottom: '60px' }}>
-        <section className="fs-cta-bottom">
-          <div className="fs-cta-content-grid">
-            <div className="fs-cta-text-left">
-              <span className="fs-cta-badge">
-                <span className="fs-cta-badge-dot"></span> Free E-Commerce Architecture Call
-              </span>
-              <h2>Let&apos;s Build Your Next High-Converting Store</h2>
-              <p>
-                Speak directly with senior software architects. Receive a detailed architecture scope, milestone timeline, and fixed quote within 24 hours.
-              </p>
-              <div className="fs-cta-trust-items">
-                <span>✓ 100% Code Ownership</span>
-                <span>✓ Direct Slack Channels</span>
-                <span>✓ Production SLA Support</span>
-              </div>
-            </div>
-
-            <div className="fs-cta-actions-right">
-              <Link to="/contact-us" className="fs-btn-cta-primary">
-                Book Free Consultation <ArrowRight />
-              </Link>
-              <Link to="/get-a-free-quote" className="fs-btn-cta-secondary">
-                Get a Free Quote
-              </Link>
-              <div className="fs-cta-email-note">
-                Or email: <a href="mailto:novadesk.site@gmail.com">novadesk.site@gmail.com</a>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
     </div>
   );
 }

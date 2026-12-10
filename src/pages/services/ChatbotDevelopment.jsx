@@ -4365,40 +4365,6 @@ export default function ChatbotDevelopment() {
           variant="chatbot-development"
         />
 
-        {/* 12. FINAL CALL TO ACTION (REDESIGNED COMPACT BANNER) */}
-        <div className="fs-container" style={{ paddingBottom: '60px' }}>
-          <section className="fs-cta-bottom">
-            <div className="fs-cta-content-grid">
-              <div className="fs-cta-text-left">
-                <span className="fs-cta-badge">
-                  <span className="fs-cta-badge-dot"></span> Free Architecture & Strategy Call
-                </span>
-                <h2>Ready to Build a Custom AI Chatbot?</h2>
-                <p>
-                  Automate support, capture qualified leads 24/7, and connect directly to your CRM with zero vendor lock-in.
-                </p>
-                <div className="fs-cta-trust-items">
-                  <span>✓ 100% Code Ownership</span>
-                  <span>✓ Live CRM Integrations</span>
-                  <span>✓ Production SLA Support</span>
-                </div>
-              </div>
-
-              <div className="fs-cta-actions-right">
-                <Link to="/contact-us" className="fs-btn-cta-primary">
-                  Book Free Consultation <ArrowRight />
-                </Link>
-                <Link to="/contact-us" className="fs-btn-cta-secondary">
-                  Get a Free Quote
-                </Link>
-                <div className="fs-cta-email-note">
-                  Or email: <a href="mailto:novadesk.site@gmail.com">novadesk.site@gmail.com</a>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-
       </div>
     </>
   );

@@ -316,28 +316,6 @@ export default function SeoServices() {
         variant="seo-services"
       />
 
-      {/* Bottom Conversion Banner */}
-      <section className="nd-service-cta-banner">
-        <div className="container">
-          <div className="nd-cta-box text-center">
-            <h2>Ready to Unlock Compounding Organic Traffic?</h2>
-            <p>Let our technical engineers run a complimentary audit on your website and pinpoint the exact bottlenecks holding back your search rankings.</p>
-            <div className="nd-service-cta-group justify-content-center">
-              <Link to="/get-a-free-quote" className="nd-btn-primary">
-                Claim Your Free SEO Audit <ArrowRight />
-              </Link>
-              <a 
-                href="https://calendly.com/itsharshprateek/30min" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="nd-btn-outline"
-              >
-                Schedule Founder Call
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
