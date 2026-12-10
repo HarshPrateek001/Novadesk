@@ -327,7 +327,7 @@ const industryData = {
 const INDUSTRY_VISUALS = {
   fintech: {
     hero: '/insights/fintech-cybersecurity.webp',
-    showcase: '/assets/img/industries/financial_software.webp',
+    showcase: '/images/industries/fintech-dashboard.webp',
     tiles: [
       '/insights/fintech-cybersecurity.webp',
       '/assets/img/industries/financial_software.webp',
@@ -349,7 +349,7 @@ const INDUSTRY_VISUALS = {
   },
   logistics: {
     hero: '/insights/data-automation.webp',
-    showcase: '/why_us_dashboard.webp',
+    showcase: '/images/industries/logistics-dashboard.webp',
     tiles: [
       '/insights/data-automation.webp',
       '/pillars/engineering.webp',
@@ -360,7 +360,7 @@ const INDUSTRY_VISUALS = {
   },
   'real-estate': {
     hero: '/insights/business-web-platform.webp',
-    showcase: '/assets/img/testimonials/case_study_1.webp',
+    showcase: '/images/industries/real-estate-dashboard.webp',
     tiles: [
       '/insights/business-web-platform.webp',
       '/pillars/experience-design.webp',
@@ -371,7 +371,7 @@ const INDUSTRY_VISUALS = {
   },
   staffing: {
     hero: '/images/projects/vetancore-dashboard.webp',
-    showcase: '/images/projects/vetancore-attendance.webp',
+    showcase: '/images/industries/staffing-dashboard.webp',
     tiles: [
       '/images/projects/vetancore-dashboard.webp',
       '/images/projects/vetancore-attendance.webp',
@@ -382,7 +382,7 @@ const INDUSTRY_VISUALS = {
   },
   education: {
     hero: '/insights/generative-ai-dev.webp',
-    showcase: '/webapp_hero_illustration.webp',
+    showcase: '/images/industries/education-dashboard.webp',
     tiles: [
       '/insights/generative-ai-dev.webp',
       '/pillars/experience-design.webp',
@@ -393,7 +393,7 @@ const INDUSTRY_VISUALS = {
   },
   retail: {
     hero: '/assets/img/testimonials/case_study_2.webp',
-    showcase: '/assets/img/testimonials/case_study_3.webp',
+    showcase: '/images/industries/retail-dashboard.webp',
     tiles: [
       '/assets/img/testimonials/case_study_2.webp',
       '/assets/img/testimonials/case_study_3.webp',
@@ -404,7 +404,7 @@ const INDUSTRY_VISUALS = {
   },
   marketplace: {
     hero: '/insights/multi-tenant-saas.webp',
-    showcase: '/assets/img/testimonials/case_study_4.webp',
+    showcase: '/images/industries/marketplace-dashboard.webp',
     tiles: [
       '/insights/multi-tenant-saas.webp',
       '/pillars/engineering.webp',
@@ -415,7 +415,7 @@ const INDUSTRY_VISUALS = {
   },
   sports: {
     hero: '/pillars/data-ai.webp',
-    showcase: '/why_us_dashboard.webp',
+    showcase: '/images/industries/sports-dashboard.webp',
     tiles: [
       '/pillars/data-ai.webp',
       '/insights/react-engineering.webp',
@@ -426,7 +426,7 @@ const INDUSTRY_VISUALS = {
   },
   'food-and-restaurant': {
     hero: '/assets/img/testimonials/case_study_2.webp',
-    showcase: '/assets/img/testimonials/case_study_5.webp',
+    showcase: '/images/industries/food-and-restaurant-dashboard.webp',
     tiles: [
       '/assets/img/testimonials/case_study_2.webp',
       '/assets/img/testimonials/case_study_5.webp',
@@ -437,7 +437,7 @@ const INDUSTRY_VISUALS = {
   },
   'travel-and-hospitality': {
     hero: '/pillars/digital-transformation.webp',
-    showcase: '/insights/business-web-platform.webp',
+    showcase: '/images/industries/travel-and-hospitality-dashboard.webp',
     tiles: [
       '/pillars/digital-transformation.webp',
       '/insights/business-web-platform.webp',
@@ -448,7 +448,7 @@ const INDUSTRY_VISUALS = {
   },
   'on-demand': {
     hero: '/fullstack_hero_illustration.webp',
-    showcase: '/webapp_hero_illustration.webp',
+    showcase: '/images/industries/on-demand-dashboard.webp',
     tiles: [
       '/fullstack_hero_illustration.webp',
       '/webapp_hero_illustration.webp',
