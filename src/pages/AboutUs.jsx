@@ -578,10 +578,60 @@ export default function AboutUs() {
           color: #475569;
         }
 
-        /* ─── 3. PRINCIPLES (ICE-MIST #F0F4FF) ────────────────────────── */
+        /* ─── 3. PRINCIPLES (DARK ROYAL-BLUE + ANIMATED BLUE GLOW) ─────── */
         .au2-principles {
-          background: #F0F4FF;
+          position: relative;
+          overflow: hidden;
+          background: linear-gradient(155deg, #070D2C 0%, #0D1852 50%, #081038 100%);
           padding: 0 0 88px;
+          color: #FFFFFF;
+        }
+        .au2-principles-glow-a,
+        .au2-principles-glow-b {
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(72px);
+          pointer-events: none;
+          will-change: transform;
+          z-index: 0;
+        }
+        .au2-principles-glow-a {
+          top: -120px;
+          left: -90px;
+          width: 520px;
+          height: 520px;
+          background: radial-gradient(circle, rgba(46, 41, 255, 0.42) 0%, rgba(123, 120, 255, 0.14) 55%, transparent 75%);
+          animation: au2AuroraA 15s ease-in-out infinite;
+        }
+        .au2-principles-glow-b {
+          bottom: -140px;
+          right: -80px;
+          width: 560px;
+          height: 560px;
+          background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(46, 41, 255, 0.2) 50%, transparent 75%);
+          animation: au2AuroraB 18s ease-in-out infinite;
+        }
+        .au2-principles .au2-container {
+          position: relative;
+          z-index: 2;
+        }
+        .au2-principles .au2-index-bar {
+          border-bottom-color: rgba(255, 255, 255, 0.14);
+        }
+        .au2-principles .au2-index-left {
+          color: #93A8FF;
+        }
+        .au2-principles .au2-index-right {
+          color: rgba(207, 218, 255, 0.72);
+        }
+        .au2-principles .au2-heading {
+          color: #FFFFFF;
+        }
+        .au2-principles .au2-heading-accent {
+          background: linear-gradient(90deg, #93A8FF 0%, #6890FF 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
         }
         .au2-principles-head {
           margin-top: 44px;
@@ -596,9 +646,12 @@ export default function AboutUs() {
           line-height: 1.68;
           color: #475569;
         }
+        .au2-principles .au2-principles-intro {
+          color: rgba(226, 232, 255, 0.82);
+        }
         .au2-principles-list {
           margin-top: 48px;
-          border-top: 1px solid #D5DEF3;
+          border-top: 1px solid rgba(255, 255, 255, 0.14);
         }
         .au2-principle-row {
           display: grid;
@@ -606,26 +659,26 @@ export default function AboutUs() {
           gap: 32px;
           align-items: baseline;
           padding: 32px 0;
-          border-bottom: 1px solid #D5DEF3;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.14);
         }
         .au2-principle-num {
           font-size: clamp(28px, 2.8vw, 38px);
           font-weight: 800;
-          color: #2E29FF;
+          color: #93A8FF;
           letter-spacing: -0.02em;
         }
         .au2-principle-title {
           margin: 0;
           font-size: clamp(21px, 1.8vw, 25px);
           font-weight: 700;
-          color: #0A0A2E;
+          color: #FFFFFF;
           line-height: 1.25;
         }
         .au2-principle-desc {
           margin: 0;
           font-size: 17px;
           line-height: 1.68;
-          color: #475569;
+          color: rgba(226, 232, 255, 0.82);
         }
 
         /* ─── 4. PROCESS TIMELINE (#FFFFFF) ───────────────────────────── */
@@ -1030,9 +1083,11 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* ─── 3. FOUR GUIDING PRINCIPLES (#F0F4FF) ───────────────────────── */}
+      {/* ─── 3. FOUR GUIDING PRINCIPLES (DARK ROYAL-BLUE + BLUE GLOW) ── */}
       <section className="au2-principles">
-        <div className="au2-top-accent au2-top-accent--soft" aria-hidden="true" />
+        <div className="au2-principles-glow-a" aria-hidden="true" />
+        <div className="au2-principles-glow-b" aria-hidden="true" />
+        <div className="au2-top-accent" aria-hidden="true" />
         <div className="au2-container au2-section-body">
           <div className="au2-index-bar">
             <span className="au2-index-left">WHAT WE BELIEVE</span>
