@@ -14,7 +14,6 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useBlogs } from '../../context/BlogContext.jsx';
 import { formatReadTime } from '../../utils/blogSeo.js';
-import { NewsletterSection } from '../../components/blog/NewsletterSection.jsx';
 import '../../components/blog/blog.css';
 import '../../components/blog/insights.css';
 
@@ -590,13 +589,6 @@ export default function BlogListPage() {
                 </button>
               </div>
             )}
-          </div>
-        </section>
-
-        {/* ─── Lower White Transition Band + Blue/White Newsletter CTA ─── */}
-        <section className="nd-insights-newsletter-band">
-          <div className="container">
-            <NewsletterSection />
           </div>
         </section>
       </div>
