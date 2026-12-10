@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Breadcrumb from '../components/Breadcrumb';
+
+const AboutHero3DSphere = React.lazy(() => import('../components/AboutHero3DSphere'));
 
 const ArrowRight = ({ size = 16 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -115,6 +117,37 @@ const TECH_GROUPS = [
 ];
 
 export default function AboutUs() {
+  const [interactive3D, setInteractive3D] = useState(false);
+  const [mount3D, setMount3D] = useState(false);
+
+  useEffect(() => {
+    let timer = null;
+    const enable = () => {
+      setMount3D(true);
+      cleanup();
+    };
+    const cleanup = () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener('pointerdown', enable);
+      window.removeEventListener('scroll', enable);
+      window.removeEventListener('keydown', enable);
+    };
+
+    window.addEventListener('pointerdown', enable, { passive: true, once: true });
+    window.addEventListener('scroll', enable, { passive: true, once: true });
+    window.addEventListener('keydown', enable, { passive: true, once: true });
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => {
+        timer = setTimeout(enable, 350);
+      }, { timeout: 700 });
+    } else {
+      timer = setTimeout(enable, 450);
+    }
+
+    return cleanup;
+  }, []);
+
   const breadcrumbs = [
     { name: 'Home', url: '/' },
     { name: 'About Us', url: '/about-us' },
@@ -465,15 +498,74 @@ export default function AboutUs() {
           background: #7B78FF;
         }
         .au2-hero-visual {
+          position: relative;
           display: flex;
           justify-content: center;
           align-items: center;
-        }
-        .au2-hero-visual img {
+          min-height: 460px;
           width: 100%;
-          max-width: 460px;
-          height: auto;
-          filter: drop-shadow(0 28px 50px rgba(4, 8, 30, 0.45));
+          z-index: 3;
+        }
+        .au2-hero-3d-stage {
+          position: relative;
+          width: 100%;
+          height: 480px;
+          max-width: 540px;
+        }
+        .au2-hero-copy {
+          transition: opacity 0.35s ease, filter 0.35s ease;
+        }
+        .au2-hero--3d-active .au2-hero-copy {
+          opacity: 0.16;
+          filter: blur(1px);
+          pointer-events: none;
+        }
+        .au2-hero--3d-active .au2-hero-visual {
+          z-index: 8;
+        }
+        .au2-btn-3d {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 13px 20px;
+          border-radius: 9999px;
+          border: 1px solid rgba(147, 168, 255, 0.45);
+          background: rgba(46, 41, 255, 0.28);
+          color: #E0E7FF;
+          font-size: 14px;
+          font-weight: 700;
+          font-family: inherit;
+          cursor: pointer;
+          backdrop-filter: blur(10px);
+          transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+        .au2-btn-3d:hover {
+          transform: translateY(-2px);
+          background: rgba(46, 41, 255, 0.48);
+          box-shadow: 0 10px 28px rgba(46, 41, 255, 0.35);
+        }
+        .au2-3d-exit-bar {
+          position: relative;
+          z-index: 12;
+          margin-top: 22px;
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 11px 22px;
+          border-radius: 9999px;
+          border: 1px solid rgba(147, 197, 253, 0.65);
+          background: linear-gradient(90deg, #2E29FF 0%, #4F46E5 100%);
+          color: #FFFFFF;
+          font-size: 14px;
+          font-weight: 700;
+          font-family: inherit;
+          cursor: pointer;
+          box-shadow: 0 10px 30px rgba(46, 41, 255, 0.48);
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .au2-3d-exit-bar:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 14px 36px rgba(46, 41, 255, 0.62);
         }
 
         /* ─── 2. OUR STORY (SOFT WHITE #FFFFFF) ───────────────────────── */
@@ -920,7 +1012,8 @@ export default function AboutUs() {
           .au2-container { padding: 0 24px; }
           .au2-hero { padding: 120px 0 56px; }
           .au2-hero-grid { grid-template-columns: 1fr; gap: 36px; }
-          .au2-hero-visual img { max-width: 340px; }
+          .au2-hero-visual { min-height: 320px; }
+          .au2-hero-3d-stage { height: 340px; max-width: 360px; }
           .au2-story-grid,
           .au2-principles-head,
           .au2-cap-grid,
@@ -956,8 +1049,8 @@ export default function AboutUs() {
         }
       `}</style>
 
-      {/* ─── 1. DARK ROYAL-BLUE HERO + ANIMATED GRADIENT ─────────────── */}
-      <section className="au2-hero">
+      {/* ─── 1. DARK ROYAL-BLUE HERO + INTERACTIVE THREE.JS SPHERE ──── */}
+      <section className={`au2-hero ${interactive3D ? 'au2-hero--3d-active' : ''}`}>
         <div className="au2-hero-glow" aria-hidden="true" />
         <div className="au2-hero-glow-2" aria-hidden="true" />
         <div className="au2-container" style={{ position: 'relative', zIndex: 2 }}>
@@ -966,7 +1059,7 @@ export default function AboutUs() {
           </div>
 
           <div className="au2-hero-grid">
-            <div>
+            <div className="au2-hero-copy">
               <div className="au2-kicker">
                 <span className="au2-live-dot" aria-hidden="true" />
                 <span>ABOUT NOVADESK STUDIO</span>
@@ -993,6 +1086,16 @@ export default function AboutUs() {
                   <span>See our work</span>
                   <ArrowUpRight size={17} />
                 </Link>
+                <button
+                  type="button"
+                  className="au2-btn-3d"
+                  onClick={() => {
+                    setMount3D(true);
+                    setInteractive3D(true);
+                  }}
+                >
+                  <span>Interact with 3D</span>
+                </button>
               </div>
 
               <div className="au2-hero-trust">
@@ -1011,13 +1114,38 @@ export default function AboutUs() {
               </div>
             </div>
 
-            <div className="au2-hero-visual" aria-hidden="true">
-              <div className="au2-hero-orb-stage">
-                <div className="au2-hero-orb-core" />
-                <div className="au2-hero-orb-ring" />
+            <div className="au2-hero-visual">
+              <div className="au2-hero-3d-stage">
+                {mount3D ? (
+                  <React.Suspense
+                    fallback={
+                      <div className="au2-hero-orb-stage" aria-hidden="true">
+                        <div className="au2-hero-orb-core" />
+                        <div className="au2-hero-orb-ring" />
+                      </div>
+                    }
+                  >
+                    <AboutHero3DSphere interactive={interactive3D} />
+                  </React.Suspense>
+                ) : (
+                  <div className="au2-hero-orb-stage" aria-hidden="true">
+                    <div className="au2-hero-orb-core" />
+                    <div className="au2-hero-orb-ring" />
+                  </div>
+                )}
               </div>
             </div>
           </div>
+
+          {interactive3D && (
+            <button
+              type="button"
+              className="au2-3d-exit-bar"
+              onClick={() => setInteractive3D(false)}
+            >
+              <span>× Exit 3D Mode (Drag / Click Active)</span>
+            </button>
+          )}
         </div>
       </section>
 
