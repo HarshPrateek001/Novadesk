@@ -2634,7 +2634,7 @@ export default function Home() {
           backdrop-filter: blur(14px);
           -webkit-backdrop-filter: blur(14px);
           border: 1px solid rgba(255, 255, 255, 0.12);
-          border-radius: 10px;
+          border-radius: 8px;
           overflow: hidden;
           display: flex;
           flex-direction: column;
@@ -2648,21 +2648,29 @@ export default function Home() {
         }
         .nd-work-media {
           position: relative;
-          height: 300px;
+          width: 100%;
+          height: auto;
+          padding: 0 !important;
+          margin: 0 !important;
+          border-radius: 0 !important;
           overflow: hidden;
           background: #0F1A48;
           border-bottom: 1px solid rgba(255, 255, 255, 0.1);
           display: block;
+          line-height: 0;
         }
         .nd-work-media img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
+          width: 100% !important;
+          height: auto !important;
+          max-width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          border-radius: 0 !important;
+          display: block !important;
           transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .nd-work-card:hover .nd-work-media img {
-          transform: scale(1.03);
+          transform: scale(1.02);
         }
         .nd-work-body {
           padding: 24px 24px 22px 24px;
@@ -2687,30 +2695,35 @@ export default function Home() {
           color: #FFFFFF;
         }
         .nd-work-desc {
-          margin: 0 0 20px 0;
+          margin: 0 0 18px 0;
           font-size: 14px;
           line-height: 1.62;
           font-weight: 400;
           color: rgba(226, 232, 255, 0.78);
           display: -webkit-box;
-          -webkit-line-clamp: 2;
+          -webkit-line-clamp: 3;
           -webkit-box-orient: vertical;
           overflow: hidden;
         }
-        .nd-work-stack {
-          font-size: 12px;
-          font-weight: 500;
-          color: rgba(203, 213, 255, 0.58);
+        .nd-work-bottom {
           margin-top: auto;
-          padding-bottom: 16px;
+          padding-top: 14px;
+          border-top: 1px solid rgba(255, 255, 255, 0.12);
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .nd-work-stack {
+          font-size: 12.5px;
+          font-weight: 600;
+          color: #93A8FF;
+          letter-spacing: 0.01em;
         }
         .nd-work-actions {
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 12px;
-          padding-top: 14px;
-          border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
         .nd-work-link {
           font-size: 13.5px;
@@ -2765,7 +2778,7 @@ export default function Home() {
           transform: translateY(-2px);
         }
         @media (max-width: 1180px) {
-          .nd-work-media { height: 240px; }
+          .nd-work-media { height: auto; }
         }
         @media (max-width: 1024px) {
           .nd-work-inner { padding: 0 22px; }
@@ -2776,13 +2789,14 @@ export default function Home() {
           .nd-work-showcase { padding: 56px 0 64px 0; }
           .nd-work-inner { padding: 0 16px; }
           .nd-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-          .nd-work-media { height: 145px; }
+          .nd-work-media { height: auto; }
           .nd-work-body { padding: 14px 12px; }
           .nd-work-cat { font-size: 10px; margin-bottom: 5px; }
           .nd-work-title { font-size: 15px; margin-bottom: 6px; }
-          .nd-work-desc { font-size: 12px; margin-bottom: 10px; -webkit-line-clamp: 2; }
-          .nd-work-stack { font-size: 10.5px; padding-bottom: 10px; }
-          .nd-work-actions { padding-top: 10px; gap: 6px; flex-wrap: wrap; }
+          .nd-work-desc { font-size: 12px; margin-bottom: 12px; -webkit-line-clamp: 2; }
+          .nd-work-bottom { padding-top: 10px; gap: 8px; }
+          .nd-work-stack { font-size: 10.5px; }
+          .nd-work-actions { gap: 6px; flex-wrap: wrap; }
           .nd-work-link { font-size: 12px; }
           .nd-work-live { font-size: 11.5px; }
         }
@@ -4678,27 +4692,29 @@ export default function Home() {
                       <span className="nd-work-cat">{project.categoryLabel || project.industry}</span>
                       <h3 className="nd-work-title">{shortTitle}</h3>
                       <p className="nd-work-desc">{project.desc}</p>
-                      <div className="nd-work-stack">
-                        {(project.techStack || []).slice(0, 3).join(' · ')}
-                      </div>
-                      <div className="nd-work-actions">
-                        <Link to={detailRoute} className="nd-work-link">
-                          Read Case Study →
-                        </Link>
-                        {externalLive ? (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="nd-work-live"
-                          >
-                            Visit Live Site ↗
-                          </a>
-                        ) : (
-                          <Link to={detailRoute} className="nd-work-live">
-                            Explore Platform ↗
+                      <div className="nd-work-bottom">
+                        <div className="nd-work-stack">
+                          {(project.techStack || []).slice(0, 3).join(' · ')}
+                        </div>
+                        <div className="nd-work-actions">
+                          <Link to={detailRoute} className="nd-work-link">
+                            Read Case Study →
                           </Link>
-                        )}
+                          {externalLive ? (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="nd-work-live"
+                            >
+                              Visit Live Site ↗
+                            </a>
+                          ) : (
+                            <Link to={detailRoute} className="nd-work-live">
+                              Explore Platform ↗
+                            </Link>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
