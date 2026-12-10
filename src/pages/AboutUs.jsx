@@ -213,24 +213,130 @@ export default function AboutUs() {
           background-clip: text;
         }
 
-        /* ─── 1. DARK ROYAL-BLUE HERO ─────────────────────────────────── */
+        /* ─── 1. DARK ROYAL-BLUE HERO + ANIMATED MESH GRADIENT ──────────── */
+        @keyframes au2AuroraA {
+          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+          50% { transform: translate3d(-60px, 40px, 0) scale(1.14); }
+        }
+        @keyframes au2AuroraB {
+          0%, 100% { transform: translate3d(0, 0, 0) scale(1.04); }
+          50% { transform: translate3d(50px, -45px, 0) scale(0.92); }
+        }
+        @keyframes au2AuroraC {
+          0%, 100% { transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(1); }
+          50% { transform: translate3d(-46%, -54%, 0) rotate(180deg) scale(1.08); }
+        }
+        @keyframes au2RingSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
         .au2-hero {
           position: relative;
-          background: linear-gradient(135deg, #050817 0%, #0B1445 48%, #1817A8 84%, #2E29FF 100%);
-          padding: 136px 0 76px;
+          background: linear-gradient(135deg, #040717 0%, #091345 45%, #16169E 82%, #2421E8 100%);
+          padding: 136px 0 82px;
           color: #FFFFFF;
           overflow: hidden;
         }
+        .au2-hero::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+          background-size: 56px 56px;
+          mask-image: radial-gradient(ellipse at 70% 45%, black 15%, transparent 75%);
+          -webkit-mask-image: radial-gradient(ellipse at 70% 45%, black 15%, transparent 75%);
+          pointer-events: none;
+          z-index: 0;
+        }
         .au2-hero-glow {
           position: absolute;
-          top: -120px;
+          top: -140px;
           right: -100px;
-          width: 680px;
-          height: 680px;
+          width: 720px;
+          height: 720px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(110, 120, 255, 0.28) 0%, transparent 70%);
-          filter: blur(50px);
+          background: radial-gradient(circle, rgba(79, 93, 255, 0.48) 0%, rgba(46, 41, 255, 0.18) 45%, transparent 70%);
+          filter: blur(55px);
+          animation: au2AuroraA 14s ease-in-out infinite;
+          will-change: transform;
           pointer-events: none;
+          z-index: 0;
+        }
+        .au2-hero-glow-2 {
+          position: absolute;
+          bottom: -180px;
+          left: 12%;
+          width: 560px;
+          height: 560px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(123, 120, 255, 0.14) 48%, transparent 72%);
+          filter: blur(60px);
+          animation: au2AuroraB 17s ease-in-out infinite;
+          will-change: transform;
+          pointer-events: none;
+          z-index: 0;
+        }
+        .au2-hero-orb-stage {
+          position: relative;
+          width: 100%;
+          max-width: 440px;
+          aspect-ratio: 1 / 1;
+          margin: 0 auto;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          pointer-events: none;
+        }
+        .au2-hero-orb-core {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 72%;
+          height: 72%;
+          border-radius: 50%;
+          background: conic-gradient(
+            from 0deg,
+            rgba(46, 41, 255, 0.85),
+            rgba(123, 120, 255, 0.72),
+            rgba(56, 189, 248, 0.65),
+            rgba(99, 102, 241, 0.8),
+            rgba(46, 41, 255, 0.85)
+          );
+          filter: blur(36px);
+          opacity: 0.78;
+          animation: au2AuroraC 16s linear infinite;
+          will-change: transform;
+        }
+        .au2-hero-orb-ring {
+          position: relative;
+          width: 68%;
+          height: 68%;
+          border-radius: 50%;
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          background: radial-gradient(circle at 32% 30%, rgba(165, 180, 255, 0.34), rgba(14, 24, 88, 0.55) 62%, rgba(6, 9, 28, 0.82) 100%);
+          box-shadow:
+            inset 0 0 48px rgba(123, 120, 255, 0.35),
+            0 0 80px rgba(46, 41, 255, 0.42);
+          backdrop-filter: blur(18px);
+        }
+        .au2-hero-orb-ring::before {
+          content: '';
+          position: absolute;
+          inset: -26px;
+          border-radius: 50%;
+          border: 1px dashed rgba(147, 168, 255, 0.34);
+          animation: au2RingSpin 28s linear infinite;
+        }
+        .au2-hero-orb-ring::after {
+          content: '';
+          position: absolute;
+          inset: -52px;
+          border-radius: 50%;
+          border: 1px solid rgba(147, 168, 255, 0.14);
+          border-top-color: rgba(147, 168, 255, 0.55);
+          animation: au2RingSpin 20s linear infinite reverse;
         }
         .au2-hero-breadcrumb {
           margin-bottom: 20px;
@@ -797,10 +903,11 @@ export default function AboutUs() {
         }
       `}</style>
 
-      {/* ─── 1. DARK ROYAL-BLUE HERO ───────────────────────────────────── */}
+      {/* ─── 1. DARK ROYAL-BLUE HERO + ANIMATED GRADIENT ─────────────── */}
       <section className="au2-hero">
         <div className="au2-hero-glow" aria-hidden="true" />
-        <div className="au2-container">
+        <div className="au2-hero-glow-2" aria-hidden="true" />
+        <div className="au2-container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="au2-hero-breadcrumb">
             <Breadcrumb items={breadcrumbs} />
           </div>
@@ -851,12 +958,11 @@ export default function AboutUs() {
               </div>
             </div>
 
-            <div className="au2-hero-visual">
-              <img
-                src="/about_us_hero_3d_transparent.webp"
-                alt="NovaDesk Studio Digital Engineering Visual"
-                loading="eager"
-              />
+            <div className="au2-hero-visual" aria-hidden="true">
+              <div className="au2-hero-orb-stage">
+                <div className="au2-hero-orb-core" />
+                <div className="au2-hero-orb-ring" />
+              </div>
             </div>
           </div>
         </div>
