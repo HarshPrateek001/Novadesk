@@ -3,6 +3,7 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Breadcrumb from '../components/Breadcrumb';
 import { caseStudies, getCaseStudyBySlug, getRelatedCaseStudies } from '../data/caseStudiesData';
+import MutedYoutubeEmbed from '../components/MutedYoutubeEmbed';
 import './case-study-detail.css';
 
 const ArrowLeft = ({ size = 15 }) => (
@@ -28,10 +29,6 @@ const CheckIcon = () => (
     <polyline points="20 6 9 17 4 12" />
   </svg>
 );
-
-function getMutedYoutubeEmbedUrl(youtubeId) {
-  return `https://www.youtube.com/embed/${youtubeId}?si=RGFJMRFsg_LxY3F3&mute=1&autoplay=1&playsinline=1`;
-}
 
 function DetailHeroShowcaseMedia({ caseItem }) {
   const hasYoutube = Boolean(caseItem.youtubeId);
@@ -80,13 +77,10 @@ function DetailHeroShowcaseMedia({ caseItem }) {
       {/* Full-Width Product Video or Visual / Multi-Screen Slider */}
       {hasYoutube ? (
         <div className="csd-heavy-video-wrap">
-          <iframe
-            src={getMutedYoutubeEmbedUrl(caseItem.youtubeId)}
+          <MutedYoutubeEmbed
+            youtubeId={caseItem.youtubeId}
             title={`${caseItem.title} product promo video`}
             loading="eager"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
           />
         </div>
       ) : hasVideo ? (
@@ -1086,13 +1080,10 @@ export default function CaseStudyDetail() {
                   className="csd-craft-rel-card"
                 >
                   {rel.youtubeId ? (
-                    <iframe
-                      src={getMutedYoutubeEmbedUrl(rel.youtubeId)}
+                    <MutedYoutubeEmbed
+                      youtubeId={rel.youtubeId}
                       title={`${rel.title} promo video`}
                       loading="lazy"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      allowFullScreen
                       style={{
                         width: '100%',
                         aspectRatio: '16 / 9',

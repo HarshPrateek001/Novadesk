@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { blogService } from '../services/blogService';
 import { caseStudies } from '../data/caseStudiesData';
+import MutedYoutubeEmbed from '../components/MutedYoutubeEmbed';
 
 const FaqSection = React.lazy(() => import('../components/FaqSection'));
 const HeroBentoShowcase = React.lazy(() => import('../components/HeroBentoShowcase'));
@@ -84,10 +85,6 @@ function FaqItem({ q, a, open, onToggle, id = 0 }) {
 }
 */
 
-function getMutedYoutubeEmbedUrl(youtubeId) {
-  return `https://www.youtube.com/embed/${youtubeId}?si=RGFJMRFsg_LxY3F3&mute=1&autoplay=1&playsinline=1`;
-}
-
 function WorkMediaSlider({ youtubeId, video, images, fallbackImage, alt }) {
   const slides = Array.isArray(images) && images.length > 0 ? images : [fallbackImage];
   const [idx, setIdx] = useState(0);
@@ -103,13 +100,10 @@ function WorkMediaSlider({ youtubeId, video, images, fallbackImage, alt }) {
 
   if (youtubeId) {
     return (
-      <iframe
-        src={getMutedYoutubeEmbedUrl(youtubeId)}
+      <MutedYoutubeEmbed
+        youtubeId={youtubeId}
         title={`${alt} promo video`}
         loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerPolicy="strict-origin-when-cross-origin"
-        allowFullScreen
       />
     );
   }
