@@ -40,7 +40,7 @@ const LayersIcon = () => (
 );
 
 function getMutedYoutubeEmbedUrl(youtubeId) {
-  return `https://www.youtube.com/embed/${youtubeId}?si=bdCwhRqd8mEqyczs&controls=0&mute=1&autoplay=1&playsinline=1`;
+  return `https://www.youtube.com/embed/${youtubeId}?si=RGFJMRFsg_LxY3F3&mute=1&autoplay=1&playsinline=1`;
 }
 
 function WorkCardMedia({ youtubeId, video, images, fallbackImage, alt }) {
