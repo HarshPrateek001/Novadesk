@@ -176,7 +176,7 @@ export default function App() {
                 <Route path="/services/mvp-development" element={<MvpDevelopment />} />
                 
                 <Route path="/industries" element={<Navigate to="/industries/fintech" replace />} />
-                <Route path="/industries/fintech" element={<Fintech />} />
+                <Route path="/industries/fintech" element={<IndustryPage forcedSlug="fintech" />} />
                 <Route path="/industries/:slug" element={<IndustryPage />} />
                 <Route path="/get-a-free-quote" element={<GetAFreeQuote />} />
 

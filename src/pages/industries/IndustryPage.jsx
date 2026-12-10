@@ -5,6 +5,34 @@ import SEO from '../../components/SEO';
 import FaqSection from '../../components/FaqSection';
 
 const industryData = {
+  'fintech': {
+    name: 'FinTech',
+    title: 'FinTech Software Development Company | Secure Banking, Payments & AI',
+    keywords: 'fintech software development company, digital banking app development, payment gateway integration, PCI DSS compliant software, KYC AML verification software, lending platform development, NovaDesk fintech',
+    badge: 'FINTECH & DIGITAL BANKING',
+    h1: 'Engineering High-Trust FinTech & Payment Platforms',
+    subtitle: 'PCI-DSS compliant payment rails, KYC/AML onboarding, neo-banking portals, and AI-powered fraud detection engineered for scale.',
+    overview: 'Financial platforms demand sub-second ledger accuracy, bank-grade encryption, and regulatory auditability. NovaDesk architects digital banking apps, UPI/card payment systems, and automated lending workflows with 100% source-code ownership.',
+    metrics: [
+      { num: '99.99%', lbl: 'Ledger Uptime SLA' },
+      { num: 'PCI-DSS', lbl: 'Security Architecture' },
+      { num: '<120ms', lbl: 'API Transaction Latency' },
+      { num: '100%', lbl: 'Source-Code Ownership' }
+    ],
+    ticker: ['PCI-DSS READY', 'UPI & PAYMENT RAILS', 'KYC / AML AUTOMATION', 'DIGITAL BANKING', 'FRAUD DETECTION', 'LEDGER APIS'],
+    solutions: [
+      { title: 'Digital Wallets & Payment Rails', desc: 'UPI, Razorpay, Stripe, and multi-currency escrow architectures with instant reconciliation and webhook resilience.' },
+      { title: 'Automated KYC, KYB & AML Engines', desc: 'Instant PAN, Aadhaar, GSTIN, and sanctions screening pipelines with immutable compliance audit logs.' },
+      { title: 'Neo-Banking & Lending Portals', desc: 'LOS/LMS loan origination, automated credit scoring, EMI schedules, and borrower self-service mobile apps.' },
+      { title: 'Real-Time Fraud & Risk Telemetry', desc: 'Anomaly detection rules, device fingerprinting, velocity limits, and live compliance officer dashboards.' }
+    ],
+    faqs: [
+      { q: 'How do you ensure PCI-DSS and RBI/regulatory readiness?', a: 'We enforce tokenization, AES-256 encryption at rest, TLS 1.3 in transit, strict RBAC, immutable ledger audit trails, and isolated VPC cloud deployments.' },
+      { q: 'Can you integrate UPI, Razorpay, Stripe, and banking APIs?', a: 'Yes. We engineer idempotent payment and payout pipelines across UPI, IMPS/NEFT, Razorpay Route, Stripe Connect, and core banking webhooks.' },
+      { q: 'How fast can a FinTech MVP launch?', a: 'A production-ready, compliance-hardened FinTech MVP (onboarding, wallet/payments, and admin ledger) typically launches in 8 to 12 weeks.' },
+      { q: 'Do we get 100% ownership of the financial codebase and cloud?', a: 'Yes. Everything runs on your own AWS/GCP accounts with full Git source-code ownership and zero third-party vendor lock-in.' }
+    ]
+  },
   'healthcare': {
     name: 'Healthcare',
     title: 'Healthcare Software Development Company | HIPAA-Compliant HealthTech',
@@ -53,6 +81,7 @@ const industryData = {
       { title: 'Warehouse Management (WMS)', desc: 'Barcode / RFID scanning, automated stock count, slotting optimization, and cross-docking workflows.' },
       { title: 'Freight Brokerage & Dispatch Portals', desc: 'Digital rate quotation, automated carrier assignment, digital BOLs, and proof-of-delivery capture.' }
     ],
+    ticker: ['LIVE GPS TELEMATICS', 'AI ROUTE OPTIMIZATION', 'CLOUD WMS', 'DIGITAL POD', 'FLEET DISPATCH', 'OFFLINE DRIVER APP'],
     faqs: [
       { q: 'Can your logistics software work offline in low-connectivity zones?', a: 'Yes. Our driver and warehouse mobile applications are built offline-first using SQLite / Realm and synchronize automatically when connectivity restores.' },
       { q: 'Can you integrate with IoT sensors and ELD devices?', a: 'Yes. We integrate with OBD-II devices, temperature sensors for cold chain logistics, and major ELD hardware providers via MQTT and REST APIs.' },
@@ -78,6 +107,7 @@ const industryData = {
       { title: 'Tenant & Property Management SaaS', desc: 'Automated rent collection via UPI/Stripe, maintenance ticket dispatch, and digital lease e-signing.' },
       { title: 'Commercial Leasing Dashboards', desc: 'Multi-tenant occupancy tracking, lease renewal alerts, and financial yield analytics.' }
     ],
+    ticker: ['MLS / IDX SYNC', '3D VIRTUAL TOURS', 'TENANT PORTALS', 'DIGITAL LEASING', 'GEOSPATIAL SEARCH', 'PROPTECH CRM'],
     faqs: [
       { q: 'How fast do MLS listings sync on your platforms?', a: 'Our automated webhooks and cron synchronizers ingest and index MLS/IDX data in under 60 seconds with full image caching on global CDNs.' },
       { q: 'Can you implement 360-degree virtual property tours?', a: 'Yes. We embed Matterport, Three.js, and panoramic WebGL viewers for interactive virtual walk-throughs on any mobile or desktop screen.' },
@@ -103,6 +133,7 @@ const industryData = {
       { title: 'On-Demand Shift Staffing Apps', desc: 'Uber-style gig and nurse/hospitality shift scheduling with instant acceptance and geo-clock in.' },
       { title: 'Contractor Compliance & Payroll', desc: 'Time tracking, timesheet approval hierarchies, tax forms, and bulk automated payroll disbursements.' }
     ],
+    ticker: ['CUSTOM ATS', 'AI RESUME PARSING', 'BIOMETRIC ATTENDANCE', 'SHIFT SCHEDULING', 'OFFLINE PAYROLL', 'WORKFORCE ANALYTICS'],
     faqs: [
       { q: 'Can the platform parse PDF and DOCX resumes automatically?', a: 'Yes. We integrate high-speed document parsers that extract candidate experience, education, skills, and certifications into structured database records.' },
       { q: 'Does your ATS integrate with LinkedIn and job boards?', a: 'Yes, we build one-click posting to LinkedIn, Indeed, Monster, and Google Jobs with automated inbound webhook ingestion.' },
@@ -128,6 +159,7 @@ const industryData = {
       { title: 'AI-Powered Study Assistants & Quizzes', desc: 'Automated flashcard generators, personalized knowledge retention quizzes, and AI tutor chatbots.' },
       { title: 'Gamification & Learning Analytics', desc: 'Badges, streaks, leaderboards, and granular drop-off analytics that highlight student confusion points.' }
     ],
+    ticker: ['CUSTOM LMS', 'LIVE CLASSROOMS', 'SCORM & XAPI', 'AI STUDY TUTORS', 'DRM VIDEO SECURITY', 'EXAM SCALING'],
     faqs: [
       { q: 'Is the platform SCORM and xAPI compliant?', a: 'Yes, we build and test against SCORM 1.2 / 2004 and Experience API (xAPI) standards for universal course compatibility.' },
       { q: 'How do you protect copyrighted video lectures from piracy?', a: 'We implement DRM encryption (Widevine / FairPlay), signed URLs with expiring tokens, dynamic watermark overlays, and anti-screen-recording detection.' },
@@ -153,6 +185,7 @@ const industryData = {
       { title: 'Loyalty & CRM Customer Profiles', desc: 'Cross-channel loyalty points, personalized discount SMS/WhatsApp campaigns, and purchase history.' },
       { title: 'Buy Online, Pick Up In Store (BOPIS)', desc: 'Seamless click-and-collect workflows with automated store associate notifications and customer tracking.' }
     ],
+    ticker: ['CLOUD POS', 'OMNICHANNEL SYNC', 'BOPIS WORKFLOWS', 'LOYALTY CRM', 'OFFLINE BILLING', 'TALLY & ERP BRIDGE'],
     faqs: [
       { q: 'Can the POS run if the store internet goes down?', a: 'Yes. Our POS software supports offline mode with local indexedDB / SQLite storage, allowing offline billing and auto-syncing upon reconnection.' },
       { q: 'What hardware does the POS support?', a: 'It runs seamlessly on iPad, Android tablets, touchscreen Windows terminals, Bluetooth barcode scanners, and Star/Epson thermal receipt printers.' },
@@ -178,6 +211,7 @@ const industryData = {
       { title: 'Trust, Reviews & Dispute Escalation', desc: 'Verified buyer reviews, delivery verification codes, refund escrow, and admin mediation tools.' },
       { title: 'Geospatial Hyperlocal Matching', desc: 'Find closest providers or vendors within a radius, factoring delivery fees and estimated transit time.' }
     ],
+    ticker: ['MULTI-VENDOR PORTALS', 'SPLIT PAYOUTS', 'ESCROW PAYMENTS', 'AUTOMATED KYC', 'HYPERLOCAL MATCHING', 'DISPUTE ENGINE'],
     faqs: [
       { q: 'How are vendor commissions calculated and deducted?', a: 'Commissions can be configured globally, by product category, or per merchant as flat fees or percentage splits, deducted automatically at checkout.' },
       { q: 'How do you handle KYC verification for merchants?', a: 'We integrate with Aadhaar, PAN, GSTIN, and international identity verification APIs to automate instant seller onboarding.' },
@@ -203,6 +237,7 @@ const industryData = {
       { title: 'Player Performance & Video Analytics', desc: 'GPS tracking data overlays, athlete conditioning metrics, injury logs, and match footage tagging.' },
       { title: 'Fan Club & Merchandise Storefronts', desc: 'Exclusive digital memberships, gamified trivia, VIP matchday passes, and official club jersey sales.' }
     ],
+    ticker: ['LIVE SCORE STREAMING', 'TOURNAMENT ENGINE', 'BIOMETRIC TELEMETRY', 'FANTASY CONTESTS', 'FAN COMMUNITIES', 'SUB-500MS UPDATES'],
     faqs: [
       { q: 'Can you ingest live score feeds from Sportradar or Opta?', a: 'Yes. We integrate with Sportradar, Opta, and custom WebSocket feeds to update game state within milliseconds without page refreshes.' },
       { q: 'Can this software manage youth sports academies and fee collection?', a: 'Yes, we provide academy management modules with attendance tracking, batch scheduling, and automated monthly fee reminders via WhatsApp.' },
@@ -228,6 +263,7 @@ const industryData = {
       { title: 'QR Code Contactless Table Ordering', desc: 'Dine-in guests scan table QR codes to browse photos, order directly, split bills, and pay without waiting.' },
       { title: 'Delivery Fleet & Rider Dispatch', desc: 'Auto-assign orders to in-house delivery drivers with turn-by-turn navigation and live customer GPS tracking.' }
     ],
+    ticker: ['ZERO-COMMISSION ORDERING', 'KITCHEN DISPLAY (KDS)', 'QR TABLE MENUS', 'RIDER GPS DISPATCH', 'KOT AUTO-PRINT', 'FRANCHISE POS'],
     faqs: [
       { q: 'Can we stop paying aggregators high commissions?', a: 'Yes! With your own branded direct ordering platform, you keep 100% of your order revenue and own all customer phone numbers and emails for remarketing.' },
       { q: 'Does it support multiple restaurant branches and cloud kitchens?', a: 'Yes, centralized franchise management lets you manage menus, pricing, inventory, and staff permissions across 50+ locations from one admin dashboard.' },
@@ -253,6 +289,7 @@ const industryData = {
       { title: 'Travel Agency Itinerary Builder', desc: 'Drag-and-drop tour itinerary creation with day-by-day maps, hotel vouchers, and automated pricing quotes.' },
       { title: 'Contactless Mobile Guest Check-In', desc: 'Digital ID upload, keyless mobile room entry, in-room service ordering, and instant WhatsApp concierge.' }
     ],
+    ticker: ['DIRECT BOOKING ENGINE', 'TWO-WAY OTA SYNC', 'GDS INTEGRATIONS', 'ITINERARY BUILDER', 'CONTACTLESS CHECK-IN', 'MULTI-CURRENCY'],
     faqs: [
       { q: 'Can you integrate with Amadeus, Sabre, or Hotelbeds?', a: 'Yes. We integrate with major Global Distribution Systems (GDS) and hotel bed banks for live flight, hotel, and car rental inventories.' },
       { q: 'How does the channel manager prevent double bookings?', a: 'Our channel manager uses bi-directional XML/REST webhooks to instantly block booked rooms across all connected channels within seconds.' },
@@ -278,6 +315,7 @@ const industryData = {
       { title: 'Central Dispatch Admin Dashboard', desc: 'Live map overview of all active providers, manual dispatch overrides, heatmaps, and surge pricing controls.' },
       { title: 'Dynamic Surge & Fare Engine', desc: 'Algorithms that adjust service pricing based on real-time demand, weather, driver supply, and geographic zones.' }
     ],
+    ticker: ['CUSTOMER APP', 'PROVIDER APP', 'DISPATCH MISSION CONTROL', 'LIVE GPS TRACKING', 'SURGE PRICING', '100% CODE OWNERSHIP'],
     faqs: [
       { q: 'What is included in an on-demand software package?', a: 'You receive three dedicated applications: (1) Customer iOS & Android App, (2) Provider iOS & Android App, and (3) Web-based Super Admin Dispatch Dashboard, complete with full source code ownership.' },
       { q: 'How does live location tracking work without draining the battery?', a: 'We employ intelligent background geofencing and motion activity APIs that throttle GPS pings while preserving sub-second accuracy during active jobs.' },
@@ -287,6 +325,17 @@ const industryData = {
 };
 
 const INDUSTRY_VISUALS = {
+  fintech: {
+    hero: '/insights/fintech-cybersecurity.webp',
+    showcase: '/assets/img/industries/financial_software.webp',
+    tiles: [
+      '/insights/fintech-cybersecurity.webp',
+      '/assets/img/industries/financial_software.webp',
+      '/pillars/data-ai.webp',
+      '/insights/cloud-modernization.webp',
+      '/pillars/quality-engineering.webp',
+    ],
+  },
   healthcare: {
     hero: '/images/industries/healthcare-hero.webp',
     showcase: '/images/industries/healthcare-dashboard.webp',
@@ -296,6 +345,116 @@ const INDUSTRY_VISUALS = {
       '/pillars/data-ai.webp',
       '/insights/cloud-modernization.webp',
       '/pillars/quality-engineering.webp',
+    ],
+  },
+  logistics: {
+    hero: '/insights/data-automation.webp',
+    showcase: '/why_us_dashboard.webp',
+    tiles: [
+      '/insights/data-automation.webp',
+      '/pillars/engineering.webp',
+      '/insights/cloud-modernization.webp',
+      '/pillars/digital-transformation.webp',
+      '/pillars/quality-engineering.webp',
+    ],
+  },
+  'real-estate': {
+    hero: '/insights/business-web-platform.webp',
+    showcase: '/assets/img/testimonials/case_study_1.webp',
+    tiles: [
+      '/insights/business-web-platform.webp',
+      '/pillars/experience-design.webp',
+      '/insights/react-engineering.webp',
+      '/pillars/engineering.webp',
+      '/insights/tech-seo-growth.webp',
+    ],
+  },
+  staffing: {
+    hero: '/images/projects/vetancore-dashboard.webp',
+    showcase: '/images/projects/vetancore-attendance.webp',
+    tiles: [
+      '/images/projects/vetancore-dashboard.webp',
+      '/images/projects/vetancore-attendance.webp',
+      '/insights/generative-ai-dev.webp',
+      '/images/projects/vetancore-login.webp',
+      '/pillars/quality-engineering.webp',
+    ],
+  },
+  education: {
+    hero: '/insights/generative-ai-dev.webp',
+    showcase: '/webapp_hero_illustration.webp',
+    tiles: [
+      '/insights/generative-ai-dev.webp',
+      '/pillars/experience-design.webp',
+      '/insights/react-engineering.webp',
+      '/pillars/data-ai.webp',
+      '/insights/cloud-modernization.webp',
+    ],
+  },
+  retail: {
+    hero: '/assets/img/testimonials/case_study_2.webp',
+    showcase: '/assets/img/testimonials/case_study_3.webp',
+    tiles: [
+      '/assets/img/testimonials/case_study_2.webp',
+      '/assets/img/testimonials/case_study_3.webp',
+      '/pillars/digital-transformation.webp',
+      '/insights/data-automation.webp',
+      '/pillars/quality-engineering.webp',
+    ],
+  },
+  marketplace: {
+    hero: '/insights/multi-tenant-saas.webp',
+    showcase: '/assets/img/testimonials/case_study_4.webp',
+    tiles: [
+      '/insights/multi-tenant-saas.webp',
+      '/pillars/engineering.webp',
+      '/insights/nodejs-backend.webp',
+      '/pillars/data-ai.webp',
+      '/insights/cloud-modernization.webp',
+    ],
+  },
+  sports: {
+    hero: '/pillars/data-ai.webp',
+    showcase: '/why_us_dashboard.webp',
+    tiles: [
+      '/pillars/data-ai.webp',
+      '/insights/react-engineering.webp',
+      '/insights/nodejs-backend.webp',
+      '/pillars/experience-design.webp',
+      '/pillars/quality-engineering.webp',
+    ],
+  },
+  'food-and-restaurant': {
+    hero: '/assets/img/testimonials/case_study_2.webp',
+    showcase: '/assets/img/testimonials/case_study_5.webp',
+    tiles: [
+      '/assets/img/testimonials/case_study_2.webp',
+      '/assets/img/testimonials/case_study_5.webp',
+      '/pillars/experience-design.webp',
+      '/insights/data-automation.webp',
+      '/pillars/engineering.webp',
+    ],
+  },
+  'travel-and-hospitality': {
+    hero: '/pillars/digital-transformation.webp',
+    showcase: '/insights/business-web-platform.webp',
+    tiles: [
+      '/pillars/digital-transformation.webp',
+      '/insights/business-web-platform.webp',
+      '/pillars/experience-design.webp',
+      '/insights/tech-seo-growth.webp',
+      '/pillars/quality-engineering.webp',
+    ],
+  },
+  'on-demand': {
+    hero: '/fullstack_hero_illustration.webp',
+    showcase: '/webapp_hero_illustration.webp',
+    tiles: [
+      '/fullstack_hero_illustration.webp',
+      '/webapp_hero_illustration.webp',
+      '/insights/data-automation.webp',
+      '/insights/nodejs-backend.webp',
+      '/pillars/engineering.webp',
     ],
   },
   default: {
@@ -357,8 +516,9 @@ const PRINCIPLES = [
   },
 ];
 
-export default function IndustryPage() {
-  const { slug } = useParams();
+export default function IndustryPage({ forcedSlug }) {
+  const { slug: routeSlug } = useParams();
+  const slug = forcedSlug || routeSlug;
   const [openFaq, setOpenFaq] = useState(0);
 
   useEffect(() => {
