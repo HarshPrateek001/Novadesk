@@ -2955,20 +2955,24 @@ export default function Home() {
           .nd-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
           .nd-work-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
         }
-        @media (max-width: 640px) {
+        @media (max-width: 768px) {
           .nd-work-showcase { padding: 56px 0 64px 0; }
-          .nd-work-inner { padding: 0 16px; }
-          .nd-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+          .nd-work-inner { padding: 0 18px; }
+          .nd-work-head-row { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 26px; }
+          .nd-work-grid { grid-template-columns: 1fr; gap: 18px; }
+          .nd-work-card:last-child:nth-child(odd) { grid-column: auto; }
           .nd-work-media { height: auto; }
-          .nd-work-body { padding: 14px 12px; }
-          .nd-work-cat { font-size: 10px; margin-bottom: 5px; }
-          .nd-work-title { font-size: 15px; margin-bottom: 6px; }
-          .nd-work-desc { font-size: 12px; margin-bottom: 12px; -webkit-line-clamp: 2; }
-          .nd-work-bottom { padding-top: 10px; gap: 8px; }
-          .nd-work-stack { font-size: 10.5px; }
-          .nd-work-actions { gap: 6px; flex-wrap: wrap; }
-          .nd-work-link { font-size: 12px; }
-          .nd-work-live { font-size: 11.5px; }
+          .nd-work-body { padding: 18px 18px 16px 18px; }
+          .nd-work-cat { font-size: 11px; margin-bottom: 6px; }
+          .nd-work-title { font-size: 18px; margin-bottom: 8px; }
+          .nd-work-desc { font-size: 13.5px; margin-bottom: 14px; -webkit-line-clamp: 3; }
+          .nd-work-bottom { padding-top: 12px; gap: 10px; }
+          .nd-work-stack { font-size: 12px; }
+          .nd-work-actions { gap: 10px; flex-wrap: wrap; }
+          .nd-work-link { font-size: 13.5px; }
+          .nd-work-live { font-size: 13px; }
+          .nd-work-footer { margin-top: 26px; }
+          .nd-work-all-btn { width: 100%; justify-content: center; }
         }
 
         /* ── FIVE PILLARS: ONE PRODUCT MINDSET (Redesigned Section Chrome, Cards Untouched) ── */
