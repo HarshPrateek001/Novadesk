@@ -289,7 +289,7 @@ const industryData = {
 const INDUSTRY_VISUALS = {
   healthcare: {
     hero: '/images/industries/healthcare-hero.webp',
-    showcase: '/why_us_dashboard.webp',
+    showcase: '/images/industries/healthcare-dashboard.webp',
     tiles: [
       '/insights/healthcare-ai.webp',
       '/webapp_hero_illustration.webp',
@@ -782,9 +782,6 @@ export default function IndustryPage() {
         .ind2-browser-media img {
           width: 100%;
           height: auto;
-          max-height: 620px;
-          object-fit: cover;
-          object-position: center top;
           display: block;
           transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
