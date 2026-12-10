@@ -423,12 +423,12 @@ export default function KolkataCtaBanner() {
           .nd-kolkata-cta-skyline { opacity: 0.45; }
         }
         @media (max-width: 720px) {
-          .nd-kolkata-cta { padding: 58px 0 64px 0; }
+          .nd-kolkata-cta { padding: 44px 0 48px 0; }
           .nd-kolkata-cta::before {
             background: linear-gradient(180deg, rgba(6, 9, 24, 0.92) 0%, rgba(16, 22, 110, 0.86) 60%, rgba(18, 36, 150, 0.82) 100%);
           }
           .nd-kolkata-cta-inner { padding: 0 18px; }
-          .nd-kolkata-cta-features { grid-template-columns: 1fr; gap: 14px; }
+          .nd-kolkata-cta-content { display: none; }
           .nd-kolkata-form-row { grid-template-columns: 1fr; gap: 14px; }
           .nd-kolkata-submit-btn { width: 100%; }
           .nd-kolkata-cta-skyline { object-position: 75% center; opacity: 0.35; }
