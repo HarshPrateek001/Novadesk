@@ -1569,7 +1569,7 @@ export default function Header() {
 
                 {/* Direct Links */}
                 <Link to="/case-studies" className="nd-nav-btn" onMouseEnter={closeDropdown}>
-                  Products
+                  Case Studies
                 </Link>
                 <Link to="/about-us" className="nd-nav-btn" onMouseEnter={closeDropdown}>
                   About Us
