@@ -5,15 +5,14 @@ import Breadcrumb from '../components/Breadcrumb';
 import { caseStudies } from '../data/caseStudiesData';
 import './case-studies.css';
 
-// SVG Icons (Strictly White & Royal Blue #2E29FF)
-const ArrowUpRight = ({ size = 18 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+const ArrowUpRight = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M7 17L17 7M17 7H7M17 7V17" />
   </svg>
 );
 
-const ArrowRight = ({ size = 18 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+const ArrowRight = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M5 12h14M12 5l7 7-7 7" />
   </svg>
 );
@@ -28,7 +27,7 @@ const CheckCircleIcon = () => (
 const CloseIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <line x1="18" y1="6" x2="6" y2="18" />
-    <line x1="6" y1="6" x2="18" y2="8" />
+    <line x1="6" y1="6" x2="18" y2="18" />
   </svg>
 );
 
@@ -40,6 +39,64 @@ const LayersIcon = () => (
   </svg>
 );
 
+function WorkCardMedia({ images, fallbackImage, alt }) {
+  const slides = Array.isArray(images) && images.length > 0 ? images : [fallbackImage];
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (slides.length <= 1 || paused) return undefined;
+    const timer = setInterval(() => {
+      setIdx((prev) => (prev + 1) % slides.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [slides.length, paused]);
+
+  if (slides.length === 1) {
+    return (
+      <img
+        src={slides[0]}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className="cs-craft-single-img"
+      />
+    );
+  }
+
+  return (
+    <div
+      className="cs-craft-slider"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div
+        className="cs-craft-slider-track"
+        style={{ transform: `translate3d(-${idx * 100}%, 0, 0)` }}
+      >
+        {slides.map((src, sIdx) => (
+          <div key={src} className="cs-craft-slider-slide">
+            <img
+              src={src}
+              alt={`${alt} preview ${sIdx + 1}`}
+              loading={sIdx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          </div>
+        ))}
+      </div>
+      <div className="cs-craft-slider-dots" aria-hidden="true">
+        {slides.map((src, sIdx) => (
+          <span
+            key={src}
+            className={`cs-craft-slider-dot ${sIdx === idx ? 'active' : ''}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function CaseStudies() {
   const [filter, setFilter] = useState('all');
   const [selectedCase, setSelectedCase] = useState(null);
@@ -48,7 +105,6 @@ export default function CaseStudies() {
     window.scrollTo(0, 0);
   }, []);
 
-  // Lock body scroll when architecture modal is open
   useEffect(() => {
     if (selectedCase) {
       document.body.style.overflow = 'hidden';
@@ -66,379 +122,656 @@ export default function CaseStudies() {
   }, [selectedCase]);
 
   const breadcrumbs = [
-    { name: "Home", url: "/" },
-    { name: "Case Studies", url: "/case-studies" }
+    { name: 'Home', url: '/' },
+    { name: 'Products & Case Studies', url: '/case-studies' },
   ];
 
   const filterCategories = [
     { id: 'all', label: 'All Projects', count: caseStudies.length },
-    { id: 'ai', label: 'Indigenous AI', count: caseStudies.filter(c => c.category === 'ai').length },
-    { id: 'ecommerce', label: 'E-Commerce & D2C', count: caseStudies.filter(c => c.category === 'ecommerce').length },
-    { id: 'saas', label: 'Enterprise SaaS & CMS', count: caseStudies.filter(c => c.category === 'saas').length }
+    { id: 'saas', label: 'SaaS, HRMS & CMS', count: caseStudies.filter((c) => c.category === 'saas').length },
+    { id: 'ai', label: 'AI & Automation', count: caseStudies.filter((c) => c.category === 'ai').length },
+    { id: 'ecommerce', label: 'E-Commerce & D2C', count: caseStudies.filter((c) => c.category === 'ecommerce').length },
   ];
 
-  const filteredCases = filter === 'all' ? caseStudies : caseStudies.filter(item => item.category === filter);
-  const flagshipCase = caseStudies.find(c => c.isFlagship) || caseStudies[0];
+  const filteredCases = filter === 'all' ? caseStudies : caseStudies.filter((item) => item.category === filter);
+  const activeFilterObj = filterCategories.find((c) => c.id === filter);
 
   const portfolioSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "NovaDesk Client Case Studies & Production Portfolio",
-    "description": "Real-world engineering deliveries and verified client metrics across Custom Web Platforms, E-Commerce, SaaS, and Indigenous AI systems.",
-    "itemListElement": caseStudies.map((c, i) => ({
-      "@type": "ListItem",
-      "position": i + 1,
-      "item": {
-        "@type": "TechArticle",
-        "name": c.title,
-        "description": c.desc,
-        "url": `https://www.novadesk.site/case-studies/${c.slug}`
-      }
-    }))
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'NovaDesk Products & Client Case Studies',
+    description: 'Production software systems, offline HRMS, D2C e-commerce platforms, SaaS, and AI engineering by NovaDesk.',
+    itemListElement: caseStudies.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'TechArticle',
+        name: c.title,
+        description: c.desc,
+        url: `https://www.novadesk.site/case-studies/${c.slug}`,
+      },
+    })),
   };
 
   return (
-    <div className="cs-page">
-      <SEO 
-        title="Client Case Studies & Verified Results | NovaDesk"
-        description="Explore NovaDesk's real-world client case studies: Buy Elaichi Online, Mahaveer Herbals, RiYO Advertising CMS, Authentiq AI, and indigenous FORGE AI."
+    <div className="cs-craft-page">
+      <SEO
+        title="Products & Case Studies | NovaDesk Software Engineering"
+        description="Explore NovaDesk's production software, VetanCore offline HRMS, FORGE AI, Buy Elaichi Online, Mahaveer Herbals, RiYO CMS, and Authentiq AI."
         url="/case-studies"
-        keywords="NovaDesk case studies, custom software portfolio, Mahaveer Herbals case study, Buy Elaichi Online case study, RiYO advertising CMS, Authentiq SaaS, FORGE AI engine"
+        keywords="NovaDesk products, NovaDesk case studies, VetanCore HRMS, FORGE AI, custom software portfolio Kolkata, SaaS case studies"
         breadcrumbs={breadcrumbs}
         schema={portfolioSchema}
       />
 
-      {/* Ambient Lighting & Grid Elements */}
-      <div className="cs-ambient-glow" aria-hidden="true" />
-      <div className="cs-grid-overlay" aria-hidden="true" />
+      <style>{`
+        .cs-craft-page {
+          font-family: 'Plus Jakarta Sans', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+          background: #F7F9FF;
+          color: #0A0A2E;
+          overflow-x: clip;
+        }
+        .cs-craft-container {
+          max-width: 1320px;
+          margin: 0 auto;
+          padding: 0 28px;
+          position: relative;
+          z-index: 2;
+        }
 
-      {/* ─── Hero Section ────────────────────────────────────────────── */}
-      <section className="cs-hero">
-        <div className="cs-container">
-          <div className="cs-breadcrumb-wrap">
+        /* ── 1. DARK ROYAL-BLUE GRADIENT HERO ── */
+        .cs-craft-hero {
+          position: relative;
+          overflow: hidden;
+          background: linear-gradient(145deg, #060918 0%, #0D1852 52%, #1B15D4 100%);
+          padding: 132px 0 68px 0;
+          color: #FFFFFF;
+        }
+        .cs-craft-hero::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+          background-size: 64px 64px;
+          pointer-events: none;
+          z-index: 0;
+        }
+        .cs-craft-hero-glow {
+          position: absolute;
+          top: -140px;
+          right: -120px;
+          width: 680px;
+          height: 680px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(46, 41, 255, 0.52) 0%, rgba(56, 189, 248, 0.22) 48%, transparent 72%);
+          filter: blur(85px);
+          pointer-events: none;
+          z-index: 0;
+        }
+        .cs-craft-breadcrumb {
+          margin-bottom: 22px;
+        }
+        .cs-craft-breadcrumb nav,
+        .cs-craft-breadcrumb a,
+        .cs-craft-breadcrumb span {
+          color: rgba(226, 232, 255, 0.72) !important;
+        }
+        .cs-craft-breadcrumb a:hover {
+          color: #FFFFFF !important;
+        }
+        .cs-craft-eyebrow {
+          display: inline-block;
+          font-size: 11.5px;
+          font-weight: 700;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #93A8FF;
+          margin-bottom: 14px;
+        }
+        .cs-craft-h1 {
+          margin: 0 0 20px 0;
+          font-size: clamp(36px, 4.6vw, 62px);
+          font-weight: 700;
+          line-height: 1.07;
+          letter-spacing: -0.025em;
+          color: #FFFFFF;
+          max-width: 820px;
+        }
+        .cs-craft-h1 span {
+          display: block;
+          background: linear-gradient(90deg, #93A8FF 0%, #38BDF8 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+        .cs-craft-lead {
+          margin: 0 0 28px 0;
+          font-size: 16.5px;
+          line-height: 1.65;
+          color: rgba(226, 232, 255, 0.8);
+          max-width: 640px;
+          font-weight: 400;
+        }
+        .cs-craft-disciplines {
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.15em;
+          text-transform: uppercase;
+          color: rgba(203, 213, 255, 0.65);
+        }
+
+        /* ── 2. FILTERABLE WORK SHOWCASE (#F7F9FF) ── */
+        .cs-craft-top-accent {
+          height: 3px;
+          width: 100%;
+          background: linear-gradient(90deg, #2E29FF 0%, #38BDF8 55%, transparent 100%);
+        }
+        .cs-craft-showcase {
+          padding: 64px 0 84px 0;
+          background: #F7F9FF;
+        }
+        .cs-craft-index-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          padding-bottom: 14px;
+          margin-bottom: 28px;
+          border-bottom: 1px solid #DDE3F3;
+        }
+        .cs-craft-index-left {
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.15em;
+          text-transform: uppercase;
+          color: #2E29FF;
+        }
+        .cs-craft-index-right {
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.15em;
+          text-transform: uppercase;
+          color: #64748B;
+        }
+        .cs-craft-sec-head {
+          margin-bottom: 26px;
+        }
+        .cs-craft-sec-h2 {
+          margin: 0 0 10px 0;
+          font-size: clamp(28px, 3vw, 40px);
+          font-weight: 700;
+          line-height: 1.15;
+          letter-spacing: -0.02em;
+          color: #0A0A2E;
+        }
+        .cs-craft-sec-h2 span {
+          color: #2E29FF;
+        }
+        .cs-craft-sec-sub {
+          margin: 0;
+          font-size: 15.5px;
+          line-height: 1.6;
+          color: #475569;
+          max-width: 620px;
+        }
+
+        /* Filter Pill Bar */
+        .cs-craft-filters {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 36px;
+        }
+        .cs-craft-filter-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 8px 16px;
+          border-radius: 9999px;
+          font-family: inherit;
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+          border: 1px solid #DCE2F2;
+          background: #FFFFFF;
+          color: #0A0A2E;
+          transition: all 0.2s ease;
+        }
+        .cs-craft-filter-btn:hover {
+          border-color: rgba(46, 41, 255, 0.5);
+          color: #2E29FF;
+        }
+        .cs-craft-filter-btn.is-active {
+          background: #0A0A2E;
+          border-color: #0A0A2E;
+          color: #FFFFFF;
+        }
+        .cs-craft-filter-count {
+          font-size: 11px;
+          font-weight: 700;
+          padding: 1px 7px;
+          border-radius: 9999px;
+          background: rgba(46, 41, 255, 0.08);
+          color: #2E29FF;
+        }
+        .cs-craft-filter-btn.is-active .cs-craft-filter-count {
+          background: rgba(255, 255, 255, 0.16);
+          color: #FFFFFF;
+        }
+
+        /* 2-Column Project Grid */
+        .cs-craft-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 28px;
+        }
+        .cs-craft-card {
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
+          overflow: hidden;
+          border-radius: 16px;
+          border: 1px solid #DDE3F3;
+          background: #FFFFFF;
+          box-shadow: 0 14px 36px rgba(10, 10, 46, 0.05);
+          transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .cs-craft-card:hover {
+          transform: translateY(-4px);
+          border-color: rgba(46, 41, 255, 0.45);
+          box-shadow: 0 22px 48px rgba(46, 41, 255, 0.1);
+        }
+        .cs-craft-media {
+          position: relative;
+          display: block;
+          width: 100%;
+          aspect-ratio: 1024 / 486;
+          overflow: hidden;
+          border-bottom: 1px solid #DDE3F3;
+          background: #0B1235;
+          padding: 0;
+          margin: 0;
+          line-height: 0;
+        }
+        .cs-craft-single-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center top;
+          display: block;
+          transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .cs-craft-card:hover .cs-craft-single-img {
+          transform: scale(1.03);
+        }
+        .cs-craft-badge {
+          position: absolute;
+          top: 14px;
+          left: 14px;
+          z-index: 4;
+          border-radius: 9999px;
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          background: rgba(10, 10, 46, 0.9);
+          backdrop-filter: blur(6px);
+          padding: 5px 12px;
+          font-size: 10.5px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: #93A8FF;
+          line-height: 1.2;
+        }
+        .cs-craft-slider {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          background: #0B1235;
+        }
+        .cs-craft-slider-track {
+          display: flex;
+          width: 100%;
+          height: 100%;
+          transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+          will-change: transform;
+        }
+        .cs-craft-slider-slide {
+          flex: 0 0 100%;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+        }
+        .cs-craft-slider-slide img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center center;
+          display: block;
+        }
+        .cs-craft-slider-dots {
+          position: absolute;
+          bottom: 10px;
+          left: 50%;
+          transform: translateX(-50%);
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          padding: 4px 9px;
+          border-radius: 9999px;
+          background: rgba(6, 9, 24, 0.65);
+          backdrop-filter: blur(6px);
+          z-index: 3;
+        }
+        .cs-craft-slider-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.4);
+          transition: width 0.25s ease, background 0.25s ease;
+        }
+        .cs-craft-slider-dot.active {
+          width: 16px;
+          border-radius: 9999px;
+          background: #FFFFFF;
+        }
+
+        .cs-craft-card-body {
+          padding: 24px 26px;
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          text-align: left;
+        }
+        .cs-craft-meta {
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #2E29FF;
+          margin-bottom: 8px;
+        }
+        .cs-craft-title {
+          margin: 0 0 10px 0;
+          font-size: 22px;
+          font-weight: 700;
+          line-height: 1.3;
+          letter-spacing: -0.015em;
+          color: #0A0A2E;
+        }
+        .cs-craft-title a {
+          color: inherit;
+          text-decoration: none;
+          transition: color 0.2s ease;
+        }
+        .cs-craft-title a:hover {
+          color: #2E29FF;
+        }
+        .cs-craft-desc {
+          margin: 0 0 18px 0;
+          font-size: 14.5px;
+          line-height: 1.62;
+          color: #475569;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        .cs-craft-tech-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          margin-top: auto;
+          padding-bottom: 16px;
+        }
+        .cs-craft-tech-pill {
+          border-radius: 6px;
+          background: #EEF1FC;
+          padding: 4px 10px;
+          font-size: 11.5px;
+          font-weight: 600;
+          color: #2E29FF;
+        }
+        .cs-craft-card-footer {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding-top: 14px;
+          border-top: 1px solid #EEF1FC;
+          flex-wrap: wrap;
+        }
+        .cs-craft-primary-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          font-size: 14px;
+          font-weight: 700;
+          color: #0A0A2E;
+          text-decoration: none;
+          transition: color 0.2s ease;
+        }
+        .cs-craft-primary-link svg {
+          color: #2E29FF;
+        }
+        .cs-craft-primary-link:hover {
+          color: #2E29FF;
+        }
+        .cs-craft-secondary-actions {
+          display: inline-flex;
+          align-items: center;
+          gap: 14px;
+        }
+        .cs-craft-arch-btn {
+          background: none;
+          border: none;
+          padding: 0;
+          font-family: inherit;
+          font-size: 13px;
+          font-weight: 600;
+          color: #475569;
+          cursor: pointer;
+          transition: color 0.2s ease;
+        }
+        .cs-craft-arch-btn:hover {
+          color: #2E29FF;
+        }
+        .cs-craft-live-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 3px;
+          font-size: 13px;
+          font-weight: 600;
+          color: #475569;
+          text-decoration: none;
+          transition: color 0.2s ease;
+        }
+        .cs-craft-live-link:hover {
+          color: #2E29FF;
+        }
+
+        /* Empty State */
+        .cs-craft-empty {
+          padding: 48px 24px;
+          text-align: center;
+          background: #FFFFFF;
+          border: 1px solid #DDE3F3;
+          border-radius: 16px;
+        }
+        .cs-craft-empty h3 {
+          margin: 0 0 8px 0;
+          font-size: 20px;
+          font-weight: 700;
+          color: #0A0A2E;
+        }
+        .cs-craft-empty p {
+          margin: 0 0 18px 0;
+          font-size: 14.5px;
+          color: #475569;
+        }
+        .cs-craft-empty a {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 14px;
+          font-weight: 700;
+          color: #2E29FF;
+          text-decoration: none;
+        }
+
+        @media (max-width: 900px) {
+          .cs-craft-grid {
+            grid-template-columns: 1fr;
+            gap: 22px;
+          }
+        }
+        @media (max-width: 640px) {
+          .cs-craft-container { padding: 0 16px; }
+          .cs-craft-hero { padding: 108px 0 48px 0; }
+          .cs-craft-showcase { padding: 48px 0 60px 0; }
+          .cs-craft-card-body { padding: 18px 16px; }
+          .cs-craft-title { font-size: 18px; }
+        }
+      `}</style>
+
+      {/* ─── 1. DARK ROYAL-BLUE HERO ─────────────────────────────────────── */}
+      <section className="cs-craft-hero">
+        <div className="cs-craft-hero-glow" aria-hidden="true" />
+        <div className="cs-craft-container">
+          <div className="cs-craft-breadcrumb">
             <Breadcrumb items={breadcrumbs} />
           </div>
 
-          <div className="cs-pill-badge">
-            <span className="cs-live-dot" />
-            <span>Proof of Execution • Verified Production Deliveries</span>
-          </div>
+          <span className="cs-craft-eyebrow">What We Have Built</span>
 
-          <h1 className="cs-hero-title">
-            Products We Engineered That Built <span className="cs-blue-gradient">Measurable Growth</span>
+          <h1 className="cs-craft-h1">
+            Selected Products &amp;
+            <span>Production Systems.</span>
           </h1>
 
-          <p className="cs-hero-lead">
-            We measure engineering standards in high-impact business outcomes: 
-            sub-second load times, autonomous workflows, zero-downtime database migrations, and compounding client revenue.
+          <p className="cs-craft-lead">
+            Explore real-world software, offline HRMS platforms, D2C storefronts, and indigenous AI engines engineered by NovaDesk — built with clean architecture and 100% client ownership.
           </p>
 
-          {/* Impact Stats Grid */}
-          <div className="cs-metrics-grid">
-            <div className="cs-metric-card">
-              <div className="cs-metric-value">35+</div>
-              <div className="cs-metric-label">Web & AI Products Shipped</div>
-            </div>
-            <div className="cs-metric-card">
-              <div className="cs-metric-value">99.98%</div>
-              <div className="cs-metric-label">Average SLA Production Uptime</div>
-            </div>
-            <div className="cs-metric-card">
-              <div className="cs-metric-value">&lt;0.8s</div>
-              <div className="cs-metric-label">Average LCP Load Times</div>
-            </div>
-            <div className="cs-metric-card">
-              <div className="cs-metric-value">$40M+</div>
-              <div className="cs-metric-label">Client Transactions Handled</div>
-            </div>
-          </div>
-
-          {/* Interactive Filter Navigation */}
-          <div className="cs-filter-section">
-            <div className="cs-filter-tabs" role="tablist" aria-label="Filter case studies by category">
-              {filterCategories.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => setFilter(cat.id)}
-                  type="button"
-                  role="tab"
-                  aria-selected={filter === cat.id}
-                  className={`cs-tab-btn ${filter === cat.id ? 'is-active' : ''}`}
-                >
-                  <span>{cat.label}</span>
-                  <span className="cs-tab-count">{cat.count}</span>
-                </button>
-              ))}
-            </div>
-            <div className="cs-filter-stat">
-              Showing <strong>{filteredCases.length}</strong> production case studies
-            </div>
+          <div className="cs-craft-disciplines">
+            Websites · Web Apps · Custom Software · Offline HRMS · AI &amp; Automation
           </div>
         </div>
       </section>
 
-      {/* ─── Spotlight Flagship Feature (Visible on 'All' or 'AI') ───── */}
-      {(filter === 'all' || filter === 'ai') && flagshipCase && (
-        <section className="cs-container">
-          <div className="cs-spotlight-card">
-            <div className="cs-spotlight-content">
-              <div className="cs-spotlight-tag">
-                <span className="cs-live-dot" />
-                <span>Featured Indigenous IP • Production Active</span>
-              </div>
-              <h2 className="cs-spotlight-title">{flagshipCase.title}</h2>
-              <p className="cs-spotlight-desc">
-                {flagshipCase.desc} Engineered in-house for sub-millisecond canvas rendering with zero video buffering.
-              </p>
+      {/* ─── 2. FILTERABLE WORK SHOWCASE ─────────────────────────────────── */}
+      <div className="cs-craft-top-accent" aria-hidden="true" />
+      <section className="cs-craft-showcase">
+        <div className="cs-craft-container">
+          <div className="cs-craft-index-bar">
+            <span className="cs-craft-index-left">Projects We Have</span>
+            <span className="cs-craft-index-right">Production Builds</span>
+          </div>
 
-              {/* Spotlight Live Stats */}
-              <div className="cs-spotlight-stats">
-                {flagshipCase.metricsList.map((m, idx) => (
-                  <div key={idx} className="cs-stat-item">
-                    <div className="cs-stat-item-label">{m.label}</div>
-                    <div className="cs-stat-item-val">{m.val}</div>
-                  </div>
-                ))}
-              </div>
+          <div className="cs-craft-sec-head">
+            <h2 className="cs-craft-sec-h2">
+              Engineered for reliability. <span>Built with full ownership.</span>
+            </h2>
+            <p className="cs-craft-sec-sub">
+              Every product below is running in live production — engineered end-to-end from UI and database schema to deployment.
+            </p>
+          </div>
 
-              {/* Tech Pills */}
-              <div className="cs-tech-wrap">
-                {flagshipCase.techStack.map((t, i) => (
-                  <span key={i} className="cs-tech-pill">{t}</span>
-                ))}
-              </div>
+          <div className="cs-craft-filters" role="group" aria-label="Filter projects by category">
+            {filterCategories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                aria-pressed={filter === cat.id}
+                onClick={() => setFilter(cat.id)}
+                className={`cs-craft-filter-btn ${filter === cat.id ? 'is-active' : ''}`}
+              >
+                <span>{cat.label}</span>
+                <span className="cs-craft-filter-count">{cat.count}</span>
+              </button>
+            ))}
+          </div>
 
-              {/* Trigger Buttons */}
-              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                <Link 
-                  to={`/case-studies/${flagshipCase.slug}`}
-                  className="cs-btn-primary"
-                >
-                  <span>Read In-Depth Case Study</span>
-                  <ArrowRight size={16} />
-                </Link>
-                <button 
-                  type="button" 
-                  onClick={() => setSelectedCase(flagshipCase)} 
-                  className="cs-btn-primary"
-                  style={{ background: '#FFFFFF', color: '#2E29FF', border: '1.5px solid #2E29FF', boxShadow: 'none' }}
-                >
-                  <span>Architecture Blueprint</span>
-                  <LayersIcon />
-                </button>
-              </div>
-            </div>
-
-            <div className="cs-spotlight-media">
-              <Link to={`/case-studies/${flagshipCase.slug}`} style={{ display: 'block' }}>
-                <img 
-                  src={flagshipCase.image} 
-                  alt={flagshipCase.title} 
-                  className="cs-spotlight-img"
-                  loading="eager"
-                />
+          {filteredCases.length === 0 ? (
+            <div className="cs-craft-empty">
+              <h3>No published projects in {activeFilterObj?.label || 'this category'} yet.</h3>
+              <p>We&apos;re actively shipping new builds in this area. Have a project in mind?</p>
+              <Link to={`/contact-us?need=${encodeURIComponent(activeFilterObj?.label || '')}`}>
+                Discuss a {activeFilterObj?.label} project <ArrowRight size={15} />
               </Link>
             </div>
-          </div>
-        </section>
-      )}
-
-      {/* ─── Case Studies Grid ──────────────────────────────────────── */}
-      <section className="cs-container">
-        <div className="cs-grid">
-          {filteredCases.map((item) => (
-            <article key={item.id} className="cs-card">
-              {/* Card Mockup Window */}
-              <div className="cs-card-media">
-                <Link to={`/case-studies/${item.slug}`} style={{ display: 'block', width: '100%', height: '100%' }}>
-                  <img 
-                    src={item.image} 
-                    alt={item.title} 
-                    className="cs-card-img" 
-                    loading="lazy" 
-                  />
-                  <div className="cs-card-badge-overlay">
-                    <span className="cs-category-badge">{item.categoryLabel}</span>
-                  </div>
-                  <div className="cs-card-arrow-btn" aria-hidden="true">
-                    <ArrowUpRight size={16} />
-                  </div>
-                </Link>
-              </div>
-
-              {/* Card Body */}
-              <div className="cs-card-body">
-                <div>
-                  <h3 className="cs-card-title">
-                    <Link to={`/case-studies/${item.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
-                      {item.title}
+          ) : (
+            <div className="cs-craft-grid">
+              {filteredCases.map((project, idx) => {
+                const detailRoute = project.internalRoute || `/case-studies/${project.slug}`;
+                const shortTitle = project.title.split(' — ')[0];
+                const externalLive = project.liveUrl && project.liveUrl.startsWith('http') && !project.liveUrl.includes('novadesk.site');
+                return (
+                  <article key={project.id} className="cs-craft-card">
+                    <Link to={detailRoute} className="cs-craft-media" aria-label={shortTitle}>
+                      <WorkCardMedia
+                        images={project.images}
+                        fallbackImage={project.image}
+                        alt={shortTitle}
+                      />
+                      <span className="cs-craft-badge">{project.categoryLabel || 'Production'}</span>
                     </Link>
-                  </h3>
-                  <p className="cs-card-desc">{item.desc}</p>
-                </div>
 
-                <div>
-                  {/* Highlight Outcome Box */}
-                  <div className="cs-outcome-box">
-                    <span className="cs-outcome-label">Verified Production Outcome</span>
-                    <div className="cs-outcome-text">{item.outcomes[0]}</div>
-                  </div>
+                    <div className="cs-craft-card-body">
+                      <div className="cs-craft-meta">
+                        {String(idx + 1).padStart(2, '0')} · {project.industry || project.categoryLabel}
+                      </div>
 
-                  {/* Tech Stack Chips */}
-                  <div className="cs-tech-wrap">
-                    {item.techStack.slice(0, 4).map((t, i) => (
-                      <span key={i} className="cs-tech-pill">{t}</span>
-                    ))}
-                    {item.techStack.length > 4 && (
-                      <span className="cs-tech-pill" style={{ color: '#64748B' }}>
-                        +{item.techStack.length - 4}
-                      </span>
-                    )}
-                  </div>
+                      <h3 className="cs-craft-title">
+                        <Link to={detailRoute}>{project.title}</Link>
+                      </h3>
 
-                  {/* Action Buttons */}
-                  <div className="cs-card-btn-group">
-                    <Link
-                      to={`/case-studies/${item.slug}`}
-                      className="cs-btn-solid-blue"
-                    >
-                      <span>Read In-Depth Case Study</span>
-                      <ArrowRight size={14} />
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedCase(item)}
-                      className="cs-card-action-btn"
-                    >
-                      <span>Quick Architecture Peek</span>
-                      <LayersIcon />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+                      <p className="cs-craft-desc">{project.desc}</p>
 
-      {/* ─── Technical Architecture Deep Dive Modal ─────────────────── */}
-      {selectedCase && (
-        <div 
-          className="cs-modal-backdrop" 
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedCase(null);
-          }}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cs-modal-title"
-        >
-          <div className="cs-modal-window">
-            {/* Modal Header */}
-            <div className="cs-modal-header">
-              <div>
-                <span className="cs-modal-badge">
-                  {selectedCase.categoryLabel} • {selectedCase.region}
-                </span>
-                <h3 id="cs-modal-title" className="cs-modal-title">
-                  {selectedCase.title}
-                </h3>
-              </div>
-              <button 
-                type="button" 
-                onClick={() => setSelectedCase(null)} 
-                className="cs-modal-close-btn"
-                aria-label="Close modal"
-              >
-                <CloseIcon />
-              </button>
-            </div>
+                      <div className="cs-craft-tech-row">
+                        {(project.techStack || []).slice(0, 4).map((tech) => (
+                          <span key={tech} className="cs-craft-tech-pill">{tech}</span>
+                        ))}
+                      </div>
 
-            {/* Modal Content */}
-            <div className="cs-modal-body">
-              {/* Challenge vs Solution Grid */}
-              <div className="cs-modal-grid-2">
-                <div className="cs-modal-box">
-                  <h4>The Business Problem</h4>
-                  <p>{selectedCase.challengesSolutions[0].challengeDesc}</p>
-                </div>
-                <div className="cs-modal-solution-box">
-                  <h4>NovaDesk Engineered Solution</h4>
-                  <p>{selectedCase.challengesSolutions[0].solutionDesc}</p>
-                </div>
-              </div>
+                      <div className="cs-craft-card-footer">
+                        <Link to={detailRoute} className="cs-craft-primary-link">
+                          <span>Explore project</span>
+                          <ArrowUpRight size={15} />
+                        </Link>
 
-              {/* Verified Metrics */}
-              <div>
-                <div className="cs-modal-section-title">
-                  <CheckCircleIcon />
-                  <span>Verified Production Benchmarks</span>
-                </div>
-                <div className="cs-modal-stats">
-                  {selectedCase.metricsList.map((m, idx) => (
-                    <div key={idx} className="cs-stat-item">
-                      <div className="cs-stat-item-label">{m.label}</div>
-                      <div className="cs-stat-item-val" style={{ fontSize: '18px' }}>{m.val}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Architecture Breakdown Layers */}
-              {selectedCase.architecture && (
-                <div>
-                  <div className="cs-modal-section-title">
-                    <LayersIcon />
-                    <span>Technical Architecture Blueprint</span>
-                  </div>
-                  <div className="cs-architecture-layer">
-                    {selectedCase.architecture.map((layer, idx) => (
-                      <div key={idx} className="cs-arch-row">
-                        <div className="cs-arch-layer-name">{layer.layer}</div>
-                        <div className="cs-arch-layer-detail">
-                          <strong>{layer.title}:</strong> {layer.detail}
+                        <div className="cs-craft-secondary-actions">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedCase(project)}
+                            className="cs-craft-arch-btn"
+                          >
+                            Architecture
+                          </button>
+                          {externalLive && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="cs-craft-live-link"
+                            >
+                              <span>Open live</span>
+                              <ArrowUpRight size={13} />
+                            </a>
+                          )}
                         </div>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Client Testimonial */}
-              {selectedCase.testimonial && (
-                <div className="cs-modal-testimonial">
-                  <p className="cs-modal-testimonial-quote">
-                    "{selectedCase.testimonial.quote}"
-                  </p>
-                  <div className="cs-modal-testimonial-author">
-                    {selectedCase.testimonial.author}
-                    <span className="cs-modal-testimonial-role">
-                      — {selectedCase.testimonial.role}, {selectedCase.testimonial.company}
-                    </span>
-                  </div>
-                </div>
-              )}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
-
-            {/* Modal Footer CTA */}
-            <div className="cs-modal-footer">
-              <span className="cs-modal-footer-note">
-                Looking for detailed technical specs?
-              </span>
-              <Link 
-                to={`/case-studies/${selectedCase.slug}`} 
-                className="cs-btn-primary"
-                onClick={() => setSelectedCase(null)}
-                style={{ padding: '10px 20px', fontSize: '13.5px' }}
-              >
-                <span>Read Full Case Study</span>
-                <ArrowRight size={15} />
-              </Link>
-            </div>
-          </div>
+          )}
         </div>
-      )}
+      </section>
 
-      {/* ─── Engineering Standards Strip ────────────────────────────── */}
+      {/* ─── 3. ENGINEERING STANDARDS STRIP ──────────────────────────────── */}
       <section className="cs-standards-section">
         <div className="cs-container">
           <div className="cs-standards-title">
@@ -450,7 +783,7 @@ export default function CaseStudies() {
           <div className="cs-standards-grid">
             <div className="cs-standard-card">
               <span className="cs-standard-num">01 / ARCHITECTURE</span>
-              <h3>Modular & Type-Safe</h3>
+              <h3>Modular &amp; Type-Safe</h3>
               <p>Strict TypeScript and modular component layers so your product scales with future teams without rewrite debt.</p>
             </div>
 
@@ -475,6 +808,115 @@ export default function CaseStudies() {
         </div>
       </section>
 
+      {/* ─── Technical Architecture Deep Dive Modal ─────────────────── */}
+      {selectedCase && (
+        <div
+          className="cs-modal-backdrop"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedCase(null);
+          }}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cs-modal-title"
+        >
+          <div className="cs-modal-window">
+            <div className="cs-modal-header">
+              <div>
+                <span className="cs-modal-badge">
+                  {selectedCase.categoryLabel} • {selectedCase.region}
+                </span>
+                <h3 id="cs-modal-title" className="cs-modal-title">
+                  {selectedCase.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedCase(null)}
+                className="cs-modal-close-btn"
+                aria-label="Close modal"
+              >
+                <CloseIcon />
+              </button>
+            </div>
+
+            <div className="cs-modal-body">
+              <div className="cs-modal-grid-2">
+                <div className="cs-modal-box">
+                  <h4>The Business Problem</h4>
+                  <p>{selectedCase.challengesSolutions[0].challengeDesc}</p>
+                </div>
+                <div className="cs-modal-solution-box">
+                  <h4>NovaDesk Engineered Solution</h4>
+                  <p>{selectedCase.challengesSolutions[0].solutionDesc}</p>
+                </div>
+              </div>
+
+              <div>
+                <div className="cs-modal-section-title">
+                  <CheckCircleIcon />
+                  <span>Verified Production Benchmarks</span>
+                </div>
+                <div className="cs-modal-stats">
+                  {selectedCase.metricsList.map((m, idx) => (
+                    <div key={idx} className="cs-stat-item">
+                      <div className="cs-stat-item-label">{m.label}</div>
+                      <div className="cs-stat-item-val" style={{ fontSize: '18px' }}>{m.val}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {selectedCase.architecture && (
+                <div>
+                  <div className="cs-modal-section-title">
+                    <LayersIcon />
+                    <span>Technical Architecture Blueprint</span>
+                  </div>
+                  <div className="cs-architecture-layer">
+                    {selectedCase.architecture.map((layer, idx) => (
+                      <div key={idx} className="cs-arch-row">
+                        <div className="cs-arch-layer-name">{layer.layer}</div>
+                        <div className="cs-arch-layer-detail">
+                          <strong>{layer.title}:</strong> {layer.detail}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {selectedCase.testimonial && (
+                <div className="cs-modal-testimonial">
+                  <p className="cs-modal-testimonial-quote">
+                    &ldquo;{selectedCase.testimonial.quote}&rdquo;
+                  </p>
+                  <div className="cs-modal-testimonial-author">
+                    {selectedCase.testimonial.author}
+                    <span className="cs-modal-testimonial-role">
+                      — {selectedCase.testimonial.role}, {selectedCase.testimonial.company}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="cs-modal-footer">
+              <span className="cs-modal-footer-note">
+                Looking for detailed technical specs?
+              </span>
+              <Link
+                to={`/case-studies/${selectedCase.slug}`}
+                className="cs-btn-primary"
+                onClick={() => setSelectedCase(null)}
+                style={{ padding: '10px 20px', fontSize: '13.5px' }}
+              >
+                <span>Read Full Case Study</span>
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
