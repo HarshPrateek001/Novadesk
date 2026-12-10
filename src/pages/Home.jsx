@@ -725,7 +725,7 @@ export default function Home() {
           animation: ndHeroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         .nd-pillars-section,
-        .nd-projects-showcase,
+        .nd-work-showcase,
         .nd-achievements,
         .nd-expertise,
         .nd-process,
@@ -2538,283 +2538,359 @@ export default function Home() {
           display: inline-block !important;
         }
 
-        /* ── SELECTED WORK (3-Column Parallel Projects Showcase) ── */
-        .nd-projects-showcase {
+        /* ── SELECTED WORK (Wide 3-Column Showcase + Moving Glowing Blue Blur) ── */
+        @keyframes ndWorkGlowA {
+          0%, 100% { transform: translate3d(-8%, -6%, 0) scale(1); }
+          50% { transform: translate3d(14%, 10%, 0) scale(1.12); }
+        }
+        @keyframes ndWorkGlowB {
+          0%, 100% { transform: translate3d(8%, 8%, 0) scale(1.06); }
+          50% { transform: translate3d(-14%, -8%, 0) scale(0.95); }
+        }
+        .nd-work-showcase {
           position: relative;
           overflow: hidden;
-          background: #060918;
-          padding: 84px 0 92px 0;
+          background: linear-gradient(155deg, #070D2C 0%, #0D1852 50%, #081038 100%);
+          background-image:
+            linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(155deg, #070D2C 0%, #0D1852 50%, #081038 100%);
+          background-size: 64px 64px, 64px 64px, 100% 100%;
+          padding: 96px 0 104px 0;
           color: #FFFFFF;
         }
-        .nd-projects-showcase::before {
-          content: '';
+        .nd-work-glow-a,
+        .nd-work-glow-b {
           position: absolute;
-          top: -120px;
-          right: -80px;
-          width: 620px;
-          height: 620px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(46, 41, 255, 0.28) 0%, rgba(46, 41, 255, 0.06) 52%, transparent 72%);
-          filter: blur(70px);
           pointer-events: none;
           z-index: 0;
+          will-change: transform;
         }
-        .nd-projects-showcase::after {
-          content: '';
-          position: absolute;
-          bottom: -140px;
-          left: -100px;
-          width: 560px;
-          height: 560px;
-          border-radius: 50%;
-          background: radial-gradient(circle, rgba(79, 70, 229, 0.2) 0%, transparent 70%);
-          filter: blur(70px);
-          pointer-events: none;
-          z-index: 0;
+        .nd-work-glow-a {
+          top: -160px;
+          left: -120px;
+          width: 780px;
+          height: 780px;
+          background: radial-gradient(circle, rgba(46, 41, 255, 0.56) 0%, rgba(59, 130, 246, 0.24) 45%, transparent 72%);
+          filter: blur(85px);
+          animation: ndWorkGlowA 11s ease-in-out infinite;
         }
-        .nd-projects-inner {
+        .nd-work-glow-b {
+          bottom: -180px;
+          right: -100px;
+          width: 760px;
+          height: 760px;
+          background: radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, rgba(46, 41, 255, 0.42) 45%, transparent 74%);
+          filter: blur(90px);
+          animation: ndWorkGlowB 13s ease-in-out infinite;
+        }
+        .nd-work-inner {
           position: relative;
           z-index: 2;
-          max-width: 1360px;
+          max-width: 1640px;
           margin: 0 auto;
-          padding: 0 36px;
+          padding: 0 28px;
         }
-        .nd-projects-topbar {
+        .nd-work-topbar {
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 16px;
           padding-bottom: 18px;
-          margin-bottom: 24px;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          margin-bottom: 26px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.14);
         }
-        .nd-projects-topbar-label {
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 1.5px;
-          text-transform: uppercase;
-          color: #93A3FF;
-        }
-        .nd-projects-topbar-link {
+        .nd-work-topbar-label {
           font-size: 11.5px;
-          font-weight: 700;
-          letter-spacing: 1.2px;
+          font-weight: 800;
+          letter-spacing: 1.6px;
           text-transform: uppercase;
-          color: rgba(255, 255, 255, 0.78);
+          color: #93A8FF;
+        }
+        .nd-work-topbar-link {
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 1.1px;
+          text-transform: uppercase;
+          color: #FFFFFF;
           text-decoration: none;
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          transition: color 0.2s ease, transform 0.2s ease;
+          padding: 7px 14px;
+          border-radius: 9999px;
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          transition: background 0.2s ease, transform 0.2s ease;
         }
-        .nd-projects-topbar-link:hover {
-          color: #FFFFFF;
+        .nd-work-topbar-link:hover {
+          background: rgba(46, 41, 255, 0.55);
           transform: translateX(2px);
         }
-        .nd-projects-head-row {
+        .nd-work-head-row {
           display: flex;
           align-items: flex-end;
           justify-content: space-between;
           gap: 28px;
-          margin-bottom: 34px;
+          margin-bottom: 40px;
           flex-wrap: wrap;
         }
-        .nd-projects-eyebrow {
+        .nd-work-eyebrow {
           display: inline-block;
-          font-size: 11.5px;
+          font-size: 12px;
           font-weight: 700;
-          letter-spacing: 1.3px;
+          letter-spacing: 1.4px;
           text-transform: uppercase;
           color: #FFB6DB;
           margin-bottom: 10px;
         }
-        .nd-projects-h2 {
+        .nd-work-h2 {
           margin: 0;
-          font-size: clamp(28px, 3vw, 40px);
+          font-size: clamp(32px, 3.2vw, 46px);
           font-weight: 800;
-          line-height: 1.12;
-          letter-spacing: -1px;
+          line-height: 1.1;
+          letter-spacing: -1.1px;
           color: #FFFFFF;
         }
-        .nd-projects-h2 span {
-          color: #6B7BFF;
+        .nd-work-h2 span {
+          background: linear-gradient(90deg, #8DA2FF 0%, #38BDF8 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
         }
-        .nd-projects-sub {
+        .nd-work-sub {
           margin: 0;
-          max-width: 440px;
-          font-size: 14.5px;
-          line-height: 1.6;
-          color: rgba(255, 255, 255, 0.72);
+          max-width: 480px;
+          font-size: 15.5px;
+          line-height: 1.62;
+          color: rgba(232, 238, 255, 0.84);
         }
-        .nd-projects-grid {
+        .nd-work-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 22px;
+          gap: 26px;
         }
-        .nd-project-card {
-          background: rgba(255, 255, 255, 0.03);
-          border: 1px solid rgba(255, 255, 255, 0.11);
-          border-radius: 18px;
+        .nd-work-card {
+          background: rgba(12, 20, 60, 0.72);
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+          border: 1px solid rgba(125, 145, 255, 0.24);
+          border-radius: 24px;
           overflow: hidden;
           display: flex;
           flex-direction: column;
-          transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+          box-shadow: 0 24px 56px rgba(4, 8, 30, 0.45);
+          transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
         }
-        .nd-project-card:hover {
-          transform: translateY(-6px);
-          border-color: rgba(46, 41, 255, 0.65);
-          box-shadow: 0 22px 48px rgba(46, 41, 255, 0.22);
+        .nd-work-card:hover {
+          transform: translateY(-8px);
+          border-color: rgba(99, 132, 255, 0.78);
+          box-shadow: 0 30px 64px rgba(46, 41, 255, 0.36);
         }
-        .nd-project-media {
+        .nd-work-media {
           position: relative;
-          aspect-ratio: 16 / 10;
+          height: 300px;
           overflow: hidden;
-          background: #0D122A;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+          background: #0F1A48;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          display: block;
         }
-        .nd-project-media img {
+        .nd-work-media img {
           width: 100%;
           height: 100%;
           object-fit: cover;
           display: block;
-          transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+          transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .nd-project-card:hover .nd-project-media img {
-          transform: scale(1.04);
+        .nd-work-card:hover .nd-work-media img {
+          transform: scale(1.05);
         }
-        .nd-project-badge {
+        .nd-work-media-top {
           position: absolute;
-          top: 12px;
-          left: 12px;
-          background: rgba(6, 9, 24, 0.82);
-          backdrop-filter: blur(8px);
-          border: 1px solid rgba(255, 255, 255, 0.18);
+          top: 14px;
+          left: 14px;
+          right: 14px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          pointer-events: none;
+        }
+        .nd-work-badge {
+          background: rgba(7, 13, 44, 0.86);
+          backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.24);
           color: #FFFFFF;
-          font-size: 10px;
-          font-weight: 700;
+          font-size: 10.5px;
+          font-weight: 800;
           letter-spacing: 0.9px;
           text-transform: uppercase;
-          padding: 5px 10px;
+          padding: 6px 12px;
           border-radius: 9999px;
         }
-        .nd-project-body {
-          padding: 20px 22px 20px 22px;
+        .nd-work-index {
+          background: rgba(46, 41, 255, 0.9);
+          color: #FFFFFF;
+          font-size: 11px;
+          font-weight: 800;
+          padding: 5px 10px;
+          border-radius: 9999px;
+          border: 1px solid rgba(255, 255, 255, 0.28);
+        }
+        .nd-work-body {
+          padding: 26px 26px 24px 26px;
           display: flex;
           flex-direction: column;
           flex: 1;
           text-align: left;
         }
-        .nd-project-cat {
-          font-size: 10.5px;
+        .nd-work-cat {
+          font-size: 11px;
           font-weight: 700;
           letter-spacing: 1px;
           text-transform: uppercase;
-          color: #8B97FF;
-          margin-bottom: 6px;
+          color: #7DD3FC;
+          margin-bottom: 8px;
         }
-        .nd-project-title {
-          margin: 0 0 8px 0;
-          font-size: 18px;
+        .nd-work-title {
+          margin: 0 0 10px 0;
+          font-size: 22px;
           font-weight: 800;
-          line-height: 1.3;
+          line-height: 1.26;
           color: #FFFFFF;
+        }
+        .nd-work-desc {
+          margin: 0 0 18px 0;
+          font-size: 14.5px;
+          line-height: 1.6;
+          color: rgba(226, 232, 255, 0.84);
           display: -webkit-box;
-          -webkit-line-clamp: 2;
+          -webkit-line-clamp: 3;
           -webkit-box-orient: vertical;
           overflow: hidden;
         }
-        .nd-project-desc {
-          margin: 0 0 14px 0;
-          font-size: 13.5px;
-          line-height: 1.55;
-          color: rgba(255, 255, 255, 0.72);
-          display: -webkit-box;
-          -webkit-line-clamp: 2;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
+        .nd-work-metric-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          align-self: flex-start;
+          background: rgba(46, 41, 255, 0.22);
+          border: 1px solid rgba(125, 145, 255, 0.38);
+          padding: 6px 12px;
+          border-radius: 10px;
+          margin-bottom: 16px;
+          font-size: 12.5px;
+          font-weight: 700;
+          color: #FFFFFF;
         }
-        .nd-project-stack {
+        .nd-work-metric-pill span {
+          color: #FFB6DB;
+          font-weight: 800;
+        }
+        .nd-work-chips {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 7px;
+          margin-top: auto;
+          padding-bottom: 18px;
+        }
+        .nd-work-chip {
           font-size: 11.5px;
           font-weight: 600;
-          color: rgba(255, 255, 255, 0.5);
-          margin-top: auto;
-          padding-bottom: 14px;
+          color: rgba(232, 238, 255, 0.88);
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          padding: 4px 10px;
+          border-radius: 9999px;
         }
-        .nd-project-actions {
+        .nd-work-actions {
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 12px;
-          padding-top: 14px;
-          border-top: 1px solid rgba(255, 255, 255, 0.08);
+          padding-top: 16px;
+          border-top: 1px solid rgba(255, 255, 255, 0.12);
         }
-        .nd-project-link {
+        .nd-work-link {
+          font-size: 13.5px;
+          font-weight: 700;
+          color: #FFFFFF;
+          background: linear-gradient(135deg, #2E29FF 0%, #4F46E5 100%);
+          padding: 9px 18px;
+          border-radius: 9999px;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .nd-work-link:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 8px 20px rgba(46, 41, 255, 0.45);
+        }
+        .nd-work-live {
           font-size: 13px;
           font-weight: 700;
           color: #FFB6DB;
           text-decoration: none;
           display: inline-flex;
           align-items: center;
-          gap: 5px;
-          transition: color 0.2s ease, transform 0.2s ease;
-        }
-        .nd-project-link:hover {
-          color: #FFFFFF;
-          transform: translateX(2px);
-        }
-        .nd-project-live {
-          font-size: 12.5px;
-          font-weight: 600;
-          color: rgba(255, 255, 255, 0.65);
-          text-decoration: none;
-          display: inline-flex;
-          align-items: center;
           gap: 4px;
           transition: color 0.2s ease;
         }
-        .nd-project-live:hover {
+        .nd-work-live:hover {
           color: #FFFFFF;
         }
-        .nd-projects-footer {
-          margin-top: 32px;
+        .nd-work-footer {
+          margin-top: 38px;
           display: flex;
           align-items: center;
           justify-content: flex-start;
         }
-        .nd-projects-all-btn {
+        .nd-work-all-btn {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          padding: 13px 26px;
-          background: linear-gradient(135deg, #2E29FF 0%, #1D18E0 100%);
-          color: #FFFFFF;
+          padding: 15px 32px;
+          background: #FFFFFF;
+          color: #0A0A2E;
           border-radius: 9999px;
-          font-size: 14px;
-          font-weight: 700;
+          font-size: 14.5px;
+          font-weight: 800;
           text-decoration: none;
-          box-shadow: 0 10px 26px rgba(46, 41, 255, 0.34);
-          transition: transform 0.24s ease, box-shadow 0.24s ease;
+          box-shadow: 0 12px 30px rgba(4, 8, 30, 0.35);
+          transition: transform 0.24s ease, background 0.24s ease, color 0.24s ease;
         }
-        .nd-projects-all-btn:hover {
+        .nd-work-all-btn:hover {
+          background: #2E29FF;
+          color: #FFFFFF;
           transform: translateY(-2px);
-          box-shadow: 0 14px 34px rgba(46, 41, 255, 0.45);
+        }
+        @media (max-width: 1180px) {
+          .nd-work-media { height: 240px; }
         }
         @media (max-width: 1024px) {
-          .nd-projects-inner { padding: 0 24px; }
-          .nd-projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-          .nd-project-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+          .nd-work-inner { padding: 0 22px; }
+          .nd-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+          .nd-work-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
         }
         @media (max-width: 640px) {
-          .nd-projects-showcase { padding: 56px 0 64px 0; }
-          .nd-projects-inner { padding: 0 16px; }
-          .nd-projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-          .nd-project-body { padding: 14px 12px; }
-          .nd-project-title { font-size: 14.5px; }
-          .nd-project-desc { font-size: 12px; }
-          .nd-project-stack { font-size: 10.5px; padding-bottom: 10px; }
-          .nd-project-actions { padding-top: 10px; }
-          .nd-project-link { font-size: 12px; }
-          .nd-project-live { font-size: 11.5px; }
+          .nd-work-showcase { padding: 60px 0 68px 0; }
+          .nd-work-inner { padding: 0 16px; }
+          .nd-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+          .nd-work-media { height: 145px; }
+          .nd-work-badge { font-size: 8.5px; padding: 4px 8px; }
+          .nd-work-index { font-size: 9.5px; padding: 3px 7px; }
+          .nd-work-body { padding: 14px 12px; }
+          .nd-work-cat { font-size: 9.5px; margin-bottom: 5px; }
+          .nd-work-title { font-size: 15px; margin-bottom: 6px; }
+          .nd-work-desc { font-size: 12px; margin-bottom: 10px; -webkit-line-clamp: 2; }
+          .nd-work-metric-pill { font-size: 10.5px; padding: 4px 8px; margin-bottom: 10px; }
+          .nd-work-chips { gap: 4px; padding-bottom: 10px; }
+          .nd-work-chip { font-size: 10px; padding: 3px 7px; }
+          .nd-work-actions { padding-top: 10px; gap: 6px; flex-wrap: wrap; }
+          .nd-work-link { font-size: 11.5px; padding: 7px 12px; }
+          .nd-work-live { font-size: 11.5px; }
         }
 
         /* ── FIVE PILLARS: ONE PRODUCT MINDSET (Redesigned Section Chrome, Cards Untouched) ── */
@@ -4672,53 +4748,66 @@ export default function Home() {
           </section>
         */}
 
-        {/* ── 2.5 SELECTED WORK — 3 PARALLEL LATEST PROJECTS ── */}
-        <section className="nd-projects-showcase" id="selected-work">
-          <div className="nd-projects-inner">
-            <div className="nd-projects-topbar">
-              <span className="nd-projects-topbar-label">Selected Work</span>
-              <Link to="/case-studies" className="nd-projects-topbar-link">
+        {/* ── 2.5 SELECTED WORK — WIDE 3-COLUMN SHOWCASE + MOVING GLOWING BLUE BLUR ── */}
+        <section className="nd-work-showcase" id="selected-work">
+          <div className="nd-work-glow-a" aria-hidden="true" />
+          <div className="nd-work-glow-b" aria-hidden="true" />
+          <div className="nd-work-inner">
+            <div className="nd-work-topbar">
+              <span className="nd-work-topbar-label">Selected Work</span>
+              <Link to="/case-studies" className="nd-work-topbar-link">
                 Explore All Projects →
               </Link>
             </div>
 
-            <div className="nd-projects-head-row">
+            <div className="nd-work-head-row">
               <div>
-                <span className="nd-projects-eyebrow">Latest Shipped Releases</span>
-                <h2 className="nd-projects-h2">
+                <span className="nd-work-eyebrow">Latest Shipped Releases</span>
+                <h2 className="nd-work-h2">
                   Ideas explored. <span>Products shipped.</span>
                 </h2>
               </div>
-              <p className="nd-projects-sub">
+              <p className="nd-work-sub">
                 A live showcase of our newest production software, e-commerce engines, and AI platforms engineered in Kolkata.
               </p>
             </div>
 
-            <div className="nd-projects-grid">
-              {caseStudies.slice(0, 3).map((project) => {
+            <div className="nd-work-grid">
+              {caseStudies.slice(0, 3).map((project, idx) => {
                 const detailRoute = project.internalRoute || `/case-studies/${project.slug}`;
                 const shortTitle = project.title.split(' — ')[0];
                 const externalLive = project.liveUrl && project.liveUrl.startsWith('http') && !project.liveUrl.includes('novadesk.site');
+                const leadMetric = project.metricsList?.[0];
                 return (
-                  <article key={project.id} className="nd-project-card">
-                    <Link to={detailRoute} className="nd-project-media" aria-label={shortTitle}>
+                  <div key={project.id} className="nd-work-card">
+                    <Link to={detailRoute} className="nd-work-media" aria-label={shortTitle}>
                       <img
                         src={project.image}
                         alt={shortTitle}
                         loading="lazy"
                         decoding="async"
                       />
-                      <span className="nd-project-badge">{project.categoryLabel || 'Project'}</span>
-                    </Link>
-                    <div className="nd-project-body">
-                      <span className="nd-project-cat">{project.industry || project.categoryLabel}</span>
-                      <h3 className="nd-project-title">{shortTitle}</h3>
-                      <p className="nd-project-desc">{project.desc}</p>
-                      <div className="nd-project-stack">
-                        {(project.techStack || []).slice(0, 3).join(' · ')}
+                      <div className="nd-work-media-top">
+                        <span className="nd-work-badge">{project.categoryLabel || 'Project'}</span>
+                        <span className="nd-work-index">{String(idx + 1).padStart(2, '0')}</span>
                       </div>
-                      <div className="nd-project-actions">
-                        <Link to={detailRoute} className="nd-project-link">
+                    </Link>
+                    <div className="nd-work-body">
+                      <span className="nd-work-cat">{project.industry || project.categoryLabel}</span>
+                      <h3 className="nd-work-title">{shortTitle}</h3>
+                      <p className="nd-work-desc">{project.desc}</p>
+                      {leadMetric && (
+                        <div className="nd-work-metric-pill">
+                          <span>{leadMetric.val}</span> {leadMetric.label}
+                        </div>
+                      )}
+                      <div className="nd-work-chips">
+                        {(project.techStack || []).slice(0, 3).map((tech) => (
+                          <span key={tech} className="nd-work-chip">{tech}</span>
+                        ))}
+                      </div>
+                      <div className="nd-work-actions">
+                        <Link to={detailRoute} className="nd-work-link">
                           View Project →
                         </Link>
                         {externalLive ? (
@@ -4726,24 +4815,24 @@ export default function Home() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="nd-project-live"
+                            className="nd-work-live"
                           >
                             Live ↗
                           </a>
                         ) : (
-                          <Link to={detailRoute} className="nd-project-live">
+                          <Link to={detailRoute} className="nd-work-live">
                             Explore ↗
                           </Link>
                         )}
                       </div>
                     </div>
-                  </article>
+                  </div>
                 );
               })}
             </div>
 
-            <div className="nd-projects-footer">
-              <Link to="/case-studies" className="nd-projects-all-btn">
+            <div className="nd-work-footer">
+              <Link to="/case-studies" className="nd-work-all-btn">
                 Explore all projects →
               </Link>
             </div>
