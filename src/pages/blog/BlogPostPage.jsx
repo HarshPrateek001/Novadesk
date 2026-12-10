@@ -35,7 +35,6 @@ import { BlogHero, BlogAuthorSplitCard } from '../../components/blog/BlogHero.js
 import { BlogContent } from '../../components/blog/BlogContent.jsx';
 import { ShareButtons } from '../../components/blog/ShareButtons.jsx';
 import { RelatedPosts } from '../../components/blog/RelatedPosts.jsx';
-import { NewsletterSection } from '../../components/blog/NewsletterSection.jsx';
 import { BlogPostSkeleton } from '../../components/blog/BlogSkeleton.jsx';
 import BlogNotFound from './BlogNotFound.jsx';
 
@@ -234,13 +233,6 @@ export default function BlogPostPage() {
           ].slice(0, 3)}
           title="More Blogs"
         />
-
-        {/* ─── 5. Newsletter Capture ─── */}
-        <section className="nd-exp-newsletter-wrap">
-          <div className="nd-exp-container">
-            <NewsletterSection />
-          </div>
-        </section>
       </div>
     </>
   );
