@@ -427,12 +427,12 @@ export default function AboutUs() {
           padding-bottom: 18px;
           border-bottom: 1px solid #E5EAF8;
         }
-        .au2-practice-avatar {
-          width: 58px;
-          height: 58px;
-          border-radius: 14px;
-          object-fit: cover;
-          border: 1px solid #DCE3F5;
+        .au2-practice-badge {
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: #64748B;
         }
         .au2-practice-list {
           margin: 24px 0 0;
@@ -893,12 +893,7 @@ export default function AboutUs() {
             <div className="au2-practice-card">
               <div className="au2-practice-head">
                 <span className="au2-overline">STUDIO PRACTICE</span>
-                <img
-                  src="/novadesk_founders_duo_feathered.webp"
-                  alt="NovaDesk Studio Founders"
-                  className="au2-practice-avatar"
-                  loading="lazy"
-                />
+                <span className="au2-practice-badge">DIRECT ACCESS</span>
               </div>
 
               <dl className="au2-practice-list">

@@ -112,8 +112,8 @@ test('Milestone 4 — Asset Optimization, Deletion & Integrity', async (t) => {
   await t.test('Active pages AboutUs and WebApplicationDevelopment use WebP assets', () => {
     const aboutUsContent = fs.readFileSync('src/pages/AboutUs.jsx', 'utf8');
     assert.ok(
-      aboutUsContent.includes('/novadesk_founders_duo_feathered.webp'),
-      'AboutUs.jsx should reference /novadesk_founders_duo_feathered.webp'
+      aboutUsContent.includes('/about_us_hero_3d_transparent.webp'),
+      'AboutUs.jsx should reference /about_us_hero_3d_transparent.webp'
     );
     assert.ok(
       !aboutUsContent.includes('/novadesk_founders_duo_feathered.png'),
