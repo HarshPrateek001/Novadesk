@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { submitLeadPayload } from '../services/novaAiService';
 import { trackEvent } from '../lib/analytics';
+
+const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL || '';
 
 export default function KolkataCtaBanner() {
   const [form, setForm] = useState({
@@ -49,16 +50,51 @@ export default function KolkataCtaBanner() {
     setStatus('submitting');
     setErrorMsg('');
 
+    const submissionTime = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+    const companyName = form.company.trim();
+    const phone = form.phone.trim();
+    const pageUrl = typeof window !== 'undefined' ? window.location.href : '';
+
     try {
-      await submitLeadPayload({
-        name,
-        company: form.company.trim(),
-        email,
-        phone: form.phone.trim(),
-        message,
-        source: 'Kolkata CTA Contact Form',
-        pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+      const emailRes = await fetch('/api/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          companyName,
+          company: companyName,
+          email,
+          phone,
+          projectType: 'Quick Contact Inquiry (Kolkata CTA)',
+          message,
+          submittedAt: submissionTime,
+          source: 'Kolkata CTA Contact Form',
+          pageUrl,
+        }),
       });
+
+      if (!emailRes.ok) {
+        throw new Error(`SMTP endpoint returned ${emailRes.status}`);
+      }
+
+      if (GOOGLE_SCRIPT_URL) {
+        const scriptPayload = new URLSearchParams();
+        scriptPayload.append('name', name);
+        scriptPayload.append('companyName', companyName);
+        scriptPayload.append('email', email);
+        scriptPayload.append('phone', phone);
+        scriptPayload.append('message', message);
+        scriptPayload.append('projectType', 'Quick Contact Inquiry (Kolkata CTA)');
+        scriptPayload.append('submittedAt', submissionTime);
+
+        fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: scriptPayload.toString(),
+        }).catch(() => {});
+      }
+
       trackEvent('generate_lead', { form_name: 'kolkata_cta_form' });
       setStatus('success');
       setForm({
