@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 let ytApiPromise = null;
 
@@ -33,20 +33,45 @@ export function getMutedYoutubeEmbedUrl(youtubeId) {
 
 /**
  * Renders a strictly muted, autoplaying YouTube embed that loops seamlessly via the
- * YouTube IFrame Player API (avoiding `playlist=` which can trigger Video Unavailable,
- * and preventing the "More videos" end-screen from appearing).
+ * YouTube IFrame Player API, deferred via IntersectionObserver until near viewport
+ * so initial page load & Total Blocking Time stay fast.
  */
 export default function MutedYoutubeEmbed({
   youtubeId,
   title,
+  posterImage,
   loading = 'lazy',
   className,
   style,
 }) {
+  const hostRef = useRef(null);
   const iframeRef = useRef(null);
   const playerRef = useRef(null);
+  const [inView, setInView] = useState(loading === 'eager');
 
   useEffect(() => {
+    if (inView) return undefined;
+    const node = hostRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return undefined;
+    }
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: '300px 0px' }
+    );
+    obs.observe(node);
+    return () => obs.disconnect();
+  }, [inView]);
+
+  useEffect(() => {
+    if (!inView) return undefined;
     let active = true;
 
     loadYoutubeIframeApi().then((YT) => {
@@ -83,7 +108,28 @@ export default function MutedYoutubeEmbed({
       }
       playerRef.current = null;
     };
-  }, [youtubeId]);
+  }, [youtubeId, inView]);
+
+  if (!inView) {
+    return (
+      <div
+        ref={hostRef}
+        className={className}
+        style={{ width: '100%', height: '100%', background: '#070B22', ...style }}
+        aria-label={title}
+      >
+        {posterImage ? (
+          <img
+            src={posterImage}
+            alt={title}
+            loading="lazy"
+            decoding="async"
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+          />
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <iframe

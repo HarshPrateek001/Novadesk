@@ -1082,6 +1082,7 @@ export default function CaseStudyDetail() {
                   {rel.youtubeId ? (
                     <MutedYoutubeEmbed
                       youtubeId={rel.youtubeId}
+                      posterImage={rel.image}
                       title={`${rel.title} promo video`}
                       loading="lazy"
                       style={{

@@ -102,6 +102,7 @@ function WorkMediaSlider({ youtubeId, video, images, fallbackImage, alt }) {
     return (
       <MutedYoutubeEmbed
         youtubeId={youtubeId}
+        posterImage={fallbackImage}
         title={`${alt} promo video`}
         loading="lazy"
       />
@@ -370,6 +371,58 @@ const RESOURCE_CATALOG_DEFAULTS = [
 const RESOURCE_META_MAP = new Map(RESOURCE_CATALOG_DEFAULTS.map((item) => [item.slug, item]));
 
 // ─── MAIN HOME ────────────────────────────────────────────────────────────
+function DeferredHeroShowcase() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let timer = null;
+    const enable = () => {
+      setReady(true);
+      cleanup();
+    };
+    const cleanup = () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener('pointerdown', enable);
+      window.removeEventListener('scroll', enable);
+      window.removeEventListener('keydown', enable);
+    };
+
+    window.addEventListener('pointerdown', enable, { passive: true, once: true });
+    window.addEventListener('scroll', enable, { passive: true, once: true });
+    window.addEventListener('keydown', enable, { passive: true, once: true });
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => {
+        timer = setTimeout(enable, 900);
+      }, { timeout: 1400 });
+    } else {
+      timer = setTimeout(enable, 1100);
+    }
+
+    return cleanup;
+  }, []);
+
+  if (!ready) {
+    return (
+      <div className="nd-hero-bento-stage" aria-hidden="true">
+        <div className="nd-hero-3d-wrap" />
+      </div>
+    );
+  }
+
+  return (
+    <React.Suspense
+      fallback={
+        <div className="nd-hero-bento-stage" aria-hidden="true">
+          <div className="nd-hero-3d-wrap" />
+        </div>
+      }
+    >
+      <HeroBentoShowcase />
+    </React.Suspense>
+  );
+}
+
 export default function Home() {
   const [activeTab, setActiveTab] = useState('ai');
   const [activeFaq, setActiveFaq] = useState(null);
@@ -2624,6 +2677,15 @@ export default function Home() {
           display: inline-block !important;
         }
 
+        .nd-work-showcase,
+        .nd-pillars-section,
+        .nd-process-section,
+        .nd-industries-section,
+        .nd-why-section,
+        .nd-faq-section {
+          content-visibility: auto;
+          contain-intrinsic-size: 1px 680px;
+        }
         /* ── SELECTED WORK (Wide 3-Column Showcase + Moving Glowing Blue Blur) ── */
         @keyframes ndWorkGlowA {
           0%, 100% { transform: translate3d(-8%, -6%, 0) scale(1); }
@@ -4650,15 +4712,7 @@ export default function Home() {
               </div>
             </div>
 
-            <React.Suspense
-              fallback={
-                <div className="nd-hero-bento-stage" aria-hidden="true">
-                  <div className="nd-hero-3d-wrap" />
-                </div>
-              }
-            >
-              <HeroBentoShowcase />
-            </React.Suspense>
+            <DeferredHeroShowcase />
           </div>
         </section>
 

@@ -45,13 +45,7 @@
       document.head.appendChild(ga);
       gtag("config", "G-2NLQ6QRW4C");
 
-      // Text.com / LiveChat Widget - initialize on interaction or idle
-      if (window.LiveChatWidget && typeof window.LiveChatWidget.init === 'function') {
-        window.LiveChatWidget.init();
-        try {
-          window.LiveChatWidget.call('hide_greeting');
-        } catch (e) { }
-      }
+      // Text.com / LiveChat Widget temporarily disabled (license expired; threw uncaught error & added TBT)
     }
 
     var userEvents = ['scroll', 'pointerdown', 'touchstart', 'keydown'];
@@ -66,9 +60,9 @@
     });
 
     if ('requestIdleCallback' in window) {
-      requestIdleCallback(initThirdPartyTracking, { timeout: 4000 });
+      requestIdleCallback(initThirdPartyTracking, { timeout: 6000 });
     } else {
-      setTimeout(initThirdPartyTracking, 4000);
+      setTimeout(initThirdPartyTracking, 6000);
     }
   </script>
 
@@ -120,7 +114,7 @@
   <!-- <link rel="preload" as="image" href="/novadesk_team_5_members_hero.webp" fetchpriority="high" type="image/webp"> -->
 
   <!-- Deferred Non-Critical Stylesheets -->
-  <link rel="stylesheet" href="/css/fintech-style.css" media="print" onload="this.media='all'">
+  <!-- <link rel="stylesheet" href="/css/fintech-style.css" media="print" onload="this.media='all'"> -->
   <link rel="preload" as="style" href="/css/style.css">
   <link rel="stylesheet" href="/css/style.css" media="print" onload="this.media='all'">
   <noscript>
@@ -248,10 +242,9 @@
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 
-  <!-- Start of Text (www.text.com) code - Deferred to Zero-Blocking User Interaction/Idle Queue -->
+  <!-- Expired LiveChat widget commented out to eliminate main-thread blocking & License expired console error
   <script>
     ; (function (n, t, c) { function i(n) { return e._h ? e._h.apply(null, n) : e._q.push(n) } var e = { _q: [], _h: null, _v: "2.0", on: function () { i(["on", c.call(arguments)]) }, once: function () { i(["once", c.call(arguments)]) }, off: function () { i(["off", c.call(arguments)]) }, get: function () { if (!e._h) throw new Error("[LiveChatWidget] You can't use getters before load."); return i(["get", c.call(arguments)]) }, call: function () { i(["call", c.call(arguments)]) }, init: function () { var n = t.createElement("script"); n.async = !0, n.type = "text/javascript", n.src = "https://cdn.livechatinc.com/tracking.js", t.head.appendChild(n) } }; !n.__lc.asyncInit && e.init(), n.LiveChatWidget = n.LiveChatWidget || e; if (window._trackingInitialized && e.init) { e.init(); } }(window, document, [].slice))
-    // Automatically hide mobile greeting sneak peek banner so it never covers screen content
     if (window.LiveChatWidget) {
       window.LiveChatWidget.on('ready', function () {
         try { window.LiveChatWidget.call('hide_greeting'); } catch (e) { }
@@ -261,6 +254,7 @@
       });
     }
   </script>
+  -->
   <noscript><a href="https://www.text.com/chat-with-ai-agent/ac04db08-da41-489c-bc33-90a7111dc2c2/" rel="nofollow">Chat
       with AI Agent</a>, powered by <a href="https://www.text.com/" rel="noopener nofollow"
       target="_blank">Text</a></noscript>

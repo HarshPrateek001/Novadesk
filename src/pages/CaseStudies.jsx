@@ -57,6 +57,7 @@ function WorkCardMedia({ youtubeId, video, images, fallbackImage, alt }) {
     return (
       <MutedYoutubeEmbed
         youtubeId={youtubeId}
+        posterImage={fallbackImage}
         title={`${alt} promo video`}
         loading="lazy"
         className="cs-craft-iframe"
