@@ -2693,6 +2693,7 @@ export default function Home() {
           -webkit-backdrop-filter: blur(14px);
           border: 1px solid rgba(255, 255, 255, 0.12);
           border-radius: 8px;
+          padding: 0 !important;
           overflow: hidden;
           display: flex;
           flex-direction: column;
@@ -2750,15 +2751,19 @@ export default function Home() {
           flex: 0 0 100%;
           width: 100%;
           height: 100%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          padding: 0 !important;
+          margin: 0 !important;
+          overflow: hidden;
           background: #0B1235;
         }
         .nd-work-slider-slide img {
           width: 100% !important;
           height: 100% !important;
-          object-fit: contain !important;
+          object-fit: cover !important;
+          object-position: center 22% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          border-radius: 0 !important;
           display: block !important;
           transform: none !important;
         }
