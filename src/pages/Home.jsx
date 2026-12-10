@@ -85,7 +85,7 @@ function FaqItem({ q, a, open, onToggle, id = 0 }) {
 */
 
 function getMutedYoutubeEmbedUrl(youtubeId) {
-  return `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&playsinline=1&controls=0&disablekb=1&rel=0&modestbranding=1&iv_load_policy=3`;
+  return `https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&playsinline=1&controls=0&rel=0`;
 }
 
 function WorkMediaSlider({ youtubeId, video, images, fallbackImage, alt }) {
@@ -107,7 +107,7 @@ function WorkMediaSlider({ youtubeId, video, images, fallbackImage, alt }) {
         src={getMutedYoutubeEmbedUrl(youtubeId)}
         title={`${alt} promo video`}
         loading="lazy"
-        allow="autoplay; encrypted-media; picture-in-picture"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerPolicy="strict-origin-when-cross-origin"
       />
     );
