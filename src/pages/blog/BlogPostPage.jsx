@@ -26,18 +26,15 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useBlogs } from '../../context/BlogContext.jsx';
 
 // Components
-import { BlogHero } from '../../components/blog/BlogHero.jsx';
+import { BlogHero, BlogAuthorSplitCard } from '../../components/blog/BlogHero.jsx';
 import { BlogContent } from '../../components/blog/BlogContent.jsx';
-import { TableOfContents } from '../../components/blog/TableOfContents.jsx';
-import { AuthorCard } from '../../components/blog/AuthorCard.jsx';
 import { ShareButtons } from '../../components/blog/ShareButtons.jsx';
 import { RelatedPosts } from '../../components/blog/RelatedPosts.jsx';
-import { LatestBlogs } from '../../components/blog/LatestBlogs.jsx';
 import { NewsletterSection } from '../../components/blog/NewsletterSection.jsx';
 import { BlogPostSkeleton } from '../../components/blog/BlogSkeleton.jsx';
 import BlogNotFound from './BlogNotFound.jsx';
@@ -167,46 +164,83 @@ export default function BlogPostPage() {
         </script>
       </Helmet>
 
-      <div className="blog-post-page">
-        {/* ─── Hero ─── */}
+      <div className="blog-post-page nd-exp-page">
+        {/* ─── 1. Dark Editorial Hero (Cover + Author Split) ─── */}
         <BlogHero blog={blog} />
 
-        {/* ─── Main Layout: Content + Sidebar ─── */}
-        <div className="blog-post-layout">
-          {/* ─── Main Content Column ─── */}
-          <main>
-            {/* Share Buttons — top */}
-            <ShareButtons blog={blog} />
+        {/* ─── 2. Single-Column Editorial Body ─── */}
+        <main className="nd-exp-main">
+          <div className="nd-exp-container nd-exp-body-wrap">
+            {(blog.excerpt || blog.description) && (
+              <>
+                <p className="nd-exp-lead">{blog.excerpt || blog.description}</p>
+                <div className="nd-exp-main-divider" aria-hidden="true" />
+              </>
+            )}
 
-            {/* Article Content */}
             <BlogContent blocks={blog.content} />
 
-            {/* Share Buttons — bottom */}
-            <ShareButtons blog={blog} />
+            {/* Mobile Author Bio (relocated below article on mobile) */}
+            <div className="nd-exp-hero-author-mobile">
+              <BlogAuthorSplitCard
+                author={blog.author}
+                publishDate={blog.publishDate}
+                readTime={blog.readTime}
+              />
+            </div>
 
-            {/* Author Bio */}
-            <AuthorCard author={blog.author} />
+            <div className="nd-exp-share-wrap">
+              <ShareButtons blog={blog} />
+            </div>
+          </div>
+        </main>
 
-            {/* Related Posts */}
-            <RelatedPosts posts={relatedPosts} />
-
-            {/* Newsletter */}
-            <NewsletterSection />
-          </main>
-
-          {/* ─── Sidebar ─── */}
-          <aside>
-            {/* Table of Contents */}
-            <TableOfContents blocks={blog.content} />
-
-            {/* Latest Posts */}
-            {latestPosts.length > 0 && (
-              <div style={{ marginTop: '24px' }}>
-                <LatestBlogs blogs={latestPosts} title="Latest Articles" />
+        {/* ─── 3. Categories & Topic Tags Pill Section ─── */}
+        {(blog.category || (blog.tags && blog.tags.length > 0)) && (
+          <section className="nd-exp-categories" aria-label="Categories and topics">
+            <div className="nd-exp-container">
+              <h2 className="nd-exp-cat-heading">Categories &amp; Topics</h2>
+              <div className="nd-exp-cat-pills">
+                {blog.category && (
+                  <Link
+                    to={`/blog?category=${encodeURIComponent(blog.category)}`}
+                    className="nd-exp-cat-pill nd-exp-cat-pill--primary"
+                  >
+                    {blog.category}
+                  </Link>
+                )}
+                {(blog.tags || []).map((tag) => (
+                  <Link
+                    key={tag}
+                    to={`/blog?tag=${encodeURIComponent(tag)}`}
+                    className="nd-exp-cat-pill"
+                  >
+                    {tag}
+                  </Link>
+                ))}
+                <Link to="/blog" className="nd-exp-cat-pill nd-exp-cat-pill--more">
+                  View more →
+                </Link>
               </div>
-            )}
-          </aside>
-        </div>
+            </div>
+          </section>
+        )}
+
+        {/* ─── 4. More Blogs Grid ─── */}
+        <RelatedPosts
+          posts={[
+            ...relatedPosts,
+            ...latestPosts.filter((lp) => !relatedPosts.some((rp) => rp.slug === lp.slug)),
+          ].slice(0, 3)}
+          title="More Blogs"
+        />
+
+        {/* ─── 5. Newsletter Capture ─── */}
+        <section className="nd-exp-newsletter-wrap">
+          <div className="nd-exp-container">
+            <NewsletterSection />
+          </div>
+        </section>
       </div>
     </>
   );

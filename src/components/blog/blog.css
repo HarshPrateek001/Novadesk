@@ -1669,3 +1669,640 @@
 }
 
 /* ═══════════════════════════════════════════════
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   EXPERION-INSPIRED DARK ROYAL-BLUE BLOG POST TEMPLATE (.nd-exp-*)
+   Applies to all single blog posts (/blog/:slug) via BlogPostPage.jsx
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.nd-exp-page {
+  background: #05091d;
+  color: #f8faff;
+  font-family: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.nd-exp-container {
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 48px;
+  box-sizing: border-box;
+}
+
+/* ─── 1. Hero Section ─── */
+.nd-exp-hero {
+  position: relative;
+  padding: 132px 0 72px;
+  background: linear-gradient(155deg, #04081a 0%, #09154a 52%, #131c74 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.nd-exp-glow {
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(46, 41, 255, 0.36) 0%, rgba(123, 120, 255, 0.12) 45%, transparent 70%);
+  filter: blur(48px);
+  pointer-events: none;
+}
+
+.nd-exp-back {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(226, 232, 255, 0.8);
+  text-decoration: none;
+  margin-bottom: 24px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nd-exp-back:hover {
+  color: #ffffff;
+  transform: translateX(-3px);
+}
+
+.nd-exp-title {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 42px;
+  max-width: 1120px;
+  font-size: clamp(32px, 4.3vw, 58px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.nd-exp-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.nd-exp-cover-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #070d2b;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(2, 6, 28, 0.55);
+}
+
+.nd-exp-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nd-exp-cover-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0b164e 0%, #2e29ff 100%);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.nd-exp-cover-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 3;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  background: rgba(8, 13, 44, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Author Panel (Desktop Right Hero / Mobile Below Article) */
+.nd-exp-author-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nd-exp-author-bio {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.7;
+  font-weight: 400;
+  color: rgba(235, 240, 255, 0.86);
+}
+
+.nd-exp-author-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.nd-exp-author-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nd-exp-author-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #2e29ff 0%, #7b78ff 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.nd-exp-author-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.nd-exp-author-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nd-exp-author-name {
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.nd-exp-author-role {
+  font-size: 14px;
+  color: rgba(207, 218, 255, 0.78);
+}
+
+.nd-exp-author-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #9bb0ff;
+  margin-top: 2px;
+}
+
+.nd-exp-author-link {
+  margin-top: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  width: fit-content;
+  transition: color 0.2s ease;
+}
+
+.nd-exp-author-link:hover {
+  color: #9bb0ff;
+}
+
+.nd-exp-hero-author-mobile {
+  display: none;
+}
+
+/* ─── 2. Single-Column Main Editorial Body ─── */
+.nd-exp-main {
+  background: linear-gradient(180deg, #09154a 0%, #071038 55%, #050a24 100%);
+  padding: 56px 0 68px;
+}
+
+.nd-exp-body-wrap {
+  max-width: 1120px;
+}
+
+.nd-exp-lead {
+  margin: 0;
+  font-size: clamp(22px, 2.5vw, 35px);
+  line-height: 1.38;
+  font-weight: 400;
+  color: #f3f6ff;
+  letter-spacing: -0.015em;
+}
+
+.nd-exp-main-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  margin: 36px 0 40px;
+}
+
+.nd-exp-main .blog-content {
+  color: rgba(235, 240, 255, 0.88);
+  font-size: 19px;
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+.nd-exp-main .blog-content h2 {
+  font-size: clamp(26px, 2.7vw, 38px);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #ffffff;
+  margin: 44px 0 18px;
+  letter-spacing: -0.02em;
+}
+
+.nd-exp-main .blog-content h3 {
+  font-size: clamp(21px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #ffffff;
+  margin: 32px 0 14px;
+}
+
+.nd-exp-main .blog-content p {
+  color: rgba(235, 240, 255, 0.86);
+  font-size: 19px;
+  line-height: 1.75;
+  margin-bottom: 22px;
+}
+
+.nd-exp-main .blog-content a {
+  color: #93a8ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nd-exp-main .blog-content ul,
+.nd-exp-main .blog-content ol {
+  color: rgba(235, 240, 255, 0.86);
+  font-size: 18px;
+  line-height: 1.72;
+  margin: 18px 0 26px;
+  padding-left: 26px;
+}
+
+.nd-exp-main .blog-content li {
+  margin-bottom: 10px;
+}
+
+.nd-exp-main .blog-content strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.nd-exp-main .blog-content blockquote {
+  margin: 30px 0;
+  padding: 22px 26px;
+  background: rgba(46, 41, 255, 0.14);
+  border-left: 4px solid #7b78ff;
+  border-radius: 0 12px 12px 0;
+  color: #f4f7ff;
+}
+
+.nd-exp-main .blog-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 28px 0;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nd-exp-main .blog-content th,
+.nd-exp-main .blog-content td {
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(238, 242, 255, 0.9);
+  font-size: 16px;
+  text-align: left;
+}
+
+.nd-exp-main .blog-content th {
+  background: rgba(46, 41, 255, 0.25);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.nd-exp-main .blog-callout {
+  background: rgba(46, 41, 255, 0.14);
+  border: 1px solid rgba(141, 162, 255, 0.28);
+  border-radius: 12px;
+  padding: 22px 24px;
+  color: #f3f6ff;
+  margin: 28px 0;
+}
+
+.nd-exp-main .blog-callout * {
+  color: inherit;
+}
+
+.nd-exp-main .blog-content img {
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  max-width: 100%;
+  height: auto;
+}
+
+.nd-exp-share-wrap {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.nd-exp-share-wrap .share-buttons {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.nd-exp-share-wrap .share-buttons__label {
+  color: rgba(226, 232, 255, 0.85);
+}
+
+.nd-exp-share-wrap .share-btn--copy {
+  color: #e4ebff;
+  background: rgba(123, 120, 255, 0.22);
+  border-color: rgba(141, 162, 255, 0.45);
+}
+
+.nd-exp-share-wrap .share-btn--copy:hover {
+  background: #2e29ff;
+  color: #ffffff;
+  border-color: #7b78ff;
+}
+
+/* ─── 3. Categories & Tags Pill Cloud ─── */
+.nd-exp-categories {
+  background: rgba(4, 57, 139, 0.26);
+  padding: 64px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nd-exp-cat-heading {
+  margin: 0 0 24px;
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.nd-exp-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nd-exp-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 22px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f1f5ff;
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.nd-exp-cat-pill:hover {
+  background: #2e29ff;
+  border-color: #7b78ff;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.nd-exp-cat-pill--primary {
+  background: rgba(46, 41, 255, 0.35);
+  border-color: rgba(141, 162, 255, 0.45);
+  font-weight: 600;
+}
+
+.nd-exp-cat-pill--more {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.32);
+  font-weight: 600;
+}
+
+/* ─── 4. More Blogs Full-Bleed Card Grid ─── */
+.nd-exp-related {
+  background: #050a22;
+  padding: 76px 0;
+}
+
+.nd-exp-related-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.nd-exp-related-title {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.nd-exp-related-all {
+  font-size: 15px;
+  font-weight: 600;
+  color: #93a8ff;
+  text-decoration: none;
+}
+
+.nd-exp-related-all:hover {
+  color: #ffffff;
+}
+
+.nd-exp-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.nd-exp-related-card {
+  position: relative;
+  display: block;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0a1442;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.nd-exp-related-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nd-exp-related-card:hover .nd-exp-related-img {
+  transform: scale(1.05);
+}
+
+.nd-exp-related-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 10, 38, 0.86) 0%,
+    rgba(6, 14, 52, 0.42) 52%,
+    rgba(4, 10, 38, 0.92) 100%
+  );
+}
+
+.nd-exp-related-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.nd-exp-related-card-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #ffffff;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nd-exp-related-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nd-exp-related-pill {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.nd-exp-related-arrow {
+  font-size: 18px;
+  color: #ffffff;
+  transition: transform 0.2s ease;
+}
+
+.nd-exp-related-card:hover .nd-exp-related-arrow {
+  transform: translateX(4px);
+}
+
+/* ─── 5. Newsletter Section ─── */
+.nd-exp-newsletter-wrap {
+  background: #04081a;
+  padding: 0 0 64px;
+}
+
+/* ─── Responsive (Tablet & Mobile <= 960px / 640px) ─── */
+@media (max-width: 960px) {
+  .nd-exp-container {
+    padding: 0 24px;
+  }
+  .nd-exp-hero {
+    padding: 112px 0 42px;
+  }
+  .nd-exp-title {
+    margin-bottom: 26px;
+  }
+  .nd-exp-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .nd-exp-hero-author-desktop {
+    display: none;
+  }
+  .nd-exp-hero-author-mobile {
+    display: block;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .nd-exp-related-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .nd-exp-related-card {
+    height: 290px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nd-exp-container {
+    padding: 0 18px;
+  }
+  .nd-exp-hero {
+    padding: 100px 0 32px;
+  }
+  .nd-exp-main {
+    padding: 36px 0 48px;
+  }
+  .nd-exp-main .blog-content,
+  .nd-exp-main .blog-content p,
+  .nd-exp-main .blog-content ul,
+  .nd-exp-main .blog-content ol {
+    font-size: 17px;
+    line-height: 1.68;
+  }
+  .nd-exp-author-avatar {
+    width: 72px;
+    height: 72px;
+  }
+  .nd-exp-categories {
+    padding: 44px 0;
+  }
+  .nd-exp-cat-pill {
+    padding: 9px 16px;
+    font-size: 13.5px;
+  }
+  .nd-exp-related {
+    padding: 52px 0;
+  }
+}
