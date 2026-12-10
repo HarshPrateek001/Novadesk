@@ -27,8 +27,12 @@ const industryData = {
     faqs: [
       { q: 'How do you guarantee HIPAA compliance?', a: 'We employ end-to-end AES-256 encryption in transit and at rest, role-based access control (RBAC), immutable audit logging, and sign Business Associate Agreements (BAAs) with certified cloud hosts.' },
       { q: 'Can you integrate with existing hospital EHR systems?', a: 'Yes. We specialize in FHIR and HL7 v2/v3 integrations to seamlessly connect with Epic, Cerner, Allscripts, and custom legacy hospital databases.' },
-      { q: 'What is the typical timeline for an MVP healthtech app?', a: 'A complete, compliant MVP (telehealth consultation or patient scheduling app) typically launches in 8 to 12 weeks with full milestone deliverables.' }
-    ]
+      { q: 'What is the typical timeline for an MVP healthtech app?', a: 'A complete, compliant MVP (telehealth consultation or patient scheduling app) typically launches in 8 to 12 weeks with full milestone deliverables.' },
+      { q: 'Can you build AI triage assistants or clinical decision-support tools?', a: 'Yes. We engineer guardrailed clinical AI workflows for symptom intake, automated SOAP note drafting, radiology/lab report summarization, and smart appointment routing with human-in-the-loop review.' },
+      { q: 'Do your telemedicine apps support HD video, e-prescriptions, and lab orders?', a: 'Yes. Our telehealth platforms include encrypted WebRTC video rooms, digital e-prescription PDF/API generation, automated lab order workflows, and instant UPI/card copay collection.' },
+      { q: 'Who owns the source code and patient database hosting?', a: 'You retain 100% source-code ownership from day one. Everything is deployed on your own AWS, GCP, or Azure healthcare-compliant cloud accounts with full data residency control.' }
+    ],
+    ticker: ['HIPAA COMPLIANT', 'HL7 FHIR', 'TELEMEDICINE', 'AI TRIAGE', 'EHR SYNC', 'PATIENT PORTALS']
   },
   'logistics': {
     name: 'Logistics',
@@ -284,7 +288,7 @@ const industryData = {
 
 const INDUSTRY_VISUALS = {
   healthcare: {
-    hero: '/insights/healthcare-ai.webp',
+    hero: '/images/industries/healthcare-hero.webp',
     showcase: '/why_us_dashboard.webp',
     tiles: [
       '/insights/healthcare-ai.webp',
@@ -456,7 +460,7 @@ export default function IndustryPage() {
           padding: 142px 0 88px;
           color: #FFFFFF;
           overflow: hidden;
-          background: #060918;
+          background: #050817;
           display: flex;
           align-items: center;
         }
@@ -466,9 +470,9 @@ export default function IndustryPage() {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: center center;
-          opacity: 0.56;
-          animation: ind2HeroKenBurns 22s ease-in-out infinite;
+          object-position: right center;
+          opacity: 0.92;
+          animation: ind2HeroKenBurns 24s ease-in-out infinite;
           will-change: transform;
           pointer-events: none;
         }
@@ -476,12 +480,26 @@ export default function IndustryPage() {
           position: absolute;
           inset: 0;
           background: linear-gradient(
-            95deg,
-            rgba(5, 8, 26, 0.96) 0%,
-            rgba(11, 21, 78, 0.88) 42%,
-            rgba(46, 41, 255, 0.52) 76%,
-            rgba(46, 41, 255, 0.22) 100%
+            90deg,
+            rgba(5, 8, 25, 0.99) 0%,
+            rgba(6, 10, 34, 0.96) 36%,
+            rgba(7, 13, 46, 0.78) 52%,
+            rgba(8, 16, 56, 0.22) 72%,
+            rgba(8, 16, 56, 0.04) 100%
           );
+          pointer-events: none;
+          z-index: 1;
+        }
+        .ind2-hero::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(rgba(147, 168, 255, 0.045) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(147, 168, 255, 0.045) 1px, transparent 1px);
+          background-size: 48px 48px;
+          mask-image: linear-gradient(90deg, black 0%, black 42%, transparent 70%);
+          -webkit-mask-image: linear-gradient(90deg, black 0%, black 42%, transparent 70%);
           pointer-events: none;
           z-index: 1;
         }
@@ -533,17 +551,17 @@ export default function IndustryPage() {
           gap: 10px;
           padding: 14px 28px;
           border-radius: 9999px;
-          background: #FFFFFF;
-          color: #131196;
+          background: #2E29FF;
+          color: #FFFFFF;
           font-size: 15px;
           font-weight: 700;
           text-decoration: none;
-          box-shadow: 0 14px 30px rgba(4, 8, 28, 0.35);
+          box-shadow: 0 14px 30px rgba(46, 41, 255, 0.42);
           transition: transform 0.22s ease, background 0.22s ease;
         }
         .ind2-btn-primary:hover {
           transform: translateY(-2px);
-          background: #EEF2FF;
+          background: #413DFF;
         }
         .ind2-btn-sec {
           display: inline-flex;
@@ -551,8 +569,8 @@ export default function IndustryPage() {
           gap: 10px;
           padding: 14px 26px;
           border-radius: 9999px;
-          background: rgba(255, 255, 255, 0.1);
-          border: 1px solid rgba(255, 255, 255, 0.32);
+          background: rgba(12, 18, 48, 0.72);
+          border: 1px solid rgba(255, 255, 255, 0.26);
           color: #FFFFFF;
           font-size: 15px;
           font-weight: 600;
@@ -562,7 +580,54 @@ export default function IndustryPage() {
         }
         .ind2-btn-sec:hover {
           transform: translateY(-2px);
-          background: rgba(255, 255, 255, 0.18);
+          background: rgba(255, 255, 255, 0.14);
+        }
+
+        /* ── HERO BOTTOM ROYAL-BLUE TICKER ── */
+        @keyframes ind2TickerScroll {
+          0% { transform: translate3d(0, 0, 0); }
+          100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .ind2-ticker-wrap {
+          background: #2E29FF;
+          border-top: 1px solid rgba(255, 255, 255, 0.16);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+          padding: 14px 0;
+          overflow: hidden;
+          position: relative;
+        }
+        .ind2-ticker-track {
+          display: flex;
+          width: max-content;
+          animation: ind2TickerScroll 28s linear infinite;
+          will-change: transform;
+        }
+        .ind2-ticker-wrap:hover .ind2-ticker-track {
+          animation-play-state: paused;
+        }
+        .ind2-ticker-group {
+          display: flex;
+          align-items: center;
+          gap: 36px;
+          padding-right: 36px;
+          white-space: nowrap;
+        }
+        .ind2-ticker-item {
+          display: inline-flex;
+          align-items: center;
+          gap: 36px;
+          font-size: 13px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: #FFFFFF;
+        }
+        .ind2-ticker-dot {
+          width: 4px;
+          height: 4px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.85);
+          display: inline-block;
         }
 
         /* ── 2. CONCEPT 3: 5-TILE STAGGERED AFTERNOW PHOTO COLLAGE ── */
@@ -943,18 +1008,32 @@ export default function IndustryPage() {
             ? data.metrics.slice(0, 4)
             : [...data.metrics, { num: '100%', lbl: 'Source-Code Ownership' }];
 
+        const tickerItems =
+          Array.isArray(data.ticker) && data.ticker.length > 0
+            ? data.ticker
+            : [
+                `${data.name.toUpperCase()} PLATFORMS`,
+                'CLOUD ARCHITECTURE',
+                'AI AUTOMATION',
+                '100% CODE OWNERSHIP',
+                '99.99% UPTIME SLA',
+                'DIRECT ENGINEERING',
+              ];
+
         return (
           <div className="ind2-page">
-            {/* ── 1. CONCEPT 3: FULL-BLEED CINEMATIC HERO ── */}
+            {/* ── 1. CONCEPT 3: FULL-BLEED RIGHT-BLENDED CINEMATIC HERO ── */}
             <section className="ind2-hero">
               <img
                 src={visualSet.hero}
                 alt={`${data.name} Software Engineering`}
                 className="ind2-hero-bg"
                 loading="eager"
+                fetchPriority="high"
+                decoding="async"
               />
               <div className="ind2-hero-overlay" aria-hidden="true" />
-              <div className="ind2-container">
+              <div className="ind2-container" style={{ position: 'relative', zIndex: 2 }}>
                 <div className="ind2-hero-inner">
                   <div className="ind2-badge">
                     <span>✦</span> {data.badge}
@@ -963,13 +1042,29 @@ export default function IndustryPage() {
                   <p className="ind2-sub">{data.subtitle}</p>
                   <div className="ind2-cta-row">
                     <Link to="/get-a-free-quote" className="ind2-btn-primary">
-                      Calculate Project Quote →
+                      Start Your Project →
                     </Link>
                     <a href="#capabilities" className="ind2-btn-sec">
                       Explore Capabilities ↓
                     </a>
                   </div>
                 </div>
+              </div>
+            </section>
+
+            {/* ── 1.5 ROYAL-BLUE INFINITE TICKER ── */}
+            <section className="ind2-ticker-wrap" aria-label={`${data.name} capabilities ticker`}>
+              <div className="ind2-ticker-track">
+                {[0, 1, 2].map((dupIdx) => (
+                  <div key={dupIdx} className="ind2-ticker-group" aria-hidden={dupIdx > 0}>
+                    {tickerItems.map((label) => (
+                      <span key={`${dupIdx}-${label}`} className="ind2-ticker-item">
+                        <span>{label}</span>
+                        <span className="ind2-ticker-dot" />
+                      </span>
+                    ))}
+                  </div>
+                ))}
               </div>
             </section>
 
