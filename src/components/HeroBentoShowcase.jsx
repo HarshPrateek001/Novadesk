@@ -441,7 +441,7 @@ export default function HeroBentoShowcase() {
     try {
       host.innerHTML = '';
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileViewport ? 1.5 : 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.setClearColor(0x000000, 0);
       host.appendChild(renderer.domElement);
 
@@ -693,8 +693,13 @@ export default function HeroBentoShowcase() {
       const clock = new THREE.Clock();
       let prevTime = 0;
       let pulseClock = 0;
+      let isInView = true;
 
       const loop = () => {
+        if (!isInView) {
+          rafId = 0;
+          return;
+        }
         rafId = window.requestAnimationFrame(loop);
         const t = clock.getElapsedTime();
         const dt = Math.min(t - prevTime, 0.05);
@@ -751,8 +756,28 @@ export default function HeroBentoShowcase() {
       };
       loop();
 
+      let visObs;
+      if (typeof IntersectionObserver !== 'undefined') {
+        visObs = new IntersectionObserver(
+          (entries) => {
+            const visible = Boolean(entries[0]?.isIntersecting);
+            isInView = visible;
+            if (visible && !rafId) {
+              clock.getDelta();
+              loop();
+            } else if (!visible && rafId) {
+              window.cancelAnimationFrame(rafId);
+              rafId = 0;
+            }
+          },
+          { threshold: 0.01 }
+        );
+        visObs.observe(host);
+      }
+
       return () => {
-        window.cancelAnimationFrame(rafId);
+        if (visObs) visObs.disconnect();
+        if (rafId) window.cancelAnimationFrame(rafId);
         host.removeEventListener('pointermove', onPointerMove);
         host.removeEventListener('pointerleave', onPointerLeave);
         if (resizeObs) resizeObs.disconnect();
