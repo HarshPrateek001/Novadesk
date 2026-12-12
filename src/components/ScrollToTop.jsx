@@ -7,7 +7,11 @@ export default function ScrollToTop() {
   const isInitialMount = useRef(true);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (window.__novadeskLenis) {
+      window.__novadeskLenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
 
     // Avoid duplicating the initial hit already captured by GTM/GA4 on first page load
     if (isInitialMount.current) {

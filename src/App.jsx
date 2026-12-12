@@ -39,6 +39,7 @@ const WebsiteMaintenance = React.lazy(() => import('./pages/services/WebsiteMain
 
 const ChatWidget = React.lazy(() => import('./components/ChatWidget'));
 const WhatsAppButton = React.lazy(() => import('./components/WhatsAppButton'));
+const SmoothScroll = React.lazy(() => import('./components/SmoothScroll'));
 
 const FullStackDevelopment = React.lazy(() => import('./pages/services/FullStackDevelopment'));
 const WebApplicationDevelopment = React.lazy(() => import('./pages/services/WebApplicationDevelopment'));
@@ -118,6 +119,9 @@ export default function App() {
   return (
     <HelmetProvider>
       <Router>
+        <React.Suspense fallback={null}>
+          <SmoothScroll />
+        </React.Suspense>
         <ScrollToTop />
         <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
           <Header />
