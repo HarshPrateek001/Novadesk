@@ -58,6 +58,7 @@ function WorkCardMedia({ youtubeId, video, images, fallbackImage, alt }) {
       <MutedYoutubeEmbed
         youtubeId={youtubeId}
         posterImage={fallbackImage}
+        posterFit="contain"
         title={`${alt} promo video`}
         loading="lazy"
         className="cs-craft-iframe"
@@ -129,6 +130,16 @@ function WorkCardMedia({ youtubeId, video, images, fallbackImage, alt }) {
   );
 }
 
+const filterCategories = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'website', label: 'Websites', project: 'Website' },
+  { id: 'web-app', label: 'Web Apps', project: 'Web App' },
+  { id: 'software', label: 'Software', project: 'Software' },
+  { id: 'automation', label: 'AI & Automation', project: 'AI & Automation' },
+  { id: 'mobile', label: 'Mobile Apps', project: 'Mobile App' },
+  { id: 'ecommerce', label: 'E-commerce', project: 'E-commerce' },
+];
+
 export default function CaseStudies() {
   const [filter, setFilter] = useState('all');
   const [selectedCase, setSelectedCase] = useState(null);
@@ -158,40 +169,33 @@ export default function CaseStudies() {
     { name: 'Products & Case Studies', url: '/case-studies' },
   ];
 
-  const filterCategories = [
-    { id: 'all', label: 'All Projects', count: caseStudies.length },
-    { id: 'saas', label: 'SaaS, HRMS & CMS', count: caseStudies.filter((c) => c.category === 'saas').length },
-    { id: 'ai', label: 'AI & Automation', count: caseStudies.filter((c) => c.category === 'ai').length },
-    { id: 'ecommerce', label: 'E-Commerce & D2C', count: caseStudies.filter((c) => c.category === 'ecommerce').length },
-  ];
-
-  const filteredCases = filter === 'all' ? caseStudies : caseStudies.filter((item) => item.category === filter);
-  const activeFilterObj = filterCategories.find((c) => c.id === filter);
+  const filteredCases = filter === 'all' ? caseStudies : caseStudies.filter((item) => item.categories.includes(filter));
+  const activeFilterObj = filterCategories.find((category) => category.id === filter);
 
   const portfolioSchema = {
     '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: 'NovaDesk Products & Client Case Studies',
-    description: 'Production software systems, offline HRMS, D2C e-commerce platforms, SaaS, and AI engineering by NovaDesk.',
-    itemListElement: caseStudies.map((c, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      item: {
-        '@type': 'TechArticle',
-        name: c.title,
-        description: c.desc,
-        url: `https://www.novadesk.site/case-studies/${c.slug}`,
-      },
-    })),
+    '@type': 'CollectionPage',
+    '@id': 'https://www.novadesk.site/case-studies',
+    name: 'Software & E-commerce Case Studies',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: caseStudies.length,
+      itemListElement: caseStudies.map((project, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: project.heroTitle || project.title.split(' — ')[0],
+        url: `https://www.novadesk.site/case-studies/${project.slug}`,
+      })),
+    },
   };
 
   return (
     <div className="cs-craft-page">
       <SEO
-        title="Products & Case Studies | NovaDesk Software Engineering"
-        description="Explore NovaDesk's production software, VetanCore offline HRMS, FORGE AI, Buy Elaichi Online, Mahaveer Herbals, RiYO CMS, and Authentiq AI."
+        title="Software & E-commerce Development Case Studies | NovaDesk"
+        description="Explore NovaDesk’s offline payroll software, media buying CMS and e-commerce storefronts. See project workflows, screenshots and development case studies."
         url="/case-studies"
-        keywords="NovaDesk products, NovaDesk case studies, VetanCore HRMS, FORGE AI, custom software portfolio Kolkata, SaaS case studies"
+        keywords="software development case studies, offline payroll software, media buying CMS, e-commerce website development, NovaDesk portfolio"
         breadcrumbs={breadcrumbs}
         schema={portfolioSchema}
       />
@@ -204,9 +208,9 @@ export default function CaseStudies() {
           overflow-x: clip;
         }
         .cs-craft-container {
-          max-width: 1320px;
+          max-width: 1720px;
           margin: 0 auto;
-          padding: 0 28px;
+          padding-inline: clamp(14px, 2vw, 32px);
           position: relative;
           z-index: 2;
         }
@@ -264,12 +268,12 @@ export default function CaseStudies() {
         }
         .cs-craft-h1 {
           margin: 0 0 20px 0;
-          font-size: clamp(36px, 4.6vw, 62px);
+          font-size: clamp(36px, 4.6vw, 84px);
           font-weight: 700;
           line-height: 1.07;
           letter-spacing: -0.025em;
           color: #FFFFFF;
-          max-width: 820px;
+          text-wrap: balance;
         }
         .cs-craft-h1 span {
           display: block;
@@ -277,12 +281,15 @@ export default function CaseStudies() {
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
         }
+        @media (min-width: 1200px) {
+          .cs-craft-h1 span { display: inline-block; }
+        }
         .cs-craft-lead {
           margin: 0 0 28px 0;
-          font-size: 16.5px;
+          font-size: clamp(16px, 1.3vw, 22px);
           line-height: 1.65;
           color: rgba(226, 232, 255, 0.8);
-          max-width: 640px;
+          max-width: 72ch;
           font-weight: 400;
         }
         .cs-craft-disciplines {
@@ -376,20 +383,8 @@ export default function CaseStudies() {
           color: #2E29FF;
         }
         .cs-craft-filter-btn.is-active {
-          background: #0A0A2E;
-          border-color: #0A0A2E;
-          color: #FFFFFF;
-        }
-        .cs-craft-filter-count {
-          font-size: 11px;
-          font-weight: 700;
-          padding: 1px 7px;
-          border-radius: 9999px;
-          background: rgba(46, 41, 255, 0.08);
-          color: #2E29FF;
-        }
-        .cs-craft-filter-btn.is-active .cs-craft-filter-count {
-          background: rgba(255, 255, 255, 0.16);
+          background: #2E29FF;
+          border-color: #2E29FF;
           color: #FFFFFF;
         }
 
@@ -397,7 +392,7 @@ export default function CaseStudies() {
         .cs-craft-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 28px;
+          gap: clamp(14px, 1.5vw, 24px);
         }
         .cs-craft-card {
           display: flex;
@@ -405,38 +400,48 @@ export default function CaseStudies() {
           min-width: 0;
           overflow: hidden;
           border-radius: 16px;
-          border: 1px solid #DDE3F3;
-          background: #FFFFFF;
-          box-shadow: 0 14px 36px rgba(10, 10, 46, 0.05);
-          transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+          border: 1px solid #dce3f2;
+          background: #fff;
+          box-shadow: 0 6px 20px rgba(15, 35, 75, 0.04);
+          transition: border-color 180ms ease;
         }
         .cs-craft-card:hover {
-          transform: translateY(-4px);
-          border-color: rgba(46, 41, 255, 0.45);
-          box-shadow: 0 22px 48px rgba(46, 41, 255, 0.1);
+          border-color: #acb9ed;
         }
         .cs-craft-media {
           position: relative;
           display: block;
           width: 100%;
-          aspect-ratio: 1024 / 486;
+          aspect-ratio: 2 / 1;
+          flex: none;
           overflow: hidden;
-          border-bottom: 1px solid #DDE3F3;
-          background: #0B1235;
+          isolation: isolate;
+          box-sizing: border-box;
           padding: 0;
-          margin: 0;
+          background: #f1f5fc;
+          border-bottom: 1px solid #e1e7f2;
           line-height: 0;
+        }
+        .cs-craft-media::before {
+          content: '';
+          position: absolute;
+          inset: -24px;
+          background: var(--preview-art) center / cover no-repeat;
+          filter: blur(24px);
+          opacity: .22;
+          pointer-events: none;
+        }
+        .cs-craft-media > * {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
         }
         .cs-craft-single-img {
           width: 100%;
           height: 100%;
-          object-fit: cover;
-          object-position: center top;
+          object-fit: contain;
           display: block;
-          transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .cs-craft-card:hover .cs-craft-single-img {
-          transform: scale(1.03);
         }
         .cs-craft-video {
           width: 100%;
@@ -454,29 +459,11 @@ export default function CaseStudies() {
           background: #070B22;
           pointer-events: none;
         }
-        .cs-craft-badge {
-          position: absolute;
-          top: 14px;
-          left: 14px;
-          z-index: 4;
-          border-radius: 9999px;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          background: rgba(10, 10, 46, 0.9);
-          backdrop-filter: blur(6px);
-          padding: 5px 12px;
-          font-size: 10.5px;
-          font-weight: 700;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          color: #93A8FF;
-          line-height: 1.2;
-        }
         .cs-craft-slider {
           position: relative;
           width: 100%;
           height: 100%;
           overflow: hidden;
-          background: #0B1235;
         }
         .cs-craft-slider-track {
           display: flex;
@@ -494,8 +481,7 @@ export default function CaseStudies() {
         .cs-craft-slider-slide img {
           width: 100%;
           height: 100%;
-          object-fit: cover;
-          object-position: center center;
+          object-fit: contain;
           display: block;
         }
         .cs-craft-slider-dots {
@@ -526,7 +512,7 @@ export default function CaseStudies() {
         }
 
         .cs-craft-card-body {
-          padding: 24px 26px;
+          padding: clamp(16px, 1.6vw, 24px);
           display: flex;
           flex-direction: column;
           flex: 1;
@@ -557,21 +543,18 @@ export default function CaseStudies() {
           color: #2E29FF;
         }
         .cs-craft-desc {
-          margin: 0 0 18px 0;
-          font-size: 14.5px;
-          line-height: 1.62;
+          margin: 0 0 14px;
+          font-size: 15px;
+          line-height: 1.6;
           color: #475569;
-          display: -webkit-box;
-          -webkit-line-clamp: 2;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
         }
         .cs-craft-tech-row {
           display: flex;
           flex-wrap: wrap;
           gap: 6px;
           margin-top: auto;
-          padding-bottom: 16px;
+          padding-top: 14px;
+          border-top: 1px solid #e4e9f2;
         }
         .cs-craft-tech-pill {
           border-radius: 6px;
@@ -586,8 +569,7 @@ export default function CaseStudies() {
           align-items: center;
           justify-content: space-between;
           gap: 12px;
-          padding-top: 14px;
-          border-top: 1px solid #EEF1FC;
+          padding-top: 16px;
           flex-wrap: wrap;
         }
         .cs-craft-primary-link {
@@ -664,18 +646,21 @@ export default function CaseStudies() {
           gap: 6px;
           font-size: 14px;
           font-weight: 700;
-          color: #2E29FF;
+          color: #fff;
+          background: #2E29FF;
+          padding: 12px 20px;
+          border-radius: 10px;
+          margin-top: 16px;
           text-decoration: none;
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 767px) {
           .cs-craft-grid {
             grid-template-columns: 1fr;
             gap: 22px;
           }
         }
         @media (max-width: 640px) {
-          .cs-craft-container { padding: 0 16px; }
           .cs-craft-hero { padding: 108px 0 48px 0; }
           .cs-craft-showcase { padding: 48px 0 60px 0; }
           .cs-craft-card-body { padding: 18px 16px; }
@@ -694,12 +679,12 @@ export default function CaseStudies() {
           <span className="cs-craft-eyebrow">What We Have Built</span>
 
           <h1 className="cs-craft-h1">
-            Selected Products &amp;
+            Selected Products &amp;{' '}
             <span>Production Systems.</span>
           </h1>
 
           <p className="cs-craft-lead">
-            Explore real-world software, offline HRMS platforms, D2C storefronts, and indigenous AI engines engineered by NovaDesk — built with clean architecture and 100% client ownership.
+            Explore offline payroll with Nova HRMS, media planning with Nova CMS, and e-commerce storefronts built for Indian businesses.
           </p>
 
           <div className="cs-craft-disciplines">
@@ -736,7 +721,6 @@ export default function CaseStudies() {
                 className={`cs-craft-filter-btn ${filter === cat.id ? 'is-active' : ''}`}
               >
                 <span>{cat.label}</span>
-                <span className="cs-craft-filter-count">{cat.count}</span>
               </button>
             ))}
           </div>
@@ -744,37 +728,41 @@ export default function CaseStudies() {
           {filteredCases.length === 0 ? (
             <div className="cs-craft-empty">
               <h3>No published projects in {activeFilterObj?.label || 'this category'} yet.</h3>
-              <p>We&apos;re actively shipping new builds in this area. Have a project in mind?</p>
+              <p>Have a project in mind? Tell us what you’d like to build.</p>
               <Link to={`/contact-us?need=${encodeURIComponent(activeFilterObj?.label || '')}`}>
-                Discuss a {activeFilterObj?.label} project <ArrowRight size={15} />
+                Discuss {activeFilterObj.project} Project <ArrowRight size={15} />
               </Link>
             </div>
           ) : (
             <div className="cs-craft-grid">
-              {filteredCases.map((project, idx) => {
-                const detailRoute = project.internalRoute || `/case-studies/${project.slug}`;
-                const shortTitle = project.title.split(' — ')[0];
+              {filteredCases.map((project) => {
+                const detailRoute = `/case-studies/${project.slug}`;
+                const shortTitle = project.heroTitle || project.title.split(' — ')[0];
                 const externalLive = project.liveUrl && project.liveUrl.startsWith('http') && !project.liveUrl.includes('novadesk.site');
                 return (
                   <article key={project.id} className="cs-craft-card">
-                    <Link to={detailRoute} className="cs-craft-media" aria-label={shortTitle}>
+                    <Link
+                      to={detailRoute}
+                      className="cs-craft-media"
+                      aria-label={shortTitle}
+                      style={{ '--preview-art': `url("${project.heroImage || project.image}")` }}
+                    >
                       <WorkCardMedia
                         youtubeId={project.youtubeId}
                         video={project.video}
                         images={project.images}
-                        fallbackImage={project.image}
+                        fallbackImage={project.heroImage || project.image}
                         alt={shortTitle}
                       />
-                      <span className="cs-craft-badge">{project.categoryLabel || 'Production'}</span>
                     </Link>
 
                     <div className="cs-craft-card-body">
                       <div className="cs-craft-meta">
-                        {String(idx + 1).padStart(2, '0')} · {project.industry || project.categoryLabel}
+                        {project.categoryLabel}
                       </div>
 
                       <h3 className="cs-craft-title">
-                        <Link to={detailRoute}>{project.title}</Link>
+                        <Link to={detailRoute}>{shortTitle}</Link>
                       </h3>
 
                       <p className="cs-craft-desc">{project.desc}</p>
@@ -799,7 +787,7 @@ export default function CaseStudies() {
                           >
                             Architecture
                           </button>
-                          {externalLive && (
+                          {externalLive && !project.showProjectEnquiry ? (
                             <a
                               href={project.liveUrl}
                               target="_blank"
@@ -809,6 +797,10 @@ export default function CaseStudies() {
                               <span>Open live</span>
                               <ArrowUpRight size={13} />
                             </a>
+                          ) : (
+                            <Link to={`/contact-us?need=${encodeURIComponent(shortTitle)}`} className="cs-craft-live-link">
+                              Discuss this project <ArrowUpRight size={13} />
+                            </Link>
                           )}
                         </div>
                       </div>
@@ -821,42 +813,6 @@ export default function CaseStudies() {
         </div>
       </section>
 
-      {/* ─── 3. ENGINEERING STANDARDS STRIP ──────────────────────────────── */}
-      <section className="cs-standards-section">
-        <div className="cs-container">
-          <div className="cs-standards-title">
-            <span className="cs-pill-badge" style={{ marginBottom: '12px' }}>Engineering Principles</span>
-            <h2>How NovaDesk Delivers Predictable Results</h2>
-            <p>Every product we ship adheres to four non-negotiable architectural mandates from discovery to deployment.</p>
-          </div>
-
-          <div className="cs-standards-grid">
-            <div className="cs-standard-card">
-              <span className="cs-standard-num">01 / ARCHITECTURE</span>
-              <h3>Modular &amp; Type-Safe</h3>
-              <p>Strict TypeScript and modular component layers so your product scales with future teams without rewrite debt.</p>
-            </div>
-
-            <div className="cs-standard-card">
-              <span className="cs-standard-num">02 / PERFORMANCE</span>
-              <h3>Sub-Second Speed</h3>
-              <p>Edge asset caching, WebP optimizations, and lazy hydration tuned for maximum Google Core Web Vitals scores.</p>
-            </div>
-
-            <div className="cs-standard-card">
-              <span className="cs-standard-num">03 / SECURITY</span>
-              <h3>Bank-Grade Hardening</h3>
-              <p>Strict CORS, CSRF defenses, RLS data isolation, and encrypted secrets management matching SOC2 and HIPAA standards.</p>
-            </div>
-
-            <div className="cs-standard-card">
-              <span className="cs-standard-num">04 / OWNERSHIP</span>
-              <h3>100% IP Handover</h3>
-              <p>Zero vendor lock-in. Full repository ownership, clean documentation, CI/CD pipelines, and zero proprietary runtimes.</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* ─── Technical Architecture Deep Dive Modal ─────────────────── */}
       {selectedCase && (

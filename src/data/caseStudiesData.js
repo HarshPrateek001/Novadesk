@@ -3,28 +3,30 @@
  * Single Source of Truth for:
  * 1. Mahaveer Herbals (B2B/D2C Botanical Extracts & Export Platform)
  * 2. Buy Elaichi Online (Farm-to-Consumer Cardamom Commerce & Logistics)
- * 3. RiYO Advertising CMS (Pan-India Media Buying & Ad Operations Portal)
+ * 3. Nova CMS (Pan-India Media Buying & Ad Operations Portal)
  * 4. Authentiq (AI-Powered Plagiarism Detection & Content Humanization SaaS)
- * 5. FORGE AI (NovaDesk Indigenous Real-Time Interactive AI Engine)
  */
 
 export const caseStudies = [
   {
     id: 'vetancore-hrms',
     slug: 'vetancore-hrms',
+    workType: 'product',
     isFlagship: true,
-    title: 'VetanCore HRMS — Offline Indian Payroll, Biometric Attendance & Compliance Suite',
+    title: 'Nova HRMS — Offline Indian Payroll, Biometric Attendance & Compliance Suite',
     subtitle: 'Air-Gapped Local-First Workforce, Muster Roll, Loans/Advances & Statutory Payroll System',
     tagline: 'Complete Offline Indian HRMS & Payroll Engine with Biometric Attendance, PF/ESI/TDS & F&F Settlement',
     client: 'NovaDesk Enterprise Products',
     clientProfile: 'Engineered as a complete offline-capable Indian HRMS & Payroll Management System built for factories, precision workshops, and multi-department SMBs that need biometric attendance, muster roll tracking, loans & advances, and statutory compliance without relying on internet connectivity.',
-    category: 'saas',
+    categories: ['software'],
     categoryLabel: 'Offline HRMS & Payroll',
     industry: 'Enterprise HRMS & Workforce Operations',
     region: 'India (Offline-First / Desktop & Web)',
     timeline: 'Production Release (2026)',
     liveUrl: 'https://payrollmanagementsystem-gamma.vercel.app/',
+    showProjectEnquiry: true,
     youtubeId: 'kCx9JslVpWk',
+    heroTitle: 'Nova HRMS',
     image: '/images/projects/vetancore-dashboard.webp',
     images: [
       '/images/projects/vetancore-dashboard.webp',
@@ -32,8 +34,8 @@ export const caseStudies = [
       '/images/projects/vetancore-login.webp'
     ],
     desc: 'Complete offline HRMS & Indian payroll management platform featuring biometric attendance, 30-day muster roll matrix, salary & CTC rules, loans & advances, F&F settlement, and PF/ESI/TDS statutory compliance.',
-    heroSummary: 'Designed and built VetanCore HRMS from the ground up — a zero-internet, workstation-ready HRMS and Indian payroll system with role-based access (Admin, HR, Accounts, Viewer), biometric attendance sync, automated LOP/overtime calculation, loans & advances ledger, and one-click Excel & payslip exports.',
-    theClient: 'Indian manufacturing plants and operational businesses frequently face unreliable internet connectivity and strict data privacy requirements. Cloud-only HR tools lock them into recurring per-seat SaaS fees and break when local networks drop. VetanCore HRMS solves this with a fast local-first architecture.',
+    heroSummary: 'Run Indian payroll offline. Nova HRMS brings biometric attendance, overtime, loans and payslips into one workspace for HR and accounts teams.',
+    theClient: 'Indian manufacturing plants and operational businesses frequently face unreliable internet connectivity and strict data privacy requirements. Cloud-only HR tools lock them into recurring per-seat SaaS fees and break when local networks drop. Nova HRMS solves this with a fast local-first architecture.',
     challengesSolutions: [
       {
         challengeTitle: 'Unreliable Factory Internet & Data Sovereignty',
@@ -75,110 +77,35 @@ export const caseStudies = [
     ],
     techStack: ['React', 'Vite', 'Offline-First Storage', 'Biometric & Payroll Engine'],
     testimonial: {
-      quote: 'VetanCore HRMS brings enterprise-grade Indian payroll, biometric attendance, advances, and statutory compliance into an ultra-fast offline workspace with zero recurring SaaS lock-in.',
+      quote: 'Nova HRMS brings enterprise-grade Indian payroll, biometric attendance, advances, and statutory compliance into an ultra-fast offline workspace with zero recurring SaaS lock-in.',
       author: 'Harsh Prateek',
       role: 'Founder & Lead Architect',
       company: 'NovaDesk Labs'
     },
     seo: {
-      title: 'VetanCore HRMS Case Study | Offline Indian Payroll & Biometric Attendance System | NovaDesk',
-      description: 'Explore VetanCore HRMS built by NovaDesk: a complete offline Indian payroll, biometric attendance, muster roll, advances, and PF/ESI/TDS compliance system.',
-      keywords: 'VetanCore HRMS, offline payroll software India, biometric attendance HRMS, muster roll software, PF ESI TDS payroll system, NovaDesk portfolio'
-    }
-  },
-  {
-    id: 'forge-ai',
-    slug: 'forge-ai',
-    isFlagship: true,
-    title: 'FORGE AI — Indigenous Real-Time Visual AI & Interactive Engine',
-    subtitle: 'Interactive AI System & Sub-Millisecond Frame Orchestration',
-    tagline: 'High-Performance Generative Visuals with Zero Stutter and Locked 60fps',
-    client: 'NovaDesk Indigenous Engineering Labs',
-    clientProfile: 'Built in-house by NovaDesk Labs to solve heavy video rendering bottlenecks, sluggish web animation delays, and deliver sub-millisecond frame-accurate AI interaction directly inside standard modern browsers.',
-    category: 'ai',
-    categoryLabel: 'Indigenous AI Product',
-    industry: 'Enterprise Generative AI & Interactive Media',
-    region: 'Global / India',
-    timeline: 'Continuous Production (2026)',
-    liveUrl: 'https://www.novadesk.site/forge-ai',
-    internalRoute: '/forge-ai',
-    image: '/why_us_dashboard.webp',
-    desc: 'Engineered an indigenous generative visual pipeline with hardware-accelerated frame scrubbing, predictive canvas pre-caching, and buttery-smooth 60fps interaction.',
-    heroSummary: 'NovaDesk proprietary indigenous product engineered to eliminate video stuttering and sluggish interaction in modern AI web applications. Features dual-phase canvas hydration, predictive frame streaming, and sub-10ms response times.',
-    theClient: 'NovaDesk Labs created FORGE AI as our flagship commercial IP. Rather than relying on rigid third-party video embeds or high-bandwidth video streams that freeze on mobile devices, FORGE AI brings native frame scrubbing, dynamic parameter tuning, and low-latency canvas pipelines to real-world production web clients.',
-    challengesSolutions: [
-      {
-        challengeTitle: 'Mobile Stutter & Frame Dropping During Scrubbing',
-        challengeDesc: 'Standard browser-based video scrubbing buffers uncompressed video chunks, causing severe 400ms+ stutter, memory spikes, and battery drain on mobile viewports.',
-        solutionTitle: 'Dual-Stage Predictive WebP Frame Sequence Engine',
-        solutionDesc: 'Developed an asynchronous frame sequencer using lightweight lossy WebP buffers, LRU cache memory bounds, and predictive proximity hydration to sustain locked 60fps.'
-      },
-      {
-        challengeTitle: 'High Ingestion Latency for Dynamic Parameters',
-        challengeDesc: 'Connecting user UI controls to generative neural layers often results in laggy websocket queues and unpredictable state thrashing.',
-        solutionTitle: 'Lock-Free Micro-State Pipeline & Web Workers',
-        solutionDesc: 'Offloaded computationally heavy image decompression and frame math to dedicated Web Workers, ensuring the main browser thread stays completely responsive.'
-      },
-      {
-        challengeTitle: 'Unstable Network Degradation & Mobile Bandwidth Swings',
-        challengeDesc: 'Variable 4G/5G mobile connections frequently caused broken image states and interrupted generative animation flows.',
-        solutionTitle: 'Progressive Resilience Fallback & Dynamic Quality Downgrade',
-        solutionDesc: 'Engineered automatic resolution throttling and instant fallback posters that gracefully downgrade assets without stopping user navigation or freezing the DOM.'
-      },
-      {
-        challengeTitle: 'Enterprise Compliance & Strict IP Sovereignty',
-        challengeDesc: 'Third-party hosted AI SDKs leak user telemetry, run on opaque serverless clusters, and lock product owners into exorbitant proprietary API credit pricing.',
-        solutionTitle: '100% Self-Sovereign Indigenous Architecture',
-        solutionDesc: 'Engineered zero third-party telemetry dependencies, deterministic client-side rendering hooks, and modular microservices ready for dedicated VPC deployment.'
-      }
-    ],
-    outcomes: [
-      'Locked 60fps smooth frame scrubbing across both desktop and mobile viewports',
-      'Zero DOM freeze with all image decoding offloaded to background Web Workers',
-      'Sub-15ms client interaction latency with predictive canvas caching',
-      '84% bandwidth reduction compared to standard MP4 streaming loops',
-      '100% indigenous IP ownership with zero vendor lock-in or recurring runtime fees'
-    ],
-    metricsList: [
-      { label: 'Rendering Velocity', val: '60 FPS' },
-      { label: 'Mobile Scrub Latency', val: '<12ms' },
-      { label: 'Bandwidth Reduction', val: '84%' },
-      { label: 'Buffered Sequence', val: '160+ Frames' }
-    ],
-    architecture: [
-      { layer: 'Presentation Layer', title: 'React 19 Canvas Viewport', detail: 'Hardware-accelerated HTML5 canvas with dynamic pixel-ratio scaling and RAF synchronization.', tech: 'React 19, HTML5 Canvas, requestAnimationFrame' },
-      { layer: 'Threading & Caching', title: 'Dedicated Web Worker & LRU Buffer', detail: 'Background worker handling binary decompression, bitmap creation, and rolling 20-frame predictive window.', tech: 'Web Workers, OffscreenCanvas, Cache API' },
-      { layer: 'State Engine', title: 'Lock-Free Reactive Scrub Controller', detail: 'Touch/wheel scrub event normalizer with exponential smoothing and inertial decay.', tech: 'Zustand, Custom Inertia Hooks' },
-      { layer: 'Deployment & Edge', title: 'Edge Asset Distribution', detail: 'Global edge CDN delivery with immutable Cache-Control headers and sub-50ms TTFB worldwide.', tech: 'Vercel Edge, Brotli / Gzip' }
-    ],
-    techStack: ['React 19', 'HTML5 Canvas', 'Web Workers', 'WebP Frame Sequencer', 'Vercel Edge', 'Tailwind CSS'],
-    testimonial: {
-      quote: 'FORGE AI demonstrates what happens when engineers refuse to accept laggy web animations. It feels like an indigenous desktop game engine running directly inside Chrome and Safari.',
-      author: 'Harsh Prateek',
-      role: 'Founder & Lead Architect',
-      company: 'NovaDesk Labs'
-    },
-    seo: {
-      title: 'FORGE AI Case Study | Indigenous Real-Time Visual AI Engine | NovaDesk',
-      description: 'Discover how NovaDesk engineered FORGE AI: an indigenous 60fps interactive frame engine with dual-stage canvas caching, sub-12ms scrub latency, and zero video stutter.',
-      keywords: 'FORGE AI case study, interactive canvas animation, indigenous AI engine, frame sequence scrubber, real-time web AI, React 19 canvas architecture, NovaDesk engineering'
+      title: 'Nova HRMS | Offline Indian Payroll Software Case Study | NovaDesk',
+      description: 'See how Nova HRMS handles biometric attendance, overtime, Indian payroll and payslip exports in an offline workspace for HR and accounts teams.',
+      keywords: 'Nova HRMS, offline payroll software India, biometric attendance HRMS, muster roll software, PF ESI TDS payroll system, NovaDesk portfolio'
     }
   },
   {
     id: 'buy-elaichi-online',
     slug: 'buy-elaichi-online',
+    workType: 'client',
     title: 'Buy Elaichi Online — Farm-to-Consumer Cardamom Commerce & Logistics Engine',
     subtitle: 'Direct-from-Farm Single-Origin Spice E-Commerce Platform',
     tagline: 'Fresh High-Altitude Western Ghats Cardamom Delivered Pan-India with Zero Polish',
     client: 'Buy Elaichi Online (Idukki, Western Ghats / Pan-India)',
     clientProfile: 'A generational farmer-first agricultural venture sourcing unpolished green and black cardamom directly from the high-altitude plantations of Idukki, Western Ghats, delivering zero-chemical aroma-locked spices across India.',
-    category: 'ecommerce',
+    categories: ['website', 'ecommerce'],
     categoryLabel: 'D2C Agri-Commerce',
     industry: 'D2C Food & Agriculture / Specialty Spices',
     region: 'Idukki (Kerala) & Pan-India',
     timeline: 'Delivered in 8 Weeks',
     liveUrl: 'https://buyelaichionline.com',
-    image: '/assets/img/testimonials/case_study_1.webp',
+    image: '/images/projects/buy-elaichi-storefront.webp',
+    useHeroInShowcase: true,
+    heroImageAlt: 'Buy Elaichi Online shop on a tablet, homepage on a desktop monitor, and mobile storefront on a phone',
     desc: 'Built a high-converting farm-direct e-commerce storefront with aroma-barrier packaging options, dynamic wholesale/retail tier pricing, and sub-second checkout conversion.',
     heroSummary: 'Engineered a farm-to-door digital storefront connecting premium cardamom growers in Idukki with thousands of households and culinary businesses across India. Cut checkout abandonment by 44% with one-click UPI and automated shipping label dispatch.',
     theClient: 'Buy Elaichi Online was founded to eliminate predatory agricultural middlemen who artificially dye, wax, and mark up cardamom pods. They needed a modern, trustworthy digital brand and lightning-fast commerce store capable of handling both 100g premium household packs and 50kg bulk culinary orders.',
@@ -235,30 +162,34 @@ export const caseStudies = [
       company: 'Buy Elaichi Online'
     },
     seo: {
-      title: 'Buy Elaichi Online Case Study | D2C Agri-Commerce Architecture | NovaDesk',
-      description: 'Case study on how NovaDesk engineered Buy Elaichi Online: a sub-second farm-to-consumer e-commerce platform with dynamic B2B/B2C pricing and +145% checkout conversion.',
+      title: 'Buy Elaichi Online | E-commerce Storefront Case Study | NovaDesk',
+      description: 'Explore a cardamom storefront built for retail and wholesale orders, including product selection, quantity-based pricing, checkout and shipping workflows.',
       keywords: 'Buy Elaichi Online case study, farm to consumer ecommerce, cardamom website development, D2C grocery tech, agricultural ecommerce platform, fast mobile checkout, NovaDesk work'
     }
   },
   {
     id: 'mahaveer-herbals',
     slug: 'mahaveer-herbals',
+    workType: 'client',
     title: 'Mahaveer Herbals — Global Botanical Extracts & B2B/D2C Export Platform',
     subtitle: 'Global Manufacturer & Exporter of Pure Essential Oils, Herbal Extracts & Bakuchiol',
     tagline: 'Digital Transformation of a Leading Indian Botanical Manufacturer for Global Procurement',
     client: 'Mahaveer Herbals (Pali, Rajasthan / Global Export)',
     clientProfile: 'A prominent manufacturer, processor, and international exporter of cold-pressed carrier oils, pure essential oils, high-purity cosmetic actives (Bakuchiol 99%), and botanical seed extracts.',
-    category: 'ecommerce',
-    categoryLabel: 'B2B & D2C Botanical Portal',
+    categories: ['website', 'ecommerce'],
+    categoryLabel: 'E-commerce development',
+    heroTitle: 'Mahaveerya Herbal',
     industry: 'Botanical Extracts, Cosmeceuticals & Herbal Manufacturing',
     region: 'Rajasthan, India & Global Exports (USA, EU, APAC)',
     timeline: 'Delivered in 10 Weeks',
-    liveUrl: 'https://mahaveerherbals.in',
+    liveUrl: 'https://mahaveeryaherbals.com/',
     image: '/assets/img/testimonials/case_study_2.webp',
-    heroImage: '/images/projects/mahaveer-herbals-multidevice.webp',
+    heroImage: '/images/projects/mahaveer-herbals-storefront.webp',
+    useHeroInShowcase: true,
+    heroImageAlt: 'Mahaveerya Herbal storefront on a tablet, desktop monitor and phone',
     desc: 'Architected an international B2B digital catalog and quotation engine handling 200+ botanical SKUs, technical COA/MSDS documentation downloads, and bulk export inquiry pipelines.',
-    heroSummary: 'Transformed an established Rajasthan botanical manufacturing exporter with an international-grade digital catalog, instant sample request portal, and automated Certificate of Analysis (COA) compliance downloads. Multiplied export qualified inbound leads by 3.8x.',
-    theClient: 'Mahaveer Herbals is a premier manufacturer and bulk supplier catering to global cosmetics, pharmaceuticals, and aromatherapy formulations brands. Operating from Pali/Sumerpur in Rajasthan, their products require rigorous international compliance documentation (COA, MSDS, GC-MS purity reports) and high-trust B2B credibility.',
+    heroSummary: 'We built Mahaveerya Herbal’s online store from checkout to delivery. Customers can pay online and track their orders from their account. The store team manages those orders in a dedicated admin panel.',
+    theClient: 'Shoppers can choose a product, place an order and pay through the integrated payment gateway. Their account keeps personal details, order history and delivery tracking together. On the other side of the store, staff use the admin panel to review incoming orders and manage them through fulfilment.',
     challengesSolutions: [
       {
         challengeTitle: 'Cumbersome Manual Inquiry & Quote Turnarounds',
@@ -312,29 +243,31 @@ export const caseStudies = [
       company: 'Mahaveer Herbals'
     },
     seo: {
-      title: 'Mahaveer Herbals Case Study | B2B Botanical Export Portal | NovaDesk',
-      description: 'Case study on how NovaDesk designed and developed Mahaveer Herbals: a global botanical extract catalog and RFQ engine multiplying international export inquiries by 3.8x.',
-      keywords: 'Mahaveer Herbals case study, botanical extracts website, essential oil B2B portal, herbal manufacturing ecommerce, chemical COA document vault, NovaDesk case study'
+      title: 'Mahaveerya Herbal | Herbal E-commerce Case Study | NovaDesk',
+      description: 'Explore Mahaveerya Herbal’s online store, customer accounts, payment gateway, delivery tracking and order management through the store admin panel.',
+      keywords: 'Mahaveerya Herbal, herbal e-commerce development, online store case study, payment gateway integration, order management software'
     }
   },
   {
-    id: 'riyo-advertising-cms',
-    slug: 'riyo-advertising-cms',
-    title: 'RiYO Advertising — Pan-India Media Buying & Ad Operations CMS',
+    id: 'nova-cms',
+    slug: 'nova-cms',
+    workType: 'product',
+    title: 'Nova CMS — Pan-India Media Buying & Ad Operations CMS',
     subtitle: 'Custom Ad Inventory Management, Campaign Scheduling & Rate Card Portal',
     tagline: 'Transforming a Leading Indian Ad Agency with Automated Rate Calculations & Digital Tear-Sheets',
-    client: 'RiYO Advertising (Pan-India Enterprise)',
+    client: 'Private media agency',
     clientProfile: 'A premier Indian media buying agency handling multi-crore advertising placements across print newspapers, broadcast television, radio stations, cinema chains, and programmatic digital channels for top Indian brands.',
-    category: 'saas',
+    categories: ['software'],
     categoryLabel: 'Enterprise Agency CMS',
     industry: 'Advertising, Media Buying & Publishing Technology',
     region: 'Mumbai, Delhi & Pan-India',
     timeline: 'Delivered in 12 Weeks',
-    liveUrl: 'https://riyoadvertising.com',
-    image: '/assets/img/testimonials/case_study_3.webp',
+    image: '/images/projects/nova-cms-workspace.webp',
+    useHeroInShowcase: true,
+    heroImageAlt: 'Nova CMS interface mockup showing publisher rate cards, a campaign media plan and release orders',
     desc: 'Engineered a central media buying operations CMS replacing fragmented spreadsheets with real-time publisher rate cards, release order (RO) automation, and client proof-of-performance vaults.',
-    heroSummary: 'Built a unified enterprise operations portal for RiYO Advertising that connects 120+ media publishers, automates multi-city newspaper and TV rate card calculations, generates instantaneous client release orders, and tracks campaign billing.',
-    theClient: 'RiYO Advertising manages high-frequency media buys across major Indian publications (Times of India, Dainik Bhaskar, Hindustan Times, etc.), TV networks, and regional radio. Prior to NovaDesk custom CMS, planners spent hundreds of hours recalculating column-centimeter rates, coordinating release dates across time zones, and reconciling billing paperwork.',
+    heroSummary: 'Built a unified enterprise operations portal for a media agency that connects 120+ media publishers, automates multi-city newspaper and TV rate card calculations, generates instantaneous client release orders, and tracks campaign billing.',
+    theClient: 'The agency manages high-frequency media buys across major Indian publications (Times of India, Dainik Bhaskar, Hindustan Times, etc.), TV networks, and regional radio. Prior to NovaDesk custom CMS, planners spent hundreds of hours recalculating column-centimeter rates, coordinating release dates across time zones, and reconciling billing paperwork.',
     challengesSolutions: [
       {
         challengeTitle: 'Volatile Multi-Publisher Rate Cards & Surcharge Math',
@@ -385,90 +318,15 @@ export const caseStudies = [
       quote: 'NovaDesk replaced our endless spreadsheets with an ad operations system that our media planners actually love using. What used to take half a day now takes 15 minutes, and our clients get verified proof of telecast immediately.',
       author: 'Executive Director',
       role: 'Head of Media Operations',
-      company: 'RiYO Advertising'
+      company: 'Private media agency'
     },
     seo: {
-      title: 'RiYO Advertising Case Study | Media Buying & Operations CMS | NovaDesk',
-      description: 'Case study on how NovaDesk developed a custom media buying CMS for RiYO Advertising, automating publisher rate cards, release order generation, and digital tear-sheet audits.',
-      keywords: 'RiYO Advertising case study, media buying software, ad agency CMS, release order automation, rate card calculator, advertising agency portal, NovaDesk enterprise software'
+      title: 'Nova CMS | Media Buying Software Case Study | NovaDesk',
+      description: 'See how Nova CMS supports media planning, publisher rate cards, release orders and campaign billing for a private media agency.',
+      keywords: 'Nova CMS, media buying software, ad agency CMS, release order automation, rate card calculator, advertising agency portal, NovaDesk enterprise software'
     }
   },
-  {
-    id: 'authentiq-ai',
-    slug: 'authentiq-ai',
-    title: 'Authentiq — AI-Powered Plagiarism Detection & Content Humanization SaaS',
-    subtitle: 'Enterprise Deep Semantic Verification, AI Detection & Text Originality Engine',
-    tagline: 'High-Throughput Plagiarism Detection & Linguistic Humanization SaaS at 450ms Latency',
-    client: 'Authentiq Platform (B2B SaaS / Global)',
-    clientProfile: 'A production-ready full-stack AI SaaS engineered to help creators, academic institutions, digital publishers, and enterprises verify content originality, detect AI-generated phrasing (GPT-4/Claude/Llama), and humanize synthetic drafts.',
-    category: 'saas',
-    categoryLabel: 'AI & Security SaaS',
-    industry: 'Artificial Intelligence, EdTech & Content Security',
-    region: 'Global / North America & India',
-    timeline: 'Delivered in 10 Weeks',
-    liveUrl: 'https://authentiq.app',
-    image: '/assets/img/testimonials/case_study_4.webp',
-    desc: 'Architected a multi-tenant cloud SaaS with streaming document scanning, perceptual text hashing, perplexity-burstiness metrics, and credit-based Stripe billing.',
-    heroSummary: 'Engineered a scalable AI-driven content integrity platform that processes thousands of words per second, provides granular side-by-side plagiarism highlights, and identifies machine-generated text with a 99.4% detection accuracy.',
-    theClient: 'Authentiq was engineered as a modern, privacy-centric alternative to bloated, expensive legacy plagiarism checkers. Content publishers and educational institutions required an API-first tool capable of scanning millions of words with zero document retention risks and predictable credit-based monetization.',
-    challengesSolutions: [
-      {
-        challengeTitle: 'False Positives in AI Content Detection',
-        challengeDesc: 'Generic AI detection models produce unacceptably high false-positive rates on academic and technical prose, damaging user trust and penalizing legitimate human writing.',
-        solutionTitle: 'Dual-Engine Perplexity & Semantic Burstiness Analyzer',
-        solutionDesc: 'Engineered a hybrid linguistic model analyzing both perplexity curves and sentence-level burstiness variance to reliably distinguish genuine human nuance from synthetic cadence.'
-      },
-      {
-        challengeTitle: 'Heavy Compute Latency on Long-Form Document Scans',
-        challengeDesc: 'Scanning 10,000+ word dissertations and eBooks against web indices traditionally locked user browser threads and timed out HTTP gateway connections.',
-        solutionTitle: 'Asynchronous Chunking Pipeline with Server-Sent Events (SSE)',
-        solutionDesc: 'Built an asynchronous queue worker architecture with streaming Server-Sent Events (SSE) that feeds live sentence-by-sentence analysis to the UI in real time.'
-      },
-      {
-        challengeTitle: 'Enterprise Data Privacy & Non-Ingestion Guarantees',
-        challengeDesc: 'Enterprise clients and academic publishers refused to use tools that secretly store submitted essays or train external models on proprietary manuscripts.',
-        solutionTitle: 'Ephemeral In-Memory Processing & Zero-Retention Security',
-        solutionDesc: 'Architected a zero-retention scanning pipeline with encrypted ephemeral Redis memory buffers that purge all document text immediately following scan completion.'
-      },
-      {
-        challengeTitle: 'Monetization & Developer API Infrastructure',
-        challengeDesc: 'The platform needed a dual revenue model: self-serve monthly credit subscriptions for individual users, alongside metered API token billing for enterprise integrations.',
-        solutionTitle: 'Multi-Tenant Stripe Billing & High-Throughput API Gateway',
-        solutionDesc: 'Integrated Stripe Customer Portal with automated monthly credit refreshes and an API Key management system featuring rate limiting and automated usage telemetry.'
-      }
-    ],
-    outcomes: [
-      '99.4% verified accuracy in classifying AI-generated vs. human-authored prose',
-      '<450ms P95 latency on 1,500-word real-time document scans via streaming SSE',
-      'Zero document retention guarantee matching strict GDPR, FERPA, and SOC2 compliance mandates',
-      'Full multi-tenant credit management and self-serve Stripe billing infrastructure',
-      'Complete developer REST API ecosystem with automated SDK documentation and key rotation'
-    ],
-    metricsList: [
-      { label: 'Detection Accuracy', val: '99.4%' },
-      { label: 'Scan P95 Latency', val: '450ms' },
-      { label: 'Words Analyzed', val: '18M+' },
-      { label: 'Enterprise Uptime', val: '99.98%' }
-    ],
-    architecture: [
-      { layer: 'Web App UI', title: 'React & Next.js Real-Time Editor', detail: 'Interactive document editor with live sentence highlighting, tone adjustments, and side-by-side comparison panels.', tech: 'Next.js, Radix UI, Tailwind CSS' },
-      { layer: 'AI Inference Engine', title: 'Python FastAPI Linguistic Microservice', detail: 'High-throughput inference cluster running fine-tuned RoBERTa and perplexity analyzers with PyTorch.', tech: 'FastAPI, PyTorch, HuggingFace, Celery' },
-      { layer: 'Queue & Cache', title: 'Redis BullMQ Asynchronous Pipeline', detail: 'Job distribution system handling concurrent document scans and streaming Server-Sent Events (SSE).', tech: 'Redis, BullMQ, SSE WebStreams' },
-      { layer: 'Auth & Billing', title: 'Multi-Tenant Database & Stripe Core', detail: 'PostgreSQL database with Row Level Security, user API keys, and automated Stripe credit billing.', tech: 'PostgreSQL, Prisma, Stripe SDK' }
-    ],
-    techStack: ['Next.js', 'Python FastAPI', 'PostgreSQL', 'Redis', 'Stripe', 'Docker'],
-    testimonial: {
-      quote: 'Authentiq gave our publishing team an unbeatable advantage. The scan results are instant, the sentence-level highlights are transparent, and our writers trust the fairness of the AI score.',
-      author: 'Product Lead',
-      role: 'Head of Editorial Systems',
-      company: 'Authentiq'
-    },
-    seo: {
-      title: 'Authentiq Case Study | AI Plagiarism & Content Verification SaaS | NovaDesk',
-      description: 'Case study on how NovaDesk engineered Authentiq: a high-throughput AI plagiarism detection and content humanization SaaS with sub-450ms streaming scans and 99.4% accuracy.',
-      keywords: 'Authentiq case study, AI detection SaaS, plagiarism checker development, AI content humanizer, FastAPI text analysis, Next.js SaaS architecture, NovaDesk software'
-    }
-  }
+
 ];
 
 export function getCaseStudyBySlug(slug) {

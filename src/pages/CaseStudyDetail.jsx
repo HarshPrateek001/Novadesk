@@ -6,11 +6,6 @@ import { caseStudies, getCaseStudyBySlug, getRelatedCaseStudies } from '../data/
 import MutedYoutubeEmbed from '../components/MutedYoutubeEmbed';
 import './case-study-detail.css';
 
-const ArrowLeft = ({ size = 15 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M19 12H5M12 19l-7-7 7-7" />
-  </svg>
-);
 
 const ArrowRight = ({ size = 16 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -33,7 +28,8 @@ const CheckIcon = () => (
 function DetailHeroShowcaseMedia({ caseItem }) {
   const hasYoutube = Boolean(caseItem.youtubeId);
   const hasVideo = Boolean(caseItem.video);
-  const slides = Array.isArray(caseItem.images) && caseItem.images.length > 0 ? caseItem.images : [caseItem.image];
+  const singleImage = (caseItem.useHeroInShowcase && caseItem.heroImage) || caseItem.image;
+  const slides = Array.isArray(caseItem.images) && caseItem.images.length > 0 ? caseItem.images : [singleImage];
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -100,8 +96,8 @@ function DetailHeroShowcaseMedia({ caseItem }) {
           />
         </div>
       ) : slides.length === 1 ? (
-        <div className="csd-heavy-single">
-          <img src={slides[0]} alt={caseItem.title} loading="eager" decoding="async" />
+        <div className="csd-heavy-single" data-device-mockup={caseItem.useHeroInShowcase || undefined}>
+          <img src={slides[0]} alt={(caseItem.useHeroInShowcase && caseItem.heroImageAlt) || caseItem.title} loading="eager" decoding="async" />
         </div>
       ) : (
         <div className="csd-heavy-slider">
@@ -180,37 +176,33 @@ export default function CaseStudyDetail() {
   }
 
   const relatedCases = getRelatedCaseStudies(caseItem.slug, 3);
+  const isProduct = caseItem.workType === 'product';
   const projectIndex = Math.max(1, caseStudies.findIndex((c) => c.slug === caseItem.slug) + 1);
   const externalLive = caseItem.liveUrl && caseItem.liveUrl.startsWith('http') && !caseItem.liveUrl.includes('novadesk.site');
+  const discussThisProject = caseItem.showProjectEnquiry || !externalLive;
 
   const breadcrumbs = [
     { name: 'Home', url: '/' },
-    { name: 'Products', url: '/case-studies' },
+    { name: 'Case Studies', url: '/case-studies' },
     { name: caseItem.title.split(' — ')[0], url: `/case-studies/${caseItem.slug}` },
   ];
 
+  const pageUrl = `https://www.novadesk.site/case-studies/${caseItem.slug}`;
+  const imageUrl = new URL(caseItem.heroImage || caseItem.image, pageUrl).href;
   const caseStudySchema = {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
-    headline: caseItem.title,
+    '@id': pageUrl + '#case-study',
+    mainEntityOfPage: pageUrl,
+    headline: caseItem.heroTitle || caseItem.title,
     description: caseItem.seo.description,
-    proficiencyLevel: 'Expert',
-    author: {
-      '@type': 'Organization',
-      name: 'NovaDesk Labs',
-      url: 'https://www.novadesk.site',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'NovaDesk',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://www.novadesk.site/assets/img/icons/novadesk-logo.webp',
-      },
-    },
+    image: imageUrl,
+    author: { '@type': 'Organization', name: 'NovaDesk', url: 'https://www.novadesk.site/' },
+    publisher: { '@type': 'Organization', name: 'NovaDesk', url: 'https://www.novadesk.site/' },
     about: {
-      '@type': 'Thing',
-      name: caseItem.industry,
+      '@type': isProduct ? 'SoftwareApplication' : 'WebSite',
+      name: caseItem.heroTitle || caseItem.title.split(' — ')[0],
+      ...(isProduct ? { applicationCategory: 'BusinessApplication' } : { url: caseItem.liveUrl }),
     },
   };
 
@@ -223,6 +215,9 @@ export default function CaseStudyDetail() {
         keywords={caseItem.seo.keywords}
         breadcrumbs={breadcrumbs}
         schema={caseStudySchema}
+        image={imageUrl}
+        imageAlt={caseItem.heroImageAlt || caseItem.title}
+        ogType="article"
       />
 
       <style>{`
@@ -288,6 +283,8 @@ export default function CaseStudyDetail() {
           align-items: center;
         }
         .csd-craft-hero-left {
+          display: grid;
+          row-gap: clamp(14px, 1.4vw, 20px);
           min-width: 0;
         }
         .csd-craft-hero-right {
@@ -313,35 +310,19 @@ export default function CaseStudyDetail() {
           display: block;
           object-fit: contain;
         }
-        .csd-craft-breadcrumb {
-          margin-bottom: 22px;
+        .csd-craft-breadcrumb .nd-breadcrumb-nav {
+          padding: 0;
         }
         .csd-craft-breadcrumb nav,
         .csd-craft-breadcrumb a,
         .csd-craft-breadcrumb span {
           color: rgba(226, 232, 255, 0.72) !important;
         }
-        .csd-craft-back {
-          display: inline-flex;
-          align-items: center;
-          gap: 7px;
-          font-size: 13px;
-          font-weight: 600;
-          color: rgba(255, 255, 255, 0.78);
-          text-decoration: none;
-          margin-bottom: 24px;
-          transition: color 0.2s ease, transform 0.2s ease;
-        }
-        .csd-craft-back:hover {
-          color: #93A8FF;
-          transform: translateX(-2px);
-        }
         .csd-craft-meta-strip {
           display: flex;
           align-items: center;
           flex-wrap: wrap;
           gap: 12px;
-          margin-bottom: 22px;
         }
         .csd-craft-badge {
           border-radius: 9999px;
@@ -362,7 +343,7 @@ export default function CaseStudyDetail() {
           color: rgba(203, 213, 255, 0.74);
         }
         .csd-craft-h1 {
-          margin: 0 0 24px 0;
+          margin: 0;
           font-size: clamp(32px, 3.8vw, 52px);
           font-weight: 700;
           line-height: 1.08;
@@ -371,13 +352,14 @@ export default function CaseStudyDetail() {
           max-width: 740px;
         }
         .csd-craft-lead {
-          margin: 0 0 42px 0;
+          margin: 0;
           font-size: 17px;
           line-height: 1.7;
           color: rgba(226, 232, 255, 0.85);
           max-width: 680px;
         }
         .csd-craft-hero-actions {
+          padding-top: 12px;
           display: flex;
           align-items: center;
           flex-wrap: wrap;
@@ -482,6 +464,13 @@ export default function CaseStudyDetail() {
           width: 100%;
           background: #0B1235;
           line-height: 0;
+        }
+        .csd-heavy-single[data-device-mockup] {
+          box-sizing: border-box;
+          padding: clamp(16px, 3vw, 48px);
+        }
+        .csd-heavy-single[data-device-mockup] img {
+          object-fit: contain;
         }
         .csd-heavy-single img {
           width: 100%;
@@ -879,12 +868,24 @@ export default function CaseStudyDetail() {
           transform: translateY(-4px);
           border-color: rgba(46, 41, 255, 0.45);
         }
-        .csd-craft-rel-card img {
+        .csd-craft-rel-media {
+          position: relative;
           width: 100%;
-          aspect-ratio: 1024 / 486;
-          object-fit: cover;
-          display: block;
+          aspect-ratio: 16 / 9;
+          flex: none;
+          overflow: hidden;
           border-bottom: 1px solid #DDE3F3;
+          box-sizing: border-box;
+        }
+        .csd-craft-rel-media > * {
+          position: absolute;
+          inset: 0;
+          display: block;
+          width: 100%;
+          height: 100%;
+          border: 0;
+          object-fit: contain;
+          pointer-events: none;
         }
         .csd-craft-rel-body {
           padding: 18px 20px;
@@ -941,7 +942,7 @@ export default function CaseStudyDetail() {
       `}</style>
 
       {/* ─── 1. DARK ROYAL-BLUE HERO ─────────────────────────────────────── */}
-      <section className="csd-craft-hero" data-case={caseItem.slug}>
+      <section className="csd-craft-hero" data-layout={caseItem.workType}>
         <div className="csd-craft-hero-glow" aria-hidden="true" />
         <div className="csd-craft-container">
           <div className="csd-craft-hero-grid">
@@ -950,10 +951,6 @@ export default function CaseStudyDetail() {
                 <Breadcrumb items={breadcrumbs} />
               </div>
 
-              <Link to="/case-studies" className="csd-craft-back">
-                <ArrowLeft size={15} />
-                <span>Back to all products</span>
-              </Link>
 
               <div className="csd-craft-meta-strip">
                 <span className="csd-craft-badge">{caseItem.categoryLabel || 'Production'}</span>
@@ -962,7 +959,7 @@ export default function CaseStudyDetail() {
                 )}
               </div>
 
-              <h1 className="csd-craft-h1">{caseItem.title}</h1>
+              <h1 className="csd-craft-h1">{caseItem.heroTitle || caseItem.title}</h1>
 
               <p className="csd-craft-lead">{caseItem.heroSummary || caseItem.desc}</p>
 
@@ -974,39 +971,33 @@ export default function CaseStudyDetail() {
                     rel="noopener noreferrer"
                     className="csd-craft-btn-primary"
                   >
-                    <span>Open Live Product</span>
+                    <span>{isProduct ? 'Open Live Product' : 'Visit the website'}</span>
                     <ArrowUpRight size={16} />
                   </a>
-                ) : (
-                  <Link
-                    to={caseItem.internalRoute || '/get-a-free-quote'}
-                    className="csd-craft-btn-primary"
-                  >
-                    <span>Explore Live System</span>
-                    <ArrowRight size={16} />
-                  </Link>
-                )}
+                ) : null}
 
                 <Link
-                  to={`/contact-us?need=${encodeURIComponent(caseItem.categoryLabel || 'Custom Software')}`}
-                  className="csd-craft-btn-secondary"
+                  to={`/contact-us?need=${encodeURIComponent(discussThisProject ? caseItem.title.split(' — ')[0] : caseItem.categoryLabel)}`}
+                  className={externalLive ? "csd-craft-btn-secondary" : "csd-craft-btn-primary"}
                 >
-                  <span>Discuss a similar project</span>
+                  <span>{discussThisProject ? 'Discuss this project' : 'Discuss a similar project'}</span>
                   <ArrowRight size={15} />
                 </Link>
               </div>
             </div>
 
-            <div className="csd-craft-hero-right">
-              <div className="csd-craft-hero-visual">
-                <img
-                  src={caseItem.heroImage || caseItem.image}
-                  alt={`${caseItem.title} multi-device showcase`}
-                  loading="eager"
-                  decoding="async"
-                />
+            {!isProduct && (
+              <div className="csd-craft-hero-right">
+                <div className="csd-craft-hero-visual">
+                  <img
+                    src={caseItem.heroImage || caseItem.image}
+                    alt={caseItem.heroImageAlt || caseItem.title}
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
@@ -1133,48 +1124,36 @@ export default function CaseStudyDetail() {
               {relatedCases.map((rel) => (
                 <Link
                   key={rel.id}
-                  to={rel.internalRoute || `/case-studies/${rel.slug}`}
+                  to={`/case-studies/${rel.slug}`}
                   className="csd-craft-rel-card"
                 >
-                  {rel.youtubeId ? (
-                    <MutedYoutubeEmbed
-                      youtubeId={rel.youtubeId}
-                      posterImage={rel.image}
-                      title={`${rel.title} promo video`}
-                      loading="lazy"
-                      style={{
-                        width: '100%',
-                        aspectRatio: '16 / 9',
-                        border: 0,
-                        background: '#070B22',
-                        display: 'block',
-                        pointerEvents: 'none',
-                      }}
-                    />
-                  ) : rel.video ? (
-                    <video
-                      src={rel.video}
-                      poster={rel.image}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                      style={{
-                        width: '100%',
-                        aspectRatio: '16 / 9',
-                        objectFit: 'contain',
-                        background: '#070B22',
-                        display: 'block',
-                      }}
-                      aria-label={`${rel.title} promo video`}
-                      onVolumeChange={(e) => {
-                        if (!e.currentTarget.muted) e.currentTarget.muted = true;
-                      }}
-                    />
-                  ) : (
-                    <img src={rel.image} alt={rel.title} loading="lazy" decoding="async" />
-                  )}
+                  <div className="csd-craft-rel-media">
+                    {rel.youtubeId ? (
+                      <MutedYoutubeEmbed
+                        youtubeId={rel.youtubeId}
+                        posterImage={rel.image}
+                        posterFit="contain"
+                        title={`${rel.title} promo video`}
+                        loading="lazy"
+                      />
+                    ) : rel.video ? (
+                      <video
+                        src={rel.video}
+                        poster={rel.image}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        aria-label={`${rel.title} promo video`}
+                        onVolumeChange={(e) => {
+                          if (!e.currentTarget.muted) e.currentTarget.muted = true;
+                        }}
+                      />
+                    ) : (
+                      <img src={rel.heroImage || rel.image} alt={rel.heroImageAlt || rel.title} loading="lazy" decoding="async" />
+                    )}
+                  </div>
                   <div className="csd-craft-rel-body">
                     <div className="csd-craft-rel-cat">{rel.categoryLabel || rel.industry}</div>
                     <h3 className="csd-craft-rel-title">{rel.title.split(' — ')[0]}</h3>

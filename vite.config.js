@@ -2,6 +2,8 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
 import fs from 'fs'
+import { caseStudies } from './src/data/caseStudiesData.js'
+import { prerenderCaseStudies } from './scripts/prerender-case-studies.mjs'
 
 // https://vite.dev/config/
 
@@ -48,12 +50,7 @@ function blogSitemapPlugin() {
           { loc: '/about-us', changefreq: 'weekly', priority: '0.95' },
           { loc: '/get-a-free-quote', changefreq: 'weekly', priority: '0.95' },
           { loc: '/contact-us', changefreq: 'monthly', priority: '0.85' },
-          { loc: '/case-studies', changefreq: 'weekly', priority: '0.90' },
-          { loc: '/case-studies/forge-ai', changefreq: 'weekly', priority: '0.85' },
-          { loc: '/case-studies/buy-elaichi-online', changefreq: 'weekly', priority: '0.85' },
-          { loc: '/case-studies/mahaveer-herbals', changefreq: 'weekly', priority: '0.85' },
-          { loc: '/case-studies/riyo-advertising-cms', changefreq: 'weekly', priority: '0.85' },
-          { loc: '/case-studies/authentiq-ai', changefreq: 'weekly', priority: '0.85' },
+          ...['/case-studies', ...caseStudies.map(project => '/case-studies/' + project.slug)].map(loc => ({ loc })),
           { loc: '/forge-ai', changefreq: 'weekly', priority: '0.95' },
           { loc: '/blog', changefreq: 'daily', priority: '0.90' },
           // Priority Commercial Services
@@ -108,10 +105,10 @@ function blogSitemapPlugin() {
         const today = new Date().toISOString().split('T')[0]
         const staticEntries = staticUrls
           .map(u => `  <url>
-    <loc>${SITE_URL}${u.loc}</loc>
+    <loc>${SITE_URL}${u.loc}</loc>${u.priority ? `
     <lastmod>${today}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
+    <priority>${u.priority}</priority>` : ''}
   </url>`)
           .join('\n')
 
@@ -214,6 +211,7 @@ export default defineConfig({
   plugins: [
     react(),
     blogSitemapPlugin(),
+    { name: 'case-study-html', apply: 'build', closeBundle: prerenderCaseStudies },
     devEmailPlugin(),
   ],
   build: {

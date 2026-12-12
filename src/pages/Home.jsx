@@ -2824,6 +2824,10 @@ export default function Home() {
         .nd-work-card:hover .nd-work-media > img {
           transform: scale(1.03);
         }
+        .nd-work-card .nd-work-media[data-device-mockup] > img {
+          object-fit: contain;
+          transform: none;
+        }
         .nd-work-media > video {
           width: 100% !important;
           height: 100% !important;
@@ -4908,12 +4912,12 @@ export default function Home() {
                 const externalLive = project.liveUrl && project.liveUrl.startsWith('http') && !project.liveUrl.includes('novadesk.site');
                 return (
                   <div key={project.id} className="nd-work-card">
-                    <Link to={detailRoute} className="nd-work-media" aria-label={shortTitle}>
+                    <Link to={detailRoute} className="nd-work-media" aria-label={shortTitle} data-device-mockup={project.useHeroInShowcase || undefined}>
                       <WorkMediaSlider
                         youtubeId={project.youtubeId}
                         video={project.video}
                         images={project.images}
-                        fallbackImage={project.image}
+                        fallbackImage={project.heroImage || project.image}
                         alt={shortTitle}
                       />
                     </Link>
@@ -4929,7 +4933,11 @@ export default function Home() {
                           <Link to={detailRoute} className="nd-work-link">
                             Read Case Study →
                           </Link>
-                          {externalLive ? (
+                          {project.showProjectEnquiry ? (
+                            <Link to={`/contact-us?need=${encodeURIComponent(shortTitle)}`} className="nd-work-live">
+                              Discuss this project ↗
+                            </Link>
+                          ) : externalLive ? (
                             <a
                               href={project.liveUrl}
                               target="_blank"

@@ -40,6 +40,7 @@ export default function MutedYoutubeEmbed({
   youtubeId,
   title,
   posterImage,
+  posterFit = 'cover',
   loading = 'lazy',
   className,
   style,
@@ -124,7 +125,7 @@ export default function MutedYoutubeEmbed({
             alt={title}
             loading="lazy"
             decoding="async"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            style={{ width: '100%', height: '100%', objectFit: posterFit, display: 'block' }}
           />
         ) : null}
       </div>

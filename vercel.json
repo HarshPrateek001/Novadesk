@@ -82,13 +82,6 @@
   "rewrites": [
     { "source": "/", "destination": "/" },
     { "source": "/about-us", "destination": "/" },
-    { "source": "/case-studies", "destination": "/" },
-    { "source": "/case-studies/forge-ai", "destination": "/" },
-    { "source": "/case-studies/buy-elaichi-online", "destination": "/" },
-    { "source": "/case-studies/mahaveer-herbals", "destination": "/" },
-    { "source": "/case-studies/riyo-advertising-cms", "destination": "/" },
-    { "source": "/case-studies/authentiq-ai", "destination": "/" },
-    { "source": "/case-studies/:slug([a-zA-Z0-9_-]+)", "destination": "/" },
     { "source": "/contact-us", "destination": "/" },
     { "source": "/forge-ai", "destination": "/" },
     { "source": "/get-a-free-quote", "destination": "/" },

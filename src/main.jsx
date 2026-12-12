@@ -13,6 +13,9 @@ window.addEventListener('vite:preloadError', (event) => {
 // Launch NovaRocket™ Speed Booster for instant page transitions (desktop hover + mobile touchstart)
 initSpeedBooster();
 
+// React takes ownership of route metadata when the interactive app starts.
+document.head.querySelectorAll('[data-initial-seo]').forEach(tag => tag.remove());
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />

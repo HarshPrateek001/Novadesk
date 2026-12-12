@@ -13,6 +13,103 @@
   font-family: var(--font-sans, "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif);
 }
 
+[data-layout="product"] .csd-craft-hero-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-layout="product"] .csd-craft-hero-left {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  text-align: center;
+  justify-items: center;
+}
+
+[data-layout="product"] .csd-craft-h1 {
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+[data-layout="product"] .csd-craft-lead {
+  max-width: 76ch;
+  text-wrap: pretty;
+}
+
+[data-layout="product"] :is(.nd-breadcrumb-list, .csd-craft-meta-strip, .csd-craft-hero-actions) {
+  justify-content: center;
+}
+
+[data-layout="client"] .csd-craft-container {
+  max-width: 1600px;
+  padding-inline: clamp(20px, 3vw, 48px);
+}
+
+[data-layout="client"] .csd-craft-hero-grid {
+  gap: clamp(16px, 1.6vw, 26px);
+}
+
+[data-layout="client"] .csd-craft-hero-visual {
+  max-width: none;
+  border-radius: 0;
+  transform: none;
+}
+
+@media (min-width: 1025px) {
+  .csd-craft-hero[data-layout="client"] {
+    padding-top: 108px;
+  }
+
+  [data-layout="client"] .csd-craft-hero-grid {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  }
+
+  [data-layout="client"] .csd-craft-hero-left {
+    align-self: start;
+  }
+
+  [data-layout="client"] .csd-craft-hero-right {
+    padding-top: 28px;
+  }
+
+  [data-layout="client"] .csd-craft-hero-visual img {
+    max-height: max(360px, calc(100svh - 170px));
+  }
+}
+
+[data-layout="client"] .csd-craft-index-meta {
+  letter-spacing: 0.08em;
+  line-height: 1.65;
+}
+
+[data-layout="client"] .csd-craft-h1 {
+  text-wrap: balance;
+  line-height: 1.16;
+}
+
+[data-layout="client"] .csd-craft-lead {
+  max-width: 64ch;
+  margin-bottom: 0;
+  line-height: 1.75;
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  [data-layout="client"] .csd-craft-hero-grid {
+    max-width: 800px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  [data-layout="client"] .csd-craft-hero-actions {
+    display: grid;
+    gap: 12px;
+  }
+
+  [data-layout="client"] .csd-craft-hero-actions > a {
+    justify-content: center;
+  }
+}
+
 /* Subtle Soft Blue Background Glow */
 .csd-ambient-glow {
   position: absolute;

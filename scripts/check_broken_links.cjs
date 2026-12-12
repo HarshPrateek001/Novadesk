@@ -14,11 +14,10 @@ const blogSlugs = blogFiles.map(f => {
 
 // Case study slugs
 const caseStudies = [
-  '/case-studies/forge-ai',
+  '/case-studies/vetancore-hrms',
   '/case-studies/buy-elaichi-online',
   '/case-studies/mahaveer-herbals',
-  '/case-studies/riyo-advertising-cms',
-  '/case-studies/authentiq-ai'
+  '/case-studies/nova-cms'
 ];
 
 // Industries
