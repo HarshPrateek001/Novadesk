@@ -278,10 +278,13 @@ export default function CaseStudyDetail() {
           pointer-events: none;
           z-index: 0;
         }
+        .csd-craft-hero .csd-craft-container {
+          max-width: 1420px;
+        }
         .csd-craft-hero-grid {
           display: grid;
-          grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-          gap: 52px;
+          grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+          gap: 60px;
           align-items: center;
         }
         .csd-craft-hero-left {
@@ -291,11 +294,11 @@ export default function CaseStudyDetail() {
           min-width: 0;
           display: flex;
           align-items: center;
-          justify-content: center;
+          justify-content: flex-end;
         }
         .csd-craft-hero-visual {
           width: 100%;
-          max-width: 640px;
+          max-width: 720px;
           border-radius: 20px;
           overflow: hidden;
           filter: drop-shadow(0 28px 54px rgba(2, 5, 16, 0.55));
@@ -359,20 +362,20 @@ export default function CaseStudyDetail() {
           color: rgba(203, 213, 255, 0.74);
         }
         .csd-craft-h1 {
-          margin: 0 0 22px 0;
-          font-size: clamp(30px, 3.6vw, 48px);
+          margin: 0 0 24px 0;
+          font-size: clamp(32px, 3.8vw, 52px);
           font-weight: 700;
-          line-height: 1.1;
+          line-height: 1.08;
           letter-spacing: -0.025em;
           color: #FFFFFF;
-          max-width: 680px;
+          max-width: 740px;
         }
         .csd-craft-lead {
-          margin: 0 0 34px 0;
-          font-size: 16.5px;
-          line-height: 1.68;
-          color: rgba(226, 232, 255, 0.84);
-          max-width: 620px;
+          margin: 0 0 42px 0;
+          font-size: 17px;
+          line-height: 1.7;
+          color: rgba(226, 232, 255, 0.85);
+          max-width: 680px;
         }
         .csd-craft-hero-actions {
           display: flex;
@@ -938,7 +941,7 @@ export default function CaseStudyDetail() {
       `}</style>
 
       {/* ─── 1. DARK ROYAL-BLUE HERO ─────────────────────────────────────── */}
-      <section className="csd-craft-hero">
+      <section className="csd-craft-hero" data-case={caseItem.slug}>
         <div className="csd-craft-hero-glow" aria-hidden="true" />
         <div className="csd-craft-container">
           <div className="csd-craft-hero-grid">
@@ -954,9 +957,9 @@ export default function CaseStudyDetail() {
 
               <div className="csd-craft-meta-strip">
                 <span className="csd-craft-badge">{caseItem.categoryLabel || 'Production'}</span>
-                <span className="csd-craft-index-meta">
-                  {String(projectIndex).padStart(2, '0')} · {caseItem.industry} · {caseItem.timeline}
-                </span>
+                {caseItem.timeline && (
+                  <span className="csd-craft-index-meta">{caseItem.timeline}</span>
+                )}
               </div>
 
               <h1 className="csd-craft-h1">{caseItem.title}</h1>
