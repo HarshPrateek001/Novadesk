@@ -269,7 +269,6 @@ export default function CaseStudyDetail() {
           height: 680px;
           border-radius: 50%;
           background: radial-gradient(circle, rgba(46, 41, 255, 0.54) 0%, rgba(56, 189, 248, 0.22) 48%, transparent 72%);
-          filter: blur(85px);
           pointer-events: none;
           z-index: 0;
         }

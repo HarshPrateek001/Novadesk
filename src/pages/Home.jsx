@@ -863,18 +863,6 @@ export default function Home() {
         .nd-hero-left-anim {
           animation: ndHeroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-        .nd-pillars-section,
-        .nd-work-showcase,
-        .nd-achievements,
-        .nd-expertise,
-        .nd-process,
-        .nd-compare,
-        .nd-industries-section,
-        .nd-why-work-section,
-        .nd-resource-section {
-          content-visibility: auto;
-          contain-intrinsic-size: auto 620px;
-        }
 
         /* ── HERO (Concept 2: Light Editorial Architectural Grid + 3D Product Bento) ── */
         .nd-hero {
@@ -1135,9 +1123,7 @@ export default function Home() {
           width: 460px;
           height: 460px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(255, 182, 219, 0.22) 0%, rgba(123, 120, 255, 0.14) 45%, transparent 72%);
-          filter: blur(60px);
-          pointer-events: none;
+          background: radial-gradient(circle, rgba(255, 182, 219, 0.22) 0%, rgba(123, 120, 255, 0.14) 45%, transparent 72%);          pointer-events: none;
           z-index: 0;
         }
         .nd-intro::after {
@@ -1148,9 +1134,7 @@ export default function Home() {
           width: 440px;
           height: 440px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(46, 41, 255, 0.45) 0%, transparent 72%);
-          filter: blur(65px);
-          pointer-events: none;
+          background: radial-gradient(circle, rgba(46, 41, 255, 0.45) 0%, transparent 72%);          pointer-events: none;
           z-index: 0;
         }
         .nd-intro-inner {
@@ -1396,9 +1380,7 @@ export default function Home() {
           width: 820px;
           height: 820px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(46, 41, 255, 0.62) 0%, rgba(46, 41, 255, 0.22) 45%, transparent 72%);
-          filter: blur(80px);
-          pointer-events: none;
+          background: radial-gradient(circle, rgba(46, 41, 255, 0.62) 0%, rgba(46, 41, 255, 0.22) 45%, transparent 72%);          pointer-events: none;
           z-index: 0;
           will-change: transform;
           animation: ndAuroraDrift 7s ease-in-out infinite alternate;
@@ -1411,9 +1393,7 @@ export default function Home() {
           width: 780px;
           height: 780px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(70, 66, 255, 0.55) 0%, rgba(46, 41, 255, 0.2) 45%, transparent 72%);
-          filter: blur(85px);
-          pointer-events: none;
+          background: radial-gradient(circle, rgba(70, 66, 255, 0.55) 0%, rgba(46, 41, 255, 0.2) 45%, transparent 72%);          pointer-events: none;
           z-index: 0;
           will-change: transform;
           animation: ndAuroraDriftLeft 8.5s ease-in-out infinite alternate;
@@ -1594,9 +1574,7 @@ export default function Home() {
           width: 820px;
           height: 820px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(46, 41, 255, 0.62) 0%, rgba(46, 41, 255, 0.22) 45%, transparent 72%);
-          filter: blur(80px);
-          pointer-events: none;
+          background: radial-gradient(circle, rgba(46, 41, 255, 0.62) 0%, rgba(46, 41, 255, 0.22) 45%, transparent 72%);          pointer-events: none;
           z-index: 0;
           will-change: transform;
           animation: ndAuroraDrift 7s ease-in-out infinite alternate;
@@ -1609,9 +1587,7 @@ export default function Home() {
           width: 780px;
           height: 780px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(70, 66, 255, 0.55) 0%, rgba(46, 41, 255, 0.2) 45%, transparent 72%);
-          filter: blur(85px);
-          pointer-events: none;
+          background: radial-gradient(circle, rgba(70, 66, 255, 0.55) 0%, rgba(46, 41, 255, 0.2) 45%, transparent 72%);          pointer-events: none;
           z-index: 0;
           will-change: transform;
           animation: ndAuroraDriftLeft 8.5s ease-in-out infinite alternate;
@@ -1801,9 +1777,7 @@ export default function Home() {
           top: -180px; right: -120px;
           width: 820px; height: 820px;
           background: radial-gradient(circle, rgba(46, 41, 255, 0.6) 0%, rgba(46, 41, 255, 0.22) 45%, transparent 72%);
-          border-radius: 50%;
-          filter: blur(80px);
-          pointer-events: none;
+          border-radius: 50%;          pointer-events: none;
           will-change: transform;
           animation: ndAuroraDrift 7.5s ease-in-out infinite alternate;
         }
@@ -1813,9 +1787,7 @@ export default function Home() {
           bottom: -200px; left: -140px;
           width: 780px; height: 780px;
           background: radial-gradient(circle, rgba(70, 66, 255, 0.52) 0%, rgba(46, 41, 255, 0.2) 45%, transparent 72%);
-          border-radius: 50%;
-          filter: blur(85px);
-          pointer-events: none;
+          border-radius: 50%;          pointer-events: none;
           will-change: transform;
           animation: ndAuroraDriftLeft 9s ease-in-out infinite alternate;
         }
@@ -2441,9 +2413,7 @@ export default function Home() {
           width: 820px;
           height: 820px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(46, 41, 255, 0.62) 0%, rgba(46, 41, 255, 0.22) 45%, transparent 72%);
-          filter: blur(80px);
-          pointer-events: none;
+          background: radial-gradient(circle, rgba(46, 41, 255, 0.62) 0%, rgba(46, 41, 255, 0.22) 45%, transparent 72%);          pointer-events: none;
           z-index: 0;
           will-change: transform;
           animation: ndAuroraDrift 7s ease-in-out infinite alternate;
@@ -2456,9 +2426,7 @@ export default function Home() {
           width: 780px;
           height: 780px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(70, 66, 255, 0.55) 0%, rgba(46, 41, 255, 0.2) 45%, transparent 72%);
-          filter: blur(85px);
-          pointer-events: none;
+          background: radial-gradient(circle, rgba(70, 66, 255, 0.55) 0%, rgba(46, 41, 255, 0.2) 45%, transparent 72%);          pointer-events: none;
           z-index: 0;
           will-change: transform;
           animation: ndAuroraDriftLeft 8.5s ease-in-out infinite alternate;
@@ -2519,9 +2487,7 @@ export default function Home() {
           width: 700px;
           height: 700px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(255, 182, 219, 0.22) 0%, transparent 70%);
-          filter: blur(80px);
-          pointer-events: none;
+          background: radial-gradient(circle, rgba(255, 182, 219, 0.22) 0%, transparent 70%);          pointer-events: none;
           z-index: 0;
         }
         .nd-compare-inner { max-width: 1140px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
@@ -2676,16 +2642,6 @@ export default function Home() {
           color: #FFB6DB !important;
           display: inline-block !important;
         }
-
-        .nd-work-showcase,
-        .nd-pillars-section,
-        .nd-process-section,
-        .nd-industries-section,
-        .nd-why-section,
-        .nd-faq-section {
-          content-visibility: auto;
-          contain-intrinsic-size: 1px 680px;
-        }
         /* ── SELECTED WORK (Wide 3-Column Showcase + Moving Glowing Blue Blur) ── */
         @keyframes ndWorkGlowA {
           0%, 100% { transform: translate3d(-8%, -6%, 0) scale(1); }
@@ -2716,18 +2672,14 @@ export default function Home() {
           left: -120px;
           width: 780px;
           height: 780px;
-          background: radial-gradient(circle, rgba(46, 41, 255, 0.56) 0%, rgba(59, 130, 246, 0.24) 45%, transparent 72%);
-          filter: blur(85px);
-          animation: ndWorkGlowA 11s ease-in-out infinite;
+          background: radial-gradient(circle, rgba(46, 41, 255, 0.56) 0%, rgba(59, 130, 246, 0.24) 45%, transparent 72%);          animation: ndWorkGlowA 11s ease-in-out infinite;
         }
         .nd-work-glow-b {
           bottom: -180px;
           right: -100px;
           width: 760px;
           height: 760px;
-          background: radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, rgba(46, 41, 255, 0.42) 45%, transparent 74%);
-          filter: blur(90px);
-          animation: ndWorkGlowB 13s ease-in-out infinite;
+          background: radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, rgba(46, 41, 255, 0.42) 45%, transparent 74%);          animation: ndWorkGlowB 13s ease-in-out infinite;
         }
         .nd-work-inner {
           position: relative;
@@ -3589,9 +3541,7 @@ export default function Home() {
           width: 450px;
           height: 450px;
           background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(46, 41, 255, 0) 70%);
-          border-radius: 50%;
-          filter: blur(50px);
-          pointer-events: none;
+          border-radius: 50%;          pointer-events: none;
           animation: floatOrb 12s ease-in-out infinite alternate;
         }
 
@@ -3602,9 +3552,7 @@ export default function Home() {
           width: 500px;
           height: 500px;
           background: radial-gradient(circle, rgba(236, 72, 153, 0.12) 0%, rgba(46, 41, 255, 0) 70%);
-          border-radius: 50%;
-          filter: blur(60px);
-          pointer-events: none;
+          border-radius: 50%;          pointer-events: none;
           animation: floatOrb 15s ease-in-out infinite alternate-reverse;
         }
 
