@@ -432,7 +432,6 @@ export default function Home() {
   const [activeFaq, setActiveFaq] = useState(null);
   const [statsVisible, setStatsVisible] = useState(false);
   const statsRef = useRef(null);
-  const [currentProject, setCurrentProject] = useState(0);
   const [activeTechFilter, setActiveTechFilter] = useState('All');
   const [activeMobilePillar, setActiveMobilePillar] = useState(0);
   const [activeWhyPillar, setActiveWhyPillar] = useState(0);
@@ -599,11 +598,6 @@ export default function Home() {
       mockGradient: 'linear-gradient(135deg, #FFc312 0%, #EE5A24 100%)'
     }
   ];
-
-  useEffect(() => {
-    const t = setInterval(() => setCurrentProject(p => (p + 3 >= projects.length ? 0 : p + 1)), 3000);
-    return () => clearInterval(t);
-  }, []);
 
   const tabs = {
     ai: {
@@ -965,7 +959,8 @@ export default function Home() {
           color: #2E29FF; 
           letter-spacing: 0.8px; 
           text-transform: uppercase; 
-          margin-bottom: 22px;           box-shadow: 0 2px 10px rgba(46, 41, 255, 0.04);
+          margin-bottom: 22px; 
+          box-shadow: 0 2px 10px rgba(46, 41, 255, 0.04);
         }
         .nd-eyebrow-dot {
           width: 6px;
@@ -1109,9 +1104,7 @@ export default function Home() {
           position: relative;
           overflow: hidden;
           background: linear-gradient(120deg, #090C24 0%, #1813A8 35%, #2E29FF 68%, #544EFF 100%);
-          background-size: 200% 200%;
-          animation: ndBlueShift 9s ease-in-out infinite;
-          padding: 78px 0;
+          background-size: 200% 200%;          padding: 78px 0;
           border-top: 1px solid rgba(255, 255, 255, 0.12);
           border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
@@ -1385,9 +1378,7 @@ export default function Home() {
           background: radial-gradient(circle, rgba(46, 41, 255, 0.62) 0%, rgba(46, 41, 255, 0.22) 45%, transparent 72%);
           pointer-events: none;
           z-index: 0;
-          will-change: transform;
-          animation: ndAuroraDrift 7s ease-in-out infinite alternate;
-        }
+          will-change: transform;        }
         .nd-achievements::after {
           content: '';
           position: absolute;
@@ -1399,9 +1390,7 @@ export default function Home() {
           background: radial-gradient(circle, rgba(70, 66, 255, 0.55) 0%, rgba(46, 41, 255, 0.2) 45%, transparent 72%);
           pointer-events: none;
           z-index: 0;
-          will-change: transform;
-          animation: ndAuroraDriftLeft 8.5s ease-in-out infinite alternate;
-        }
+          will-change: transform;        }
         @keyframes ndAuroraDrift {
           0% { transform: translate3d(0, 0, 0) scale(1); }
           50% { transform: translate3d(-150px, 90px, 0) scale(1.14); }
@@ -1478,9 +1467,7 @@ export default function Home() {
         }
         .nd-why-card-blue {
           background: linear-gradient(155deg, #2E29FF 0%, #1B15D4 50%, #4642FF 100%);
-          background-size: 200% 200%;
-          animation: ndBlueShift 7s ease-in-out infinite;
-          border: 1.5px solid rgba(255, 255, 255, 0.45);
+          background-size: 200% 200%;          border: 1.5px solid rgba(255, 255, 255, 0.45);
           border-radius: 22px;
           padding: 34px 20px 32px 20px;
           text-align: center;
@@ -1581,9 +1568,7 @@ export default function Home() {
           background: radial-gradient(circle, rgba(46, 41, 255, 0.62) 0%, rgba(46, 41, 255, 0.22) 45%, transparent 72%);
           pointer-events: none;
           z-index: 0;
-          will-change: transform;
-          animation: ndAuroraDrift 7s ease-in-out infinite alternate;
-        }
+          will-change: transform;        }
         .nd-industries-section::after {
           content: '';
           position: absolute;
@@ -1595,9 +1580,7 @@ export default function Home() {
           background: radial-gradient(circle, rgba(70, 66, 255, 0.55) 0%, rgba(46, 41, 255, 0.2) 45%, transparent 72%);
           pointer-events: none;
           z-index: 0;
-          will-change: transform;
-          animation: ndAuroraDriftLeft 8.5s ease-in-out infinite alternate;
-        }
+          will-change: transform;        }
         .nd-industries-inner {
           max-width: 1380px;
           margin: 0 auto;
@@ -1640,9 +1623,7 @@ export default function Home() {
         }
         .nd-ind-card-blue {
           background: linear-gradient(155deg, #2E29FF 0%, #1B15D4 50%, #4642FF 100%);
-          background-size: 200% 200%;
-          animation: ndBlueShift 7s ease-in-out infinite;
-          border: 1.5px solid rgba(255, 255, 255, 0.42);
+          background-size: 200% 200%;          border: 1.5px solid rgba(255, 255, 255, 0.42);
           border-radius: 22px;
           padding: 30px 22px 26px 22px;
           text-align: center;
@@ -1785,9 +1766,7 @@ export default function Home() {
           background: radial-gradient(circle, rgba(46, 41, 255, 0.6) 0%, rgba(46, 41, 255, 0.22) 45%, transparent 72%);
           border-radius: 50%;
           pointer-events: none;
-          will-change: transform;
-          animation: ndAuroraDrift 7.5s ease-in-out infinite alternate;
-        }
+          will-change: transform;        }
         .nd-portfolio::after {
           content: '';
           position: absolute;
@@ -1796,9 +1775,7 @@ export default function Home() {
           background: radial-gradient(circle, rgba(70, 66, 255, 0.52) 0%, rgba(46, 41, 255, 0.2) 45%, transparent 72%);
           border-radius: 50%;
           pointer-events: none;
-          will-change: transform;
-          animation: ndAuroraDriftLeft 9s ease-in-out infinite alternate;
-        }
+          will-change: transform;        }
         .nd-portfolio-inner {
           max-width: 1330px;
           margin: 0 auto;
@@ -1870,7 +1847,8 @@ export default function Home() {
           border: 1px solid rgba(255, 255, 255, 0.08);
           border-radius: 24px;
           overflow: hidden;
-          transition: all 0.35s ease;          height: 100%;
+          transition: all 0.35s ease;
+          height: 100%;
           display: flex;
           flex-direction: column;
         }
@@ -2422,9 +2400,7 @@ export default function Home() {
           background: radial-gradient(circle, rgba(46, 41, 255, 0.62) 0%, rgba(46, 41, 255, 0.22) 45%, transparent 72%);
           pointer-events: none;
           z-index: 0;
-          will-change: transform;
-          animation: ndAuroraDrift 7s ease-in-out infinite alternate;
-        }
+          will-change: transform;        }
         .nd-process::after {
           content: '';
           position: absolute;
@@ -2436,9 +2412,7 @@ export default function Home() {
           background: radial-gradient(circle, rgba(70, 66, 255, 0.55) 0%, rgba(46, 41, 255, 0.2) 45%, transparent 72%);
           pointer-events: none;
           z-index: 0;
-          will-change: transform;
-          animation: ndAuroraDriftLeft 8.5s ease-in-out infinite alternate;
-        }
+          will-change: transform;        }
         .nd-process-inner { max-width:1330px; margin:0 auto; padding:0 40px; position: relative; z-index: 2; }
         .nd-process-header-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:60px; align-items:flex-end; margin-bottom:60px; text-align:left; }
         .nd-process-tag { font-size:13px; font-weight:700; color:#FFB6DB; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
@@ -2673,25 +2647,19 @@ export default function Home() {
           position: absolute;
           border-radius: 50%;
           pointer-events: none;
-          z-index: 0;
-          will-change: transform;
-        }
+          z-index: 0;        }
         .nd-work-glow-a {
           top: -160px;
           left: -120px;
           width: 780px;
           height: 780px;
-          background: radial-gradient(circle, rgba(46, 41, 255, 0.56) 0%, rgba(59, 130, 246, 0.24) 45%, transparent 72%);
-          animation: ndWorkGlowA 11s ease-in-out infinite;
-        }
+          background: radial-gradient(circle, rgba(46, 41, 255, 0.56) 0%, rgba(59, 130, 246, 0.24) 45%, transparent 72%);        }
         .nd-work-glow-b {
           bottom: -180px;
           right: -100px;
           width: 760px;
           height: 760px;
-          background: radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, rgba(46, 41, 255, 0.42) 45%, transparent 74%);
-          animation: ndWorkGlowB 13s ease-in-out infinite;
-        }
+          background: radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, rgba(46, 41, 255, 0.42) 45%, transparent 74%);        }
         .nd-work-inner {
           position: relative;
           z-index: 2;
@@ -2742,7 +2710,8 @@ export default function Home() {
           align-items: stretch;
         }
         .nd-work-card {
-          background: rgba(10, 17, 48, 0.78);          border: 1px solid rgba(255, 255, 255, 0.12);
+          background: rgba(10, 17, 48, 0.78);
+          border: 1px solid rgba(255, 255, 255, 0.12);
           border-radius: 8px;
           padding: 0 !important;
           overflow: hidden;
@@ -2818,9 +2787,7 @@ export default function Home() {
           display: flex;
           width: 100%;
           height: 100%;
-          transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-          will-change: transform;
-        }
+          transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);        }
         .nd-work-slider-slide {
           flex: 0 0 100%;
           width: 100%;
@@ -2851,7 +2818,8 @@ export default function Home() {
           gap: 6px;
           padding: 4px 9px;
           border-radius: 9999px;
-          background: rgba(6, 9, 24, 0.65);          z-index: 3;
+          background: rgba(6, 9, 24, 0.65);
+          z-index: 3;
         }
         .nd-work-slider-dot {
           width: 6px;
@@ -3184,9 +3152,7 @@ export default function Home() {
           background-size: cover;
           background-position: center;
           transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-          transform: scale(1) translateZ(0);
-          will-change: transform;
-        }
+          transform: scale(1) translateZ(0);        }
 
         .nd-pillar-item:hover .nd-pillar-bg-layer {
           transform: scale(1.06) translateZ(0);
@@ -3499,7 +3465,8 @@ export default function Home() {
           padding: 8px 18px;
           border-radius: 30px;
           cursor: pointer;
-          transition: all 0.25s ease;        }
+          transition: all 0.25s ease;
+        }
 
         .nd-tech-filter-btn:hover {
           background: rgba(46, 41, 255, 0.06);
@@ -3546,9 +3513,7 @@ export default function Home() {
           height: 450px;
           background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(46, 41, 255, 0) 70%);
           border-radius: 50%;
-          pointer-events: none;
-          animation: floatOrb 12s ease-in-out infinite alternate;
-        }
+          pointer-events: none;        }
 
         .nd-tech-ambient-orb-2 {
           position: absolute;
@@ -3558,9 +3523,7 @@ export default function Home() {
           height: 500px;
           background: radial-gradient(circle, rgba(236, 72, 153, 0.12) 0%, rgba(46, 41, 255, 0) 70%);
           border-radius: 50%;
-          pointer-events: none;
-          animation: floatOrb 15s ease-in-out infinite alternate-reverse;
-        }
+          pointer-events: none;        }
 
         @keyframes floatOrb {
           0% { transform: translate(0, 0) scale(1); }
@@ -3582,7 +3545,8 @@ export default function Home() {
 
         .nd-tech-3d-card {
           position: relative;
-          background: rgba(255, 255, 255, 0.88);          border: 1px solid rgba(46, 41, 255, 0.12);
+          background: rgba(255, 255, 255, 0.88);
+          border: 1px solid rgba(46, 41, 255, 0.12);
           border-radius: 24px;
           padding: 36px 30px 32px 30px;
           height: 100%;
@@ -3758,7 +3722,8 @@ export default function Home() {
           justify-content: center;
           gap: 10px;
           padding: 14px 28px;
-          background: rgba(255, 255, 255, 0.7);          border: 1px dashed rgba(46, 41, 255, 0.2);
+          background: rgba(255, 255, 255, 0.7);
+          border: 1px dashed rgba(46, 41, 255, 0.2);
           border-radius: 40px;
           width: fit-content;
           margin-left: auto;
@@ -4406,9 +4371,7 @@ export default function Home() {
           inset: 0;
           background-size: cover;
           background-position: center;
-          transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
-          will-change: transform;
-        }
+          transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);        }
         .nd-resource-card:hover .nd-resource-card-bg {
           transform: scale(1.1);
         }
@@ -4454,7 +4417,8 @@ export default function Home() {
           color: #ffffff;
           font-size: 13px;
           font-weight: 500;
-          line-height: 1.2;          border-radius: 10px;
+          line-height: 1.2;
+          border-radius: 10px;
         }
         .nd-resource-card-arrow {
           width: 34px;
@@ -4465,7 +4429,8 @@ export default function Home() {
           justify-content: center;
           background: rgba(255, 255, 255, 0.1);
           border: 1px solid rgba(255, 255, 255, 0.2);
-          color: #ffffff;          transition: background-color 0.3s ease, transform 0.3s ease, color 0.3s ease;
+          color: #ffffff;
+          transition: background-color 0.3s ease, transform 0.3s ease, color 0.3s ease;
         }
         .nd-resource-card:hover .nd-resource-card-arrow {
           background: #ffffff;
