@@ -255,6 +255,7 @@ export const caseStudies = [
     timeline: 'Delivered in 10 Weeks',
     liveUrl: 'https://mahaveerherbals.in',
     image: '/assets/img/testimonials/case_study_2.webp',
+    heroImage: '/images/projects/mahaveer-herbals-multidevice.webp',
     desc: 'Architected an international B2B digital catalog and quotation engine handling 200+ botanical SKUs, technical COA/MSDS documentation downloads, and bulk export inquiry pipelines.',
     heroSummary: 'Transformed an established Rajasthan botanical manufacturing exporter with an international-grade digital catalog, instant sample request portal, and automated Certificate of Analysis (COA) compliance downloads. Multiplied export qualified inbound leads by 3.8x.',
     theClient: 'Mahaveer Herbals is a premier manufacturer and bulk supplier catering to global cosmetics, pharmaceuticals, and aromatherapy formulations brands. Operating from Pali/Sumerpur in Rajasthan, their products require rigorous international compliance documentation (COA, MSDS, GC-MS purity reports) and high-trust B2B credibility.',

@@ -278,13 +278,45 @@ export default function CaseStudyDetail() {
           pointer-events: none;
           z-index: 0;
         }
+        .csd-craft-hero-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+          gap: 52px;
+          align-items: center;
+        }
+        .csd-craft-hero-left {
+          min-width: 0;
+        }
+        .csd-craft-hero-right {
+          min-width: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .csd-craft-hero-visual {
+          width: 100%;
+          max-width: 640px;
+          border-radius: 20px;
+          overflow: hidden;
+          filter: drop-shadow(0 28px 54px rgba(2, 5, 16, 0.55));
+          transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .csd-craft-hero-visual:hover {
+          transform: translateY(-4px);
+        }
+        .csd-craft-hero-visual img {
+          width: 100%;
+          height: auto;
+          display: block;
+          object-fit: contain;
+        }
         .csd-craft-breadcrumb {
-          margin-bottom: 18px;
+          margin-bottom: 22px;
         }
         .csd-craft-breadcrumb nav,
         .csd-craft-breadcrumb a,
         .csd-craft-breadcrumb span {
-          color: rgba(226, 232, 255, 0.7) !important;
+          color: rgba(226, 232, 255, 0.72) !important;
         }
         .csd-craft-back {
           display: inline-flex;
@@ -294,7 +326,7 @@ export default function CaseStudyDetail() {
           font-weight: 600;
           color: rgba(255, 255, 255, 0.78);
           text-decoration: none;
-          margin-bottom: 20px;
+          margin-bottom: 24px;
           transition: color 0.2s ease, transform 0.2s ease;
         }
         .csd-craft-back:hover {
@@ -306,7 +338,7 @@ export default function CaseStudyDetail() {
           align-items: center;
           flex-wrap: wrap;
           gap: 12px;
-          margin-bottom: 18px;
+          margin-bottom: 22px;
         }
         .csd-craft-badge {
           border-radius: 9999px;
@@ -324,23 +356,23 @@ export default function CaseStudyDetail() {
           font-weight: 700;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: rgba(203, 213, 255, 0.72);
+          color: rgba(203, 213, 255, 0.74);
         }
         .csd-craft-h1 {
-          margin: 0 0 18px 0;
-          font-size: clamp(32px, 4.1vw, 56px);
+          margin: 0 0 22px 0;
+          font-size: clamp(30px, 3.6vw, 48px);
           font-weight: 700;
-          line-height: 1.08;
+          line-height: 1.1;
           letter-spacing: -0.025em;
           color: #FFFFFF;
-          max-width: 960px;
+          max-width: 680px;
         }
         .csd-craft-lead {
-          margin: 0 0 28px 0;
+          margin: 0 0 34px 0;
           font-size: 16.5px;
-          line-height: 1.65;
-          color: rgba(226, 232, 255, 0.82);
-          max-width: 740px;
+          line-height: 1.68;
+          color: rgba(226, 232, 255, 0.84);
+          max-width: 620px;
         }
         .csd-craft-hero-actions {
           display: flex;
@@ -872,6 +904,13 @@ export default function CaseStudyDetail() {
         }
 
         @media (max-width: 1024px) {
+          .csd-craft-hero-grid {
+            grid-template-columns: 1fr;
+            gap: 36px;
+          }
+          .csd-craft-hero-visual {
+            max-width: 580px;
+          }
           .csd-craft-grid-12 {
             grid-template-columns: 1fr;
             gap: 36px;
@@ -902,54 +941,69 @@ export default function CaseStudyDetail() {
       <section className="csd-craft-hero">
         <div className="csd-craft-hero-glow" aria-hidden="true" />
         <div className="csd-craft-container">
-          <div className="csd-craft-breadcrumb">
-            <Breadcrumb items={breadcrumbs} />
-          </div>
+          <div className="csd-craft-hero-grid">
+            <div className="csd-craft-hero-left">
+              <div className="csd-craft-breadcrumb">
+                <Breadcrumb items={breadcrumbs} />
+              </div>
 
-          <Link to="/case-studies" className="csd-craft-back">
-            <ArrowLeft size={15} />
-            <span>Back to all products</span>
-          </Link>
-
-          <div className="csd-craft-meta-strip">
-            <span className="csd-craft-badge">{caseItem.categoryLabel || 'Production'}</span>
-            <span className="csd-craft-index-meta">
-              {String(projectIndex).padStart(2, '0')} · {caseItem.industry} · {caseItem.timeline}
-            </span>
-          </div>
-
-          <h1 className="csd-craft-h1">{caseItem.title}</h1>
-
-          <p className="csd-craft-lead">{caseItem.heroSummary || caseItem.desc}</p>
-
-          <div className="csd-craft-hero-actions">
-            {externalLive ? (
-              <a
-                href={caseItem.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="csd-craft-btn-primary"
-              >
-                <span>Open Live Product</span>
-                <ArrowUpRight size={16} />
-              </a>
-            ) : (
-              <Link
-                to={caseItem.internalRoute || '/get-a-free-quote'}
-                className="csd-craft-btn-primary"
-              >
-                <span>Explore Live System</span>
-                <ArrowRight size={16} />
+              <Link to="/case-studies" className="csd-craft-back">
+                <ArrowLeft size={15} />
+                <span>Back to all products</span>
               </Link>
-            )}
 
-            <Link
-              to={`/contact-us?need=${encodeURIComponent(caseItem.categoryLabel || 'Custom Software')}`}
-              className="csd-craft-btn-secondary"
-            >
-              <span>Discuss a similar project</span>
-              <ArrowRight size={15} />
-            </Link>
+              <div className="csd-craft-meta-strip">
+                <span className="csd-craft-badge">{caseItem.categoryLabel || 'Production'}</span>
+                <span className="csd-craft-index-meta">
+                  {String(projectIndex).padStart(2, '0')} · {caseItem.industry} · {caseItem.timeline}
+                </span>
+              </div>
+
+              <h1 className="csd-craft-h1">{caseItem.title}</h1>
+
+              <p className="csd-craft-lead">{caseItem.heroSummary || caseItem.desc}</p>
+
+              <div className="csd-craft-hero-actions">
+                {externalLive ? (
+                  <a
+                    href={caseItem.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="csd-craft-btn-primary"
+                  >
+                    <span>Open Live Product</span>
+                    <ArrowUpRight size={16} />
+                  </a>
+                ) : (
+                  <Link
+                    to={caseItem.internalRoute || '/get-a-free-quote'}
+                    className="csd-craft-btn-primary"
+                  >
+                    <span>Explore Live System</span>
+                    <ArrowRight size={16} />
+                  </Link>
+                )}
+
+                <Link
+                  to={`/contact-us?need=${encodeURIComponent(caseItem.categoryLabel || 'Custom Software')}`}
+                  className="csd-craft-btn-secondary"
+                >
+                  <span>Discuss a similar project</span>
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
+
+            <div className="csd-craft-hero-right">
+              <div className="csd-craft-hero-visual">
+                <img
+                  src={caseItem.heroImage || caseItem.image}
+                  alt={`${caseItem.title} multi-device showcase`}
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
