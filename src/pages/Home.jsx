@@ -6,7 +6,7 @@ import { caseStudies } from '../data/caseStudiesData';
 import MutedYoutubeEmbed from '../components/MutedYoutubeEmbed';
 
 const FaqSection = React.lazy(() => import('../components/FaqSection'));
-const HeroBentoShowcase = React.lazy(() => import('../components/HeroBentoShowcase'));
+import { HeroInteractiveStage } from '../../HeroInteractiveStage';
 
 // ─── ICONS ─────────────────────────────────────────────────────────────────
 const IconAI = () => (
@@ -371,61 +371,6 @@ const RESOURCE_CATALOG_DEFAULTS = [
 const RESOURCE_META_MAP = new Map(RESOURCE_CATALOG_DEFAULTS.map((item) => [item.slug, item]));
 
 // ─── MAIN HOME ────────────────────────────────────────────────────────────
-function DeferredHeroShowcase() {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    let timer = null;
-    const enable = () => {
-      setReady(true);
-      cleanup();
-    };
-    const cleanup = () => {
-      if (timer) clearTimeout(timer);
-      window.removeEventListener('pointerdown', enable);
-      window.removeEventListener('keydown', enable);
-    };
-
-    window.addEventListener('pointerdown', enable, { passive: true, once: true });
-    window.addEventListener('keydown', enable, { passive: true, once: true });
-
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(() => {
-        timer = setTimeout(enable, 700);
-      }, { timeout: 1100 });
-    } else {
-      timer = setTimeout(enable, 900);
-    }
-
-    return cleanup;
-  }, []);
-
-  const instantFrame = (
-    <div className="nd-hero-bento-stage" aria-hidden="true">
-      <div className="nd-hero-3d-wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <img
-          src="/images/home-hero-frame.webp"
-          alt="NovaDesk Web, Mobile and AI Architecture"
-          width="1120"
-          height="780"
-          fetchPriority="high"
-          decoding="async"
-          style={{ width: '100%', height: 'auto', maxHeight: '100%', objectFit: 'contain', display: 'block' }}
-        />
-      </div>
-    </div>
-  );
-
-  if (!ready) {
-    return instantFrame;
-  }
-
-  return (
-    <React.Suspense fallback={instantFrame}>
-      <HeroBentoShowcase />
-    </React.Suspense>
-  );
-}
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState('ai');
@@ -929,22 +874,42 @@ export default function Home() {
         }
 
         /* RIGHT SIDE — THREE.JS 3D HERO SHOWCASE (From hero-3d.html) */
-        .nd-hero-bento-stage {
-          position: relative;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+        .nd-atlas-stage { position: relative; width: 100%; max-width: 780px; overflow: visible; }
+        .nd-atlas-art { position: relative; height: clamp(350px, 40vw, 620px); overflow: visible; }
+        .nd-atlas-art > img {
+          position: absolute;
+          inset: 0;
           width: 100%;
+          height: 100%;
+          display: block;
+          object-fit: contain;
         }
-        .nd-hero-3d-wrap {
-          width: 100%;
-          max-width: 840px;
-          height: 660px;
+        .nd-atlas-canvas {
+          position: absolute;
+          top: -160px;
+          bottom: -160px;
+          left: -220px;
+          right: -220px;
+          width: calc(100% + 440px);
+          height: calc(100% + 320px);
+          pointer-events: none;
         }
-        .nd-hero-3d-wrap canvas {
+        .nd-atlas-canvas canvas {
           display: block;
           width: 100%;
           height: 100%;
+        }
+        .nd-atlas-toggle {
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          padding: 8px 16px;
+          border-radius: 24px;
+          border: 1px solid #c4cdf3;
+          background: white;
+          color: #2825c5;
+          cursor: pointer;
         }
         .nd-eyebrow { 
           display: inline-flex; 
@@ -3977,7 +3942,6 @@ export default function Home() {
           .nd-industry-tags { justify-content: center !important; margin: 0 auto 28px auto !important; }
           .nd-cta-row { justify-content: center !important; margin: 0 auto !important; }
           .nd-hero-trust-strip { justify-content: center !important; }
-          .nd-hero-bento-stage { min-height: auto !important; align-items: center !important; }
           .nd-bento-3d-group { transform: none !important; }
 
           .nd-stats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
@@ -4015,7 +3979,7 @@ export default function Home() {
         @media (max-width:768px) {
           .nd-hero { padding: 28px 0 36px 0 !important; }
           .nd-hero-inner { padding: 0 16px !important; gap: 24px !important; }
-          .nd-hero-3d-wrap { width: 100% !important; max-width: 440px !important; height: 350px !important; }
+          .nd-atlas-art { height: clamp(280px, 84vw, 350px); }
           .nd-eyebrow { font-size: 11px !important; padding: 5px 12px !important; margin: 0 auto 14px auto !important; }
           .nd-h1 { font-size: 32px !important; letter-spacing: -1px !important; line-height: 1.15 !important; margin-bottom: 12px !important; }
           .nd-typing-box { padding: 6px 16px !important; border-radius: 12px !important; margin: 0 auto 16px auto !important; }
@@ -4624,7 +4588,7 @@ export default function Home() {
               </div>
             </div>
 
-            <DeferredHeroShowcase />
+            <HeroInteractiveStage />
           </div>
         </section>
 

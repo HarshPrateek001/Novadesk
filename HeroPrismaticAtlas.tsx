@@ -69,8 +69,12 @@ export function HeroPrismaticAtlas({ interactive, onReady }: { interactive: bool
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
+    const parentEl = container.parentElement;
+    const baseW = parentEl?.clientWidth || width;
+    const baseH = parentEl?.clientHeight || height;
+    const baseAspect = baseW / Math.max(baseH, 1);
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 0, 6.7 / Math.min(1, camera.aspect));
+    camera.position.set(0, 0, (6.7 * (height / Math.max(baseH, 1))) / Math.min(1, baseAspect));
 
     // Soft, luminous lighting rig so facets blend smoothly into the light backdrop
     const hemi = new THREE.HemisphereLight(0xeaf3ff, 0x19255d, 1.55);
@@ -361,8 +365,11 @@ export function HeroPrismaticAtlas({ interactive, onReady }: { interactive: bool
       if (!container) return;
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
+      const pW = container.parentElement?.clientWidth || w;
+      const pH = container.parentElement?.clientHeight || h;
+      const pAspect = pW / Math.max(pH, 1);
       camera.aspect = w / h;
-      camera.position.z = 6.7 / Math.min(1, camera.aspect);
+      camera.position.z = (6.7 * (h / Math.max(pH, 1))) / Math.min(1, pAspect);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
@@ -563,5 +570,5 @@ export function HeroPrismaticAtlas({ interactive, onReady }: { interactive: bool
     };
   }, [onReady]);
 
-  return <div ref={containerRef} className="nd-atlas-canvas" style={{touchAction: interactive ? 'none' : 'pan-y', cursor: interactive ? (dragging ? 'grabbing' : 'grab') : 'default'}} />;
+  return <div ref={containerRef} className="nd-atlas-canvas" style={{touchAction: interactive ? 'none' : 'pan-y', cursor: interactive ? (dragging ? 'grabbing' : 'grab') : 'default', pointerEvents: interactive ? 'auto' : 'none'}} />;
 }
