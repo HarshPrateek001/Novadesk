@@ -3,8 +3,6 @@ import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Breadcrumb from '../components/Breadcrumb';
 
-const AboutHero3DSphere = React.lazy(() => import('../components/AboutHero3DSphere'));
-
 const ArrowRight = ({ size = 16 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M5 12h14M12 5l7 7-7 7" />
@@ -117,37 +115,6 @@ const TECH_GROUPS = [
 ];
 
 export default function AboutUs() {
-  const [interactive3D, setInteractive3D] = useState(false);
-  const [mount3D, setMount3D] = useState(false);
-
-  useEffect(() => {
-    let timer = null;
-    const enable = () => {
-      setMount3D(true);
-      cleanup();
-    };
-    const cleanup = () => {
-      if (timer) clearTimeout(timer);
-      window.removeEventListener('pointerdown', enable);
-      window.removeEventListener('scroll', enable);
-      window.removeEventListener('keydown', enable);
-    };
-
-    window.addEventListener('pointerdown', enable, { passive: true, once: true });
-    window.addEventListener('scroll', enable, { passive: true, once: true });
-    window.addEventListener('keydown', enable, { passive: true, once: true });
-
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(() => {
-        timer = setTimeout(enable, 350);
-      }, { timeout: 700 });
-    } else {
-      timer = setTimeout(enable, 450);
-    }
-
-    return cleanup;
-  }, []);
-
   const breadcrumbs = [
     { name: 'Home', url: '/' },
     { name: 'About Us', url: '/about-us' },
@@ -383,8 +350,8 @@ export default function AboutUs() {
           position: relative;
           z-index: 2;
           display: grid;
-          grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-          gap: 56px;
+          grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+          gap: 48px;
           align-items: center;
         }
         .au2-kicker {
@@ -501,43 +468,82 @@ export default function AboutUs() {
           position: relative;
           display: flex;
           justify-content: center;
-          align-items: center;
-          min-height: 460px;
+          align-items: flex-end;
           width: 100%;
           z-index: 3;
         }
-        .au2-hero-3d-stage {
+        .au2-founder-hero-frame {
           position: relative;
           width: 100%;
-          height: 480px;
-          max-width: 540px;
-        }
-        .au2-hero-copy {
-          transition: opacity 0.35s ease, filter 0.35s ease;
-        }
-        .au2-hero--3d-active .au2-hero-copy {
-          opacity: 0.16;
-          filter: blur(1px);
-          pointer-events: none;
-        }
-        .au2-hero--3d-active .au2-hero-visual {
-          z-index: 8;
-        }
-        .au2-btn-3d {
-          display: inline-flex;
+          max-width: 430px;
+          padding: 24px 24px 0;
+          border-radius: 28px;
+          background: linear-gradient(165deg, rgba(255, 255, 255, 0.09) 0%, rgba(46, 41, 255, 0.14) 55%, rgba(6, 9, 28, 0.65) 100%);
+          border: 1px solid rgba(165, 180, 255, 0.24);
+          box-shadow: 0 28px 64px rgba(3, 6, 22, 0.55);
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
           align-items: center;
-          gap: 8px;
-          padding: 13px 20px;
-          border-radius: 9999px;
-          border: 1px solid rgba(147, 168, 255, 0.45);
-          background: rgba(46, 41, 255, 0.28);
-          color: #E0E7FF;
+        }
+        .au2-founder-hero-halo {
+          position: absolute;
+          top: 12%;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 320px;
+          height: 320px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(79, 93, 255, 0.55) 0%, rgba(56, 189, 248, 0.22) 48%, transparent 72%);
+          pointer-events: none;
+          z-index: 0;
+        }
+        .au2-founder-hero-img {
+          position: relative;
+          z-index: 1;
+          width: 100%;
+          max-width: 370px;
+          height: auto;
+          display: block;
+          object-fit: contain;
+          filter: drop-shadow(0 18px 34px rgba(4, 8, 28, 0.52));
+        }
+        .au2-founder-hero-tag {
+          position: absolute;
+          bottom: 16px;
+          left: 16px;
+          right: 16px;
+          z-index: 2;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 11px 16px;
+          border-radius: 14px;
+          background: rgba(7, 11, 32, 0.88);
+          border: 1px solid rgba(165, 180, 255, 0.24);
+        }
+        .au2-founder-hero-name {
           font-size: 14px;
           font-weight: 700;
-          font-family: inherit;
-          cursor: pointer;
-          backdrop-filter: blur(10px);
-          transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+          color: #FFFFFF;
+          line-height: 1.2;
+        }
+        .au2-founder-hero-role {
+          font-size: 11.5px;
+          color: #A5B4FF;
+          font-weight: 500;
+          margin-top: 2px;
+        }
+        .au2-founder-hero-live {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 11px;
+          font-weight: 700;
+          color: #4ADE80;
+          white-space: nowrap;
+        }
         }
         .au2-btn-3d:hover {
           transform: translateY(-2px);
@@ -1049,8 +1055,8 @@ export default function AboutUs() {
         }
       `}</style>
 
-      {/* ─── 1. DARK ROYAL-BLUE HERO + INTERACTIVE THREE.JS SPHERE ──── */}
-      <section className={`au2-hero ${interactive3D ? 'au2-hero--3d-active' : ''}`}>
+      {/* ─── 1. DARK ROYAL-BLUE HERO + FOUNDER PORTRAIT ──────────────── */}
+      <section className="au2-hero">
         <div className="au2-hero-glow" aria-hidden="true" />
         <div className="au2-hero-glow-2" aria-hidden="true" />
         <div className="au2-container" style={{ position: 'relative', zIndex: 2 }}>
@@ -1086,16 +1092,6 @@ export default function AboutUs() {
                   <span>See our work</span>
                   <ArrowUpRight size={17} />
                 </Link>
-                <button
-                  type="button"
-                  className="au2-btn-3d"
-                  onClick={() => {
-                    setMount3D(true);
-                    setInteractive3D(true);
-                  }}
-                >
-                  <span>Interact with 3D</span>
-                </button>
               </div>
 
               <div className="au2-hero-trust">
@@ -1115,37 +1111,30 @@ export default function AboutUs() {
             </div>
 
             <div className="au2-hero-visual">
-              <div className="au2-hero-3d-stage">
-                {mount3D ? (
-                  <React.Suspense
-                    fallback={
-                      <div className="au2-hero-orb-stage" aria-hidden="true">
-                        <div className="au2-hero-orb-core" />
-                        <div className="au2-hero-orb-ring" />
-                      </div>
-                    }
-                  >
-                    <AboutHero3DSphere interactive={interactive3D} />
-                  </React.Suspense>
-                ) : (
-                  <div className="au2-hero-orb-stage" aria-hidden="true">
-                    <div className="au2-hero-orb-core" />
-                    <div className="au2-hero-orb-ring" />
+              <div className="au2-founder-hero-frame">
+                <div className="au2-founder-hero-halo" aria-hidden="true" />
+                <img
+                  src="/hero-my-image.webp"
+                  alt="Harsh Prateek — Founder & Principal Engineer at NovaDesk"
+                  width="370"
+                  height="460"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="au2-founder-hero-img"
+                />
+                <div className="au2-founder-hero-tag">
+                  <div>
+                    <div className="au2-founder-hero-name">Harsh Prateek</div>
+                    <div className="au2-founder-hero-role">Founder &amp; Principal Engineer</div>
                   </div>
-                )}
+                  <div className="au2-founder-hero-live">
+                    <span className="au2-live-dot" aria-hidden="true" />
+                    <span>Founder-Led</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-
-          {interactive3D && (
-            <button
-              type="button"
-              className="au2-3d-exit-bar"
-              onClick={() => setInteractive3D(false)}
-            >
-              <span>× Exit 3D Mode (Drag / Click Active)</span>
-            </button>
-          )}
         </div>
       </section>
 
