@@ -289,14 +289,14 @@ export function initSpeedBooster() {
     }
   }, { passive: true });
 
-  // Perform non-intrusive DOM image optimization after mount
+  // Perform non-intrusive DOM image optimization after mount.
+  // Route prefetching runs strictly on user intent (hover/mousedown/touchstart)
+  // so initial page load & critical network chain remain 100% clean.
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       optimizeDomImages();
-      scheduleIdleRouteWarming();
     }, { once: true });
   } else {
     optimizeDomImages();
-    scheduleIdleRouteWarming();
   }
 }

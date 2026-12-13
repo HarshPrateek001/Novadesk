@@ -1120,10 +1120,12 @@ export default function AboutUs() {
               <div className="au2-founder-stage">
                 <div className="au2-founder-spotlight" aria-hidden="true" />
                 <img
-                  src="/hero-my-image.webp"
+                  src="/hero-my-image-sm.webp"
+                  srcSet="/hero-my-image-sm.webp 440w, /hero-my-image.webp 760w"
+                  sizes="(max-width: 1080px) 380px, 422px"
                   alt="Harsh Prateek — Founder and CTO at NOVA DESK"
                   width="380"
-                  height="472"
+                  height="507"
                   fetchPriority="high"
                   decoding="async"
                   className="au2-founder-hero-img"
