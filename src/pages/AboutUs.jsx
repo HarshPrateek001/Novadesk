@@ -1045,6 +1045,7 @@ export default function AboutUs() {
         @media (max-width: 640px) {
           .au2-container { padding: 0 18px; }
           .au2-hero { padding: 104px 0 44px; }
+          .au2-hero-visual { display: none; }
           .au2-hero-actions a { width: 100%; justify-content: center; }
           .au2-section-body { padding-top: 40px; }
           .au2-story,
