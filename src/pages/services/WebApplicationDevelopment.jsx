@@ -323,10 +323,10 @@ export default function WebApplicationDevelopment() {
   return (
     <div className="fs-page">
       <SEO 
-        title="Custom Web Application Development Company | NovaDesk"
-        description="Senior engineering squads building high-performance custom web applications, SaaS platforms, and enterprise cloud portals with guaranteed 100% IP ownership."
+        title="Custom Web Application Development Company & Service | NovaDesk"
+        description="Custom web application development company & service building high-performance SaaS platforms, enterprise web solutions, and cloud portals with 100% IP ownership."
         url="/services/web-application-development"
-        keywords="Web Application Development Company Kolkata, Custom Web App Development Services Kolkata, SaaS Application Development Agency Kolkata, Hire Full Stack Developers Kolkata, Next.js Web Application Engineering Kolkata, Cloud Portal Software Kolkata, NovaDesk Web Apps"
+        keywords="custom web application development company, web application development service, website and software development company, enterprise web solutions, Web Application Development Company Kolkata, NovaDesk Web Apps"
         schema={[serviceSchema, faqSchema, webPageSchema]}
         breadcrumbs={breadcrumbs}
       >

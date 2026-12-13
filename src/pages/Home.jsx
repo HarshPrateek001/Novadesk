@@ -757,9 +757,9 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="NovaDesk | Software Development Agency in Kolkata — Websites, Apps & AI"
-        description="Top software development agency in Kolkata serving West Bengal, Bihar, Odisha & UP. Custom websites, AI apps, SaaS & ERP with 100% code ownership. Book a call."
-        keywords="Software Development Agency in Kolkata, Custom Software Development Company Kolkata, Web Development Agency Kolkata, AI Software Development Kolkata, Mobile App Development Agency Kolkata, SaaS & ERP Developers Kolkata, Software Company in West Bengal, Software Development Company Bihar, Web & App Development Odisha, Software Development Agency Uttar Pradesh, Hire Software Developers Kolkata, NovaDesk Kolkata"
+        title="NovaDesk | Custom Software, Mobile App & AI Development Company in Kolkata, India"
+        description="NovaDesk is a custom software development company, mobile app development agency & AI app development partner in Kolkata, India. SaaS, web apps & 100% code ownership."
+        keywords="custom software development company, mobile app development company, app development companies, ai app development company, saas product development, software development agency, software development company near me, custom web application development company, Software Development Agency in Kolkata, Custom Software Development Company Kolkata, NovaDesk"
         url="/"
         canonical="https://www.novadesk.site/"
         schema={jsonLdSchema}

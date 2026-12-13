@@ -83,10 +83,10 @@ export default function AiDevelopment() {
   return (
     <div className="nd-service-page">
       <SEO 
-        title="AI Development Company | Generative AI & Intelligent Systems"
-        description="NovaDesk is a premier AI development company engineering custom generative AI systems, enterprise chatbots, RAG vector pipelines, and autonomous workflows. Get a free AI consultation."
+        title="AI App Development Company in India | Custom AI & Automation | NovaDesk"
+        description="NovaDesk is a custom AI app development company in India engineering generative AI systems, enterprise chatbots, RAG pipelines, and AI development solutions."
         url="/services/ai-development"
-        keywords="Custom AI Development Company Kolkata, Generative AI Development Partners Kolkata, Enterprise RAG Solutions Kolkata, Agentic AI Workflow Automation Kolkata, Model Context Protocol MCP Integration Kolkata, Hire AI Software Engineers Kolkata, Best AI Development Agency in Kolkata India, Agentic AI Workflows India, NovaDesk AI Solutions"
+        keywords="ai app development company, ai app development company in india, custom ai development company, ai development solutions, ai software development, Custom AI Development Company Kolkata, Agentic AI Workflows India, NovaDesk AI Solutions"
         schema={[serviceSchema, faqSchema]}
         breadcrumbs={breadcrumbs}
       />
