@@ -198,11 +198,22 @@ function scheduleIdleRouteWarming() {
     }
   }
 
-  // Defer route warming until 6000ms idle so initial paint & TBT remain 0ms
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(() => warmNext(), { timeout: 6000 });
+  // Wait until window 'load' + 3.5s settle before background route warming
+  // so initial LCP & critical network chain stay 100% clean
+  const startAfterLoad = () => {
+    setTimeout(() => {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(() => warmNext(), { timeout: 2000 });
+      } else {
+        warmNext();
+      }
+    }, 3500);
+  };
+
+  if (document.readyState === 'complete') {
+    startAfterLoad();
   } else {
-    setTimeout(() => warmNext(), 6000);
+    window.addEventListener('load', startAfterLoad, { once: true });
   }
 }
 
