@@ -268,8 +268,9 @@ export function HeroPrismaticAtlas({ interactive, onReady }: { interactive: bool
     let interactiveBlend = 0;
     let isVisible = true;
     let rafId = 0;
-    let introStart = -1;
-    const introDuration = 1.65;
+    let introElapsed = 0;
+    let lastFrameT = -1;
+    const introDuration = 2.6;
     let introDone = prefersReduced;
 
     if (!prefersReduced) {
@@ -417,6 +418,8 @@ export function HeroPrismaticAtlas({ interactive, onReady }: { interactive: bool
       if (!isVisible || document.hidden) return;
 
       const t = nowMs * 0.001;
+      const frameDt = lastFrameT < 0 ? 0.016 : Math.min(Math.max(t - lastFrameT, 0), 0.033);
+      lastFrameT = t;
 
       if (!isDragging) {
         atlasGroup.rotation.y += velY;
@@ -431,11 +434,13 @@ export function HeroPrismaticAtlas({ interactive, onReady }: { interactive: bool
       }
 
       // Smoothly transition between initial exploded intro -> assembled hero, and passive <-> interactive mode
-      if (introStart < 0) introStart = t;
-      const introElapsed = Math.max(0, t - introStart);
+      if (!introDone) {
+        introElapsed = Math.min(introElapsed + frameDt, introDuration);
+      }
       const introRaw = prefersReduced ? 1 : Math.min(introElapsed / introDuration, 1);
-      const introEase = 1 - Math.pow(1 - introRaw, 3);
+      const introEase = 0.5 - 0.5 * Math.cos(Math.PI * introRaw);
       const explodeFactor = 1 - introEase;
+      const fadeIn = prefersReduced ? 1 : Math.min(introElapsed / 0.55, 1);
       const introActive = !introDone;
       if (introRaw >= 1) introDone = true;
 
@@ -445,7 +450,9 @@ export function HeroPrismaticAtlas({ interactive, onReady }: { interactive: bool
       if (blendChanging || introActive) {
         if (blendChanging) interactiveBlend += blendDiff * 0.1;
         atlasGroup.scale.setScalar(1 + interactiveBlend * 0.16 + explodeFactor * 0.45);
-        panelMat.opacity = 0.34 + interactiveBlend * 0.16;
+        panelMat.opacity = (0.34 + interactiveBlend * 0.16) * fadeIn;
+        frameMat.opacity = 0.34 * fadeIn;
+        coreLineMat.opacity = 0.36 * fadeIn;
         panelMat.metalness = 0.12 + interactiveBlend * 0.08;
         panelMat.roughness = 0.28 - interactiveBlend * 0.06;
         panelMat.emissiveIntensity = 0.28 + interactiveBlend * 0.08 + explodeFactor * 0.25;
