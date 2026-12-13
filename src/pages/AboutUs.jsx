@@ -468,38 +468,86 @@ export default function AboutUs() {
           position: relative;
           display: flex;
           flex-direction: column;
-          justify-content: flex-end;
+          justify-content: center;
           align-items: center;
           width: 100%;
           z-index: 3;
+          padding-bottom: 18px;
+        }
+        .au2-founder-stage {
+          position: relative;
+          width: 100%;
+          max-width: 430px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        .au2-founder-spotlight {
+          position: absolute;
+          top: 10%;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 340px;
+          height: 340px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(99, 102, 241, 0.42) 0%, rgba(46, 41, 255, 0.18) 48%, transparent 74%);
+          border: 1px solid rgba(165, 180, 255, 0.18);
+          pointer-events: none;
+          z-index: 0;
+        }
+        .au2-founder-spotlight::after {
+          content: '';
+          position: absolute;
+          inset: -24px;
+          border-radius: 50%;
+          border: 1px dashed rgba(147, 168, 255, 0.22);
         }
         .au2-founder-hero-img {
           position: relative;
           z-index: 1;
           width: 100%;
-          max-width: 400px;
+          max-width: 380px;
           height: auto;
           display: block;
           object-fit: contain;
-          filter: drop-shadow(0 22px 42px rgba(3, 6, 22, 0.55));
+          -webkit-mask-image: linear-gradient(to bottom, #000000 72%, transparent 99%);
+          mask-image: linear-gradient(to bottom, #000000 72%, transparent 99%);
+          filter: drop-shadow(0 18px 36px rgba(3, 6, 22, 0.55));
         }
-        .au2-founder-hero-caption {
-          margin-top: 16px;
-          text-align: center;
+        .au2-founder-hero-pill {
+          position: relative;
+          z-index: 2;
+          margin-top: -34px;
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          padding: 11px 22px;
+          border-radius: 9999px;
+          background: rgba(8, 12, 36, 0.9);
+          border: 1px solid rgba(165, 180, 255, 0.28);
+          box-shadow: 0 16px 36px rgba(3, 6, 22, 0.55);
+          text-align: left;
+        }
+        .au2-founder-hero-dot {
+          width: 9px;
+          height: 9px;
+          border-radius: 50%;
+          background: #4ADE80;
+          box-shadow: 0 0 10px rgba(74, 222, 128, 0.8);
+          flex-shrink: 0;
         }
         .au2-founder-hero-name {
-          font-size: 18px;
+          font-size: 14.5px;
           font-weight: 700;
           color: #FFFFFF;
-          letter-spacing: -0.01em;
-          line-height: 1.25;
+          line-height: 1.2;
         }
         .au2-founder-hero-role {
-          font-size: 14px;
+          font-size: 12px;
           font-weight: 600;
           color: #A5B4FF;
-          letter-spacing: 0.04em;
-          margin-top: 4px;
+          letter-spacing: 0.02em;
+          margin-top: 2px;
         }
         }
         .au2-btn-3d:hover {
@@ -1068,18 +1116,24 @@ export default function AboutUs() {
             </div>
 
             <div className="au2-hero-visual">
-              <img
-                src="/hero-my-image.webp"
-                alt="Harsh Prateek — Founder and CTO at NOVA DESK"
-                width="400"
-                height="497"
-                fetchPriority="high"
-                decoding="async"
-                className="au2-founder-hero-img"
-              />
-              <div className="au2-founder-hero-caption">
-                <div className="au2-founder-hero-name">Harsh Prateek</div>
-                <div className="au2-founder-hero-role">Founder and CTO at NOVA DESK</div>
+              <div className="au2-founder-stage">
+                <div className="au2-founder-spotlight" aria-hidden="true" />
+                <img
+                  src="/hero-my-image.webp"
+                  alt="Harsh Prateek — Founder and CTO at NOVA DESK"
+                  width="380"
+                  height="472"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="au2-founder-hero-img"
+                />
+                <div className="au2-founder-hero-pill">
+                  <span className="au2-founder-hero-dot" aria-hidden="true" />
+                  <div>
+                    <div className="au2-founder-hero-name">Harsh Prateek</div>
+                    <div className="au2-founder-hero-role">Founder and CTO at NOVA DESK</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
