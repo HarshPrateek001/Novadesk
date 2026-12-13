@@ -264,7 +264,7 @@ export function HeroPrismaticAtlas({ interactive, onReady }: { interactive: bool
     let interactiveBlend = 0;
     let isVisible = true;
     let rafId = 0;
-    const introStart = performance.now() * 0.001;
+    let introStart = -1;
     const introDuration = 1.65;
     let introDone = prefersReduced;
 
@@ -424,6 +424,7 @@ export function HeroPrismaticAtlas({ interactive, onReady }: { interactive: bool
       }
 
       // Smoothly transition between initial exploded intro -> assembled hero, and passive <-> interactive mode
+      if (introStart < 0) introStart = t;
       const introElapsed = Math.max(0, t - introStart);
       const introRaw = prefersReduced ? 1 : Math.min(introElapsed / introDuration, 1);
       const introEase = 1 - Math.pow(1 - introRaw, 3);
