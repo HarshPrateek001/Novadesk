@@ -68,11 +68,11 @@ const ArrowRightIcon = () => (
 );
 
 const LogoIconWhite = () => (
-  <svg 
-    width="40" 
-    height="28" 
-    viewBox="-14 -14 196 140" 
-    fill="none" 
+  <svg
+    width="40"
+    height="28"
+    viewBox="-14 -14 196 140"
+    fill="none"
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
     style={{ flexShrink: 0 }}

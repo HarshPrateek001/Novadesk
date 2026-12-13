@@ -18,27 +18,6 @@ const ArrowRight = ({ size = 16 }) => (
   </svg>
 );
 
-const CheckCircleIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2E29FF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-    <polyline points="22 4 12 14.01 9 11.01" />
-  </svg>
-);
-
-const CloseIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <line x1="18" y1="6" x2="6" y2="18" />
-    <line x1="6" y1="6" x2="18" y2="18" />
-  </svg>
-);
-
-const LayersIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E29FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <polygon points="12 2 2 7 12 12 22 7 12 2" />
-    <polyline points="2 17 12 22 22 17" />
-    <polyline points="2 12 12 17 22 12" />
-  </svg>
-);
 
 function WorkCardMedia({ youtubeId, video, images, fallbackImage, alt }) {
   const slides = Array.isArray(images) && images.length > 0 ? images : [fallbackImage];
@@ -142,27 +121,11 @@ const filterCategories = [
 
 export default function CaseStudies() {
   const [filter, setFilter] = useState('all');
-  const [selectedCase, setSelectedCase] = useState(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  useEffect(() => {
-    if (selectedCase) {
-      document.body.style.overflow = 'hidden';
-      const handleKeyDown = (e) => {
-        if (e.key === 'Escape') setSelectedCase(null);
-      };
-      window.addEventListener('keydown', handleKeyDown);
-      return () => {
-        document.body.style.overflow = '';
-        window.removeEventListener('keydown', handleKeyDown);
-      };
-    }
-    document.body.style.overflow = '';
-    return undefined;
-  }, [selectedCase]);
 
   const breadcrumbs = [
     { name: 'Home', url: '/' },
@@ -593,20 +556,6 @@ export default function CaseStudies() {
           align-items: center;
           gap: 14px;
         }
-        .cs-craft-arch-btn {
-          background: none;
-          border: none;
-          padding: 0;
-          font-family: inherit;
-          font-size: 13px;
-          font-weight: 600;
-          color: #475569;
-          cursor: pointer;
-          transition: color 0.2s ease;
-        }
-        .cs-craft-arch-btn:hover {
-          color: #2E29FF;
-        }
         .cs-craft-live-link {
           display: inline-flex;
           align-items: center;
@@ -780,13 +729,6 @@ export default function CaseStudies() {
                         </Link>
 
                         <div className="cs-craft-secondary-actions">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedCase(project)}
-                            className="cs-craft-arch-btn"
-                          >
-                            Architecture
-                          </button>
                           {externalLive && !project.showProjectEnquiry ? (
                             <a
                               href={project.liveUrl}
@@ -814,115 +756,6 @@ export default function CaseStudies() {
       </section>
 
 
-      {/* ─── Technical Architecture Deep Dive Modal ─────────────────── */}
-      {selectedCase && (
-        <div
-          className="cs-modal-backdrop"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedCase(null);
-          }}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cs-modal-title"
-        >
-          <div className="cs-modal-window">
-            <div className="cs-modal-header">
-              <div>
-                <span className="cs-modal-badge">
-                  {selectedCase.categoryLabel} • {selectedCase.region}
-                </span>
-                <h3 id="cs-modal-title" className="cs-modal-title">
-                  {selectedCase.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedCase(null)}
-                className="cs-modal-close-btn"
-                aria-label="Close modal"
-              >
-                <CloseIcon />
-              </button>
-            </div>
-
-            <div className="cs-modal-body">
-              <div className="cs-modal-grid-2">
-                <div className="cs-modal-box">
-                  <h4>The Business Problem</h4>
-                  <p>{selectedCase.challengesSolutions[0].challengeDesc}</p>
-                </div>
-                <div className="cs-modal-solution-box">
-                  <h4>NovaDesk Engineered Solution</h4>
-                  <p>{selectedCase.challengesSolutions[0].solutionDesc}</p>
-                </div>
-              </div>
-
-              <div>
-                <div className="cs-modal-section-title">
-                  <CheckCircleIcon />
-                  <span>Verified Production Benchmarks</span>
-                </div>
-                <div className="cs-modal-stats">
-                  {selectedCase.metricsList.map((m, idx) => (
-                    <div key={idx} className="cs-stat-item">
-                      <div className="cs-stat-item-label">{m.label}</div>
-                      <div className="cs-stat-item-val" style={{ fontSize: '18px' }}>{m.val}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {selectedCase.architecture && (
-                <div>
-                  <div className="cs-modal-section-title">
-                    <LayersIcon />
-                    <span>Technical Architecture Blueprint</span>
-                  </div>
-                  <div className="cs-architecture-layer">
-                    {selectedCase.architecture.map((layer, idx) => (
-                      <div key={idx} className="cs-arch-row">
-                        <div className="cs-arch-layer-name">{layer.layer}</div>
-                        <div className="cs-arch-layer-detail">
-                          <strong>{layer.title}:</strong> {layer.detail}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {selectedCase.testimonial && (
-                <div className="cs-modal-testimonial">
-                  <p className="cs-modal-testimonial-quote">
-                    &ldquo;{selectedCase.testimonial.quote}&rdquo;
-                  </p>
-                  <div className="cs-modal-testimonial-author">
-                    {selectedCase.testimonial.author}
-                    <span className="cs-modal-testimonial-role">
-                      — {selectedCase.testimonial.role}, {selectedCase.testimonial.company}
-                    </span>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="cs-modal-footer">
-              <span className="cs-modal-footer-note">
-                Looking for detailed technical specs?
-              </span>
-              <Link
-                to={`/case-studies/${selectedCase.slug}`}
-                className="cs-btn-primary"
-                onClick={() => setSelectedCase(null)}
-                style={{ padding: '10px 20px', fontSize: '13.5px' }}
-              >
-                <span>Read Full Case Study</span>
-                <ArrowRight size={15} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

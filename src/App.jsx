@@ -127,7 +127,7 @@ export default function App() {
           <Header />
           <main style={{ flex: 1 }}>
             <ErrorBoundary>
-              <React.Suspense fallback={<div style={{height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px'}}>Loading...</div>}>
+              <React.Suspense fallback={null}>
                 <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/about-us" element={<AboutUs />} />
