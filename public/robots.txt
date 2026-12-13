@@ -38,6 +38,46 @@ Allow: /*.png
 Allow: /*.jpg
 Allow: /*.svg
 
+# Explicit Bing, MSN & Semrush Crawler Directives
+User-agent: bingbot
+Allow: /
+Allow: /*.js
+Allow: /*.css
+Allow: /*.webp
+Allow: /*.png
+Allow: /*.jpg
+Allow: /*.svg
+Disallow: /api/
+Disallow: /404
+Disallow: /*?fbclid=
+Disallow: /*?gclid=
+Disallow: /*?utm_
+Disallow: /*?&
+
+User-agent: msnbot
+Allow: /
+Allow: /*.js
+Allow: /*.css
+Allow: /*.webp
+Disallow: /api/
+Disallow: /404
+Disallow: /*?fbclid=
+Disallow: /*?gclid=
+Disallow: /*?utm_
+Disallow: /*?&
+
+User-agent: SemrushBot
+Allow: /
+Allow: /*.js
+Allow: /*.css
+Allow: /*.webp
+Disallow: /api/
+Disallow: /404
+Disallow: /*?fbclid=
+Disallow: /*?gclid=
+Disallow: /*?utm_
+Disallow: /*?&
+
 # Explicit AI Agent & LLM Crawler Permissions
 User-agent: GPTBot
 Allow: /
