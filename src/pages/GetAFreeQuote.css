@@ -1,0 +1,63 @@
+.quote-page {
+  --ink: #0a1034;
+  --accent: #2e29ff;
+  --border: #dce3f6;
+  background: #f7f9ff;
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
+}
+.quote-page .quote-wrap { width: min(90%, 1240px); margin-inline: auto; }
+.quote-page .quote-hero {
+  padding: 56px 0 54px;
+  border-bottom: 3px solid #3733ff;
+  background:
+    linear-gradient(#ffffff09 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, #ffffff09 1px, transparent 1px) 0 0 / 64px 64px,
+    radial-gradient(ellipse at 98% 45%, #3969ff59, transparent 45%),
+    linear-gradient(145deg, #060918, #0d1852 52%, #1b15d4);
+}
+.quote-hero .nd-breadcrumb-nav { margin-bottom: 20px; }
+.quote-hero .nd-breadcrumb-item :is(a,span), .quote-hero .nd-breadcrumb-item { color: #c1cbef; }
+.quote-hero .nd-breadcrumb-item a:hover { color: white; }
+.quote-hero h1 { font-size: clamp(38px, 4.6vw, 76px); margin: 0 0 16px; line-height: 1.1; color: white; letter-spacing: -.035em; font-weight: 700; }
+.quote-hero h1 span { background: linear-gradient(90deg,#9ab1ff,#49caff); background-clip: text; color: transparent; }
+.quote-hero p { color: #d3dcfa; font-size: clamp(16px,1.25vw,18px); line-height: 1.65; margin: 0; max-width: 620px; }
+.quote-page .quote-body { padding: 38px 0 84px; }
+.quote-page .quote-card { border: 1px solid var(--border); background: white; border-radius: 20px; box-shadow: 0 10px 36px #18266b08; padding: 0 clamp(24px,3vw,44px); }
+.quote-page .quote-group {
+  padding: 36px 0;
+  display: grid;
+  grid-template-columns: minmax(210px, .8fr) minmax(0, 2fr);
+  gap: clamp(28px,4vw,70px);
+}
+.quote-group + .quote-group, .quote-actions { border-top: 1px solid var(--border); }
+.quote-page .quote-heading svg { color: var(--accent); margin-bottom: 14px; display: block; }
+.quote-page .quote-heading h2 { font-size: 23px; letter-spacing: -.035em; line-height: 1.25; color: var(--ink); margin: 0 0 9px; }
+.quote-page .quote-heading p { color: #53617c; font-size: 14px; line-height: 1.65; margin: 0; max-width: 260px; }
+.quote-page .nd-quote-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 21px 24px; }
+.quote-page .nd-quote-input::placeholder { color: #72809a; }
+.quote-page .nd-quote-input:hover { border-color: #9badde !important; }
+.quote-page .nd-quote-input:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px #2e29ff14; }
+.quote-page .quote-brief { min-width: 0; display: grid; gap: 20px; }
+.quote-page .quote-drop { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; overflow-wrap: anywhere; }
+.quote-page .quote-drop p { margin: 0 !important; min-width: 0; }
+.quote-page .quote-drop button { background: #e8edff !important; color: #201bd3 !important; box-shadow: none !important; border-radius: 24px !important; }
+.quote-page .quote-drop svg { stroke: currentColor; }
+.quote-page .quote-actions { display: flex; justify-content: flex-end; padding: 26px 0; }
+.quote-page .quote-actions button { gap: 12px; background: var(--accent); color: white; border: none; border-radius: 32px; font: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; padding: 16px 30px; cursor: pointer; }
+.quote-page .quote-actions button:hover { background: #1e18cf; }
+.quote-page .quote-actions button:disabled { cursor: wait; opacity: .7; }
+@media(max-width: 900px) {
+  .quote-page .quote-group { grid-template-columns: minmax(0,1fr); gap: 20px; padding: 28px 0; }
+  .quote-page .quote-heading p { max-width: none; }
+  .quote-page .quote-heading svg { float: left; margin: 2px 10px 0 0; width: 22px; height: 22px; }
+}
+@media(max-width: 640px) {
+  .quote-page .quote-hero { padding: 28px 0 36px; }
+  .quote-page .quote-body { padding: 20px 0 48px; }
+  .quote-page .quote-card { padding: 0 18px; border-radius: 16px; }
+  .quote-page .nd-quote-form-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .quote-page .nd-quote-input { font-size: 16px !important; }
+  .quote-page .quote-actions button { width: 100%; }
+  .quote-page .quote-heading h2 { font-size: 21px; }
+}

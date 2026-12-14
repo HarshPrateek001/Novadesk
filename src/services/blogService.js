@@ -43,7 +43,14 @@ class BlogService {
    */
   async _getAll() {
     if (!this._cache) {
-      this._cache = await this.provider.getAllBlogs();
+      const request = this.provider.getAllBlogs();
+      this._cache = request;
+      try {
+        return await request;
+      } catch (error) {
+        if (this._cache === request) this.clearCache();
+        throw error;
+      }
     }
     return this._cache;
   }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { Analytics } from '@vercel/analytics/react';
 import Header from './components/Header';
@@ -70,39 +70,18 @@ const IndustryPage = React.lazy(() => import('./pages/industries/IndustryPage'))
 
 const GetAFreeQuote = React.lazy(() => import('./pages/GetAFreeQuote'));
 
-// Smart deferred widget loader: mounts heavy chat & Lottie bundles only on user interaction or idle
+// Keep widget initialization off the first scroll and touch events.
 function DeferredWidgets() {
   const [load, setLoad] = React.useState(false);
 
   React.useEffect(() => {
-    let timer;
-    const trigger = () => {
-      setLoad(true);
-      cleanup();
-    };
-
-    const cleanup = () => {
-      window.removeEventListener('scroll', trigger);
-      window.removeEventListener('pointerdown', trigger);
-      window.removeEventListener('touchstart', trigger);
-      window.removeEventListener('keydown', trigger);
-      if (timer) clearTimeout(timer);
-    };
-
-    window.addEventListener('scroll', trigger, { passive: true, once: true });
-    window.addEventListener('pointerdown', trigger, { passive: true, once: true });
-    window.addEventListener('touchstart', trigger, { passive: true, once: true });
-    window.addEventListener('keydown', trigger, { passive: true, once: true });
-
+    const show = () => setLoad(true);
     if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(() => {
-        timer = setTimeout(trigger, 3500);
-      }, { timeout: 4000 });
-    } else {
-      timer = setTimeout(trigger, 3500);
+      const idle = window.requestIdleCallback(show, { timeout: 3500 });
+      return () => window.cancelIdleCallback(idle);
     }
-
-    return cleanup;
+    const timer = window.setTimeout(show, 3500);
+    return () => window.clearTimeout(timer);
   }, []);
 
   if (!load) return null;
@@ -115,12 +94,17 @@ function DeferredWidgets() {
   );
 }
 
+function RouteScroll() {
+  const { pathname } = useLocation();
+  return pathname === '/' ? null : <SmoothScroll />;
+}
+
 export default function App() {
   return (
     <HelmetProvider>
       <Router>
         <React.Suspense fallback={null}>
-          <SmoothScroll />
+          <RouteScroll />
         </React.Suspense>
         <ScrollToTop />
         <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>

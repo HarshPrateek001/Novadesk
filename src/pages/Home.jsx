@@ -1,3 +1,4 @@
+import ProjectPlanner from '../components/ProjectPlanner';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
@@ -85,18 +86,36 @@ function FaqItem({ q, a, open, onToggle, id = 0 }) {
 }
 */
 
+function useSliderVisibility(ref) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    if (!window.IntersectionObserver) {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [ref]);
+  return visible;
+}
+
 function WorkMediaSlider({ youtubeId, video, images, fallbackImage, alt }) {
   const slides = Array.isArray(images) && images.length > 0 ? images : [fallbackImage];
   const [idx, setIdx] = useState(0);
+  const sliderRef = useRef(null);
+  const visible = useSliderVisibility(sliderRef);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (youtubeId || video || slides.length <= 1 || paused) return undefined;
+    if (!visible || youtubeId || video || slides.length <= 1 || paused) return undefined;
     const timer = setInterval(() => {
       setIdx((prev) => (prev + 1) % slides.length);
     }, 3000);
     return () => clearInterval(timer);
-  }, [youtubeId, video, slides.length, paused]);
+  }, [visible, youtubeId, video, slides.length, paused]);
 
   if (youtubeId) {
     return (
@@ -140,6 +159,7 @@ function WorkMediaSlider({ youtubeId, video, images, fallbackImage, alt }) {
 
   return (
     <div
+      ref={sliderRef}
       className="nd-work-slider"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -191,10 +211,10 @@ const techRow2 = [
 ];
 
 
-// ─── FIVE PILLARS: ONE PRODUCT MINDSET DATA (EXPERION REPLICA) ───────────
 const pillarsData = [
   {
     num: '01',
+    group: 'product',
     title: 'Product Engineering',
     accent: '#6a215b',
     bgImage: '/pillars/engineering.webp',
@@ -209,6 +229,7 @@ const pillarsData = [
   },
   {
     num: '02',
+    group: 'design',
     title: 'Experience Design',
     accent: '#0f5a4e',
     bgImage: '/pillars/experience-design.webp',
@@ -224,6 +245,7 @@ const pillarsData = [
   },
   {
     num: '03',
+    group: 'data',
     title: 'Data & AI',
     accent: '#9e3a24',
     bgImage: '/pillars/data-ai.webp',
@@ -239,6 +261,7 @@ const pillarsData = [
   },
   {
     num: '04',
+    group: 'transformation',
     title: 'Digital Transformation',
     accent: '#1e4d73',
     bgImage: '/pillars/digital-transformation.webp',
@@ -254,6 +277,7 @@ const pillarsData = [
   },
   {
     num: '05',
+    group: 'quality',
     title: 'Quality Engineering',
     accent: '#113a6e',
     bgImage: '/pillars/quality-engineering.webp',
@@ -268,6 +292,16 @@ const pillarsData = [
   }
 ];
 
+/* Previous service-to-pillar links
+const servicePillars = {
+  product: { title: 'Product Engineering', link: '/services/web-application-development' },
+  design: { title: 'Experience Design', link: '/services/ui-ux-design' },
+  data: { title: 'Data & AI', link: '/services/ai-development' },
+  transformation: { title: 'Digital Transformation', link: '/services/custom-software-development' },
+  quality: { title: 'Quality Engineering', link: '/services/website-maintenance' },
+};
+
+*/
 const RESOURCE_FILTERS = [
   'Artificial Intelligence',
   'Application Development',
@@ -372,27 +406,21 @@ const RESOURCE_META_MAP = new Map(RESOURCE_CATALOG_DEFAULTS.map((item) => [item.
 
 // ─── MAIN HOME ────────────────────────────────────────────────────────────
 
-export default function Home() {
-  const [activeTab, setActiveTab] = useState('ai');
-  const [activeFaq, setActiveFaq] = useState(null);
-  const [statsVisible, setStatsVisible] = useState(false);
-  const statsRef = useRef(null);
-  const [activeTechFilter, setActiveTechFilter] = useState('All');
-  const [activeMobilePillar, setActiveMobilePillar] = useState(0);
-  const [activeWhyPillar, setActiveWhyPillar] = useState(0);
-
-  // ─── BLOG SLIDER STATE & METHODS ───
+const ResourceSection = React.memo(function ResourceSection() {
   const [blogs, setBlogs] = useState([]);
   const [activeResourceCat, setActiveResourceCat] = useState('All');
   const [isResourceFiltering, setIsResourceFiltering] = useState(false);
   const [isSliderPaused, setIsSliderPaused] = useState(false);
   const blogSliderRef = useRef(null);
+  const visible = useSliderVisibility(blogSliderRef);
   const filterTimerRef = useRef(null);
 
   useEffect(() => {
-    blogService.getAllBlogs().then((data) => {
-      setBlogs(data);
-    });
+    let active = true;
+    blogService.getAllBlogs().then(data => {
+      if (active) setBlogs(data);
+    }).catch(error => console.error('Could not load blog cards', error));
+    return () => { active = false; };
   }, []);
 
   useEffect(() => {
@@ -458,7 +486,7 @@ export default function Home() {
   };
 
   useEffect(() => {
-    if (isSliderPaused || isResourceFiltering || filteredResourceCards.length <= 3) return;
+    if (!visible || isSliderPaused || isResourceFiltering || filteredResourceCards.length <= 3) return;
     const interval = setInterval(() => {
       const el = blogSliderRef.current;
       if (!el) return;
@@ -471,7 +499,7 @@ export default function Home() {
       }
     }, 3400);
     return () => clearInterval(interval);
-  }, [isSliderPaused, isResourceFiltering, filteredResourceCards.length]);
+  }, [visible, isSliderPaused, isResourceFiltering, filteredResourceCards.length]);
 
   const scrollBlogsLeft = () => {
     if (blogSliderRef.current) {
@@ -491,12 +519,163 @@ export default function Home() {
     }
   };
 
-  useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setStatsVisible(true); }, { threshold: 0.3 });
-    if (statsRef.current) obs.observe(statsRef.current);
-    return () => obs.disconnect();
-  }, []);
+  return (
+    <section className="nd-resource-section" id="insights-blogs">
+      <div className="nd-resource-container">
+        <div className="nd-resource-top">
+          <span className="nd-resource-sub">Built for complex, regulated industries</span>
+          <h2 className="nd-resource-title">
+            Deep domain expertise that bridges critical business gaps and enables faster decision-making
+          </h2>
+        </div>
 
+        <div className="nd-resource-filters">
+          <ul className="nd-resource-filter-list">
+            {RESOURCE_FILTERS.map((cat) => (
+              <li key={cat}>
+                <button
+                  type="button"
+                  className={`nd-resource-filter-item${activeResourceCat === cat ? ' active' : ''}`}
+                  onClick={() => handleResourceFilter(cat)}
+                  aria-pressed={activeResourceCat === cat}
+                  title={activeResourceCat === cat ? 'Click again to show all insights' : `Filter by ${cat}`}
+                >
+                  {cat}
+                </button>
+              </li>
+            ))}
+            <li>
+              <Link to="/blog" className="nd-resource-view-all">
+                View All
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div
+        className={`nd-resource-slider-container${isResourceFiltering ? ' filtering' : ''}`}
+        onMouseEnter={() => setIsSliderPaused(true)}
+        onMouseLeave={() => setIsSliderPaused(false)}
+        onFocus={() => setIsSliderPaused(true)}
+        onBlur={() => setIsSliderPaused(false)}
+      >
+        <div className="nd-resource-track" ref={blogSliderRef}>
+          {filteredResourceCards.map((item) => (
+            <div className="nd-resource-slide" key={item.slug}>
+              <Link to={`/blog/${item.slug}`} className="nd-resource-card">
+                <div
+                  className="nd-resource-card-bg"
+                  style={{ backgroundImage: `url('${item.coverImage}')` }}
+                />
+                <div className="nd-resource-card-overlay" />
+                <div className="nd-resource-card-content">
+                  <h3 className="nd-resource-card-title">{item.title}</h3>
+                  <div className="nd-resource-card-footer">
+                    <span className="nd-resource-tag">{item.tagLabel || 'Blog'}</span>
+                    <span className="nd-resource-card-arrow" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="nd-resource-controls-row">
+        <div className="nd-resource-meta-hint">
+          <span>
+            {activeResourceCat === 'All'
+              ? `Showing all ${filteredResourceCards.length} engineering & domain insights`
+              : `${filteredResourceCards.length} insights in ${activeResourceCat}`}
+          </span>
+          {activeResourceCat !== 'All' && (
+            <button
+              type="button"
+              className="nd-resource-reset-btn"
+              onClick={() => handleResourceFilter(activeResourceCat)}
+            >
+              Show all
+            </button>
+          )}
+        </div>
+        <div className="nd-resource-nav-btns">
+          <button
+            type="button"
+            className="nd-resource-nav-btn"
+            onClick={scrollBlogsLeft}
+            aria-label="Scroll insights left"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className="nd-resource-nav-btn"
+            onClick={scrollBlogsRight}
+            aria-label="Scroll insights right"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div className="nd-resource-mobile-footer">
+        <Link to="/blog" className="nd-resource-mobile-btn">
+          View All Insights
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </Link>
+      </div>
+    </section>
+  );
+});
+
+function PillarServices({ pillar, tabs, desktop }) {
+  const services = Object.values(tabs).filter(service => service.group === pillar.group);
+  return (
+    <div className="nd-pillar-services">
+      {services.map(service => (
+        <details key={service.label} open={services.length === 1}>
+          <summary>{service.label}</summary>
+          <p>{service.desc}</p>
+          <ul>
+            {service.links.map(item => (
+              <li key={item.label}><strong>{item.label}</strong> {item.desc}</li>
+            ))}
+          </ul>
+          {service.whothisfor && <p>{service.whothisfor}</p>}
+          <Link to="/get-a-free-quote">Start a Project &#8599;</Link>
+        </details>
+      ))}
+      {desktop && <Link to={pillar.link}>Explore {pillar.title} &#8599;</Link>}
+    </div>
+  );
+}
+
+export default function Home() {
+  const [activeTab, setActiveTab] = useState('ai');
+  const [activeMobilePillar, setActiveMobilePillar] = useState(0);
+  const [selectedPillar, setSelectedPillar] = useState(null);
+  const [activeFaq, setActiveFaq] = useState(null);
+  const [activeTechFilter, setActiveTechFilter] = useState('All');
+  const [activeWhyPillar, setActiveWhyPillar] = useState(0);
+
+  // ─── BLOG SLIDER STATE & METHODS ───
   const projects = [
     {
       name: 'Diagnostic & Patient Portal',
@@ -549,7 +728,9 @@ export default function Home() {
       icon: <IconAI />,
       label: 'AI & ML Integration',
       title: 'AI & Machine Learning Integration',
-      desc: 'AI is only useful when it\'s solving a real problem — not when it\'s bolted onto a product as a buzzword. We build LLM-powered features, intelligent automation, and custom AI systems using models like Claude and OpenAI, integrated directly into your product\'s workflow.',
+      // pillar: servicePillars.data,
+      group: 'data',
+      desc: 'We check whether your data can support the AI feature you need, prototype it with real workflows and test accuracy and privacy before launch.',
       whothisfor: 'Businesses that want AI features that genuinely improve the product experience, not just check a marketing box.',
       links: [
         { label: 'Custom Chatbots & Conversational AI', desc: 'Trained on your business context for accurate, relevant responses.' },
@@ -564,7 +745,9 @@ export default function Home() {
       icon: <IconWeb />,
       label: 'Web Development',
       title: 'Web Development',
-      desc: 'Your website is often the first real interaction a potential customer has with your business — and in most cases, it\'s doing that job 24/7. We build custom websites and web applications that are fast, SEO-friendly, and designed to turn visitors into customers.',
+      // pillar: servicePillars.design,
+      group: 'design',
+      desc: 'We map how visitors find a product, request a quote or book a call, then design and build responsive pages around those journeys.',
       whothisfor: 'Businesses that need a website that actually works for their sales and marketing funnel, not just a digital business card.',
       links: [
         { label: 'Custom-Coded Websites', desc: 'Built on Next.js — not template-based, not generic.' },
@@ -579,7 +762,9 @@ export default function Home() {
       icon: <IconCloud />,
       label: 'SaaS Development',
       title: 'SaaS Product Development',
-      desc: 'Building a SaaS product is different from building a website — it needs to handle multiple customers, subscription logic, permissions, and scale, all while staying maintainable as new features get added. We build SaaS platforms from MVP through to full multi-tenant architecture.',
+      // pillar: servicePillars.product,
+      group: 'product',
+      desc: 'We plan the architecture around your first release and build the billing, permissions and data separation your SaaS platform needs as it grows.',
       whothisfor: 'Founders building a SaaS product from scratch, and existing SaaS businesses that need to re-architect for scale.',
       links: [
         { label: 'Multi-Tenant Architecture', desc: 'Scales from your first customer to your thousandth.' },
@@ -594,7 +779,9 @@ export default function Home() {
       icon: <IconMobile />,
       label: 'App Development',
       title: 'Mobile App Development',
-      desc: 'A slow, buggy app doesn\'t just frustrate users — it actively pushes them toward your competitors. We build native and cross-platform mobile apps that feel smooth, load fast, and are engineered for real-world usage patterns, not just demo-day polish.',
+      // pillar: servicePillars.design,
+      group: 'design',
+      desc: 'We prototype key screens, test navigation on real devices and build native or cross-platform apps that work even on unreliable connections.',
       whothisfor: 'Startups launching their first app, and established businesses looking to extend their product into mobile.',
       links: [
         { label: 'Native iOS & Android', desc: 'Where performance demands it — built with Swift and Kotlin.' },
@@ -609,7 +796,9 @@ export default function Home() {
       icon: <IconDevOps />,
       label: 'API & Integrations',
       title: 'API Development & Integration',
-      desc: 'Modern software rarely works in isolation — your product needs to talk to payment providers, CRMs, marketing tools, and internal systems. We build robust, well-documented APIs and handle integrations so those connections are reliable instead of fragile.',
+      // pillar: servicePillars.transformation,
+      group: 'transformation',
+      desc: 'We connect legacy systems to modern tools so orders, payments and customer records stay in sync without manual data entry.',
       whothisfor: 'Businesses that need their software ecosystem to actually work together instead of existing as disconnected tools.',
       links: [
         { label: 'RESTful & GraphQL APIs', desc: 'Clean design and development for any use case.' },
@@ -624,7 +813,9 @@ export default function Home() {
       icon: <IconCode />,
       label: 'Cloud & DevOps',
       title: 'Cloud & DevOps',
-      desc: 'The best product in the world doesn\'t matter if it\'s slow, insecure, or goes down during your busiest hour. We handle deployment, hosting, and infrastructure so your product stays fast, secure, and online — without you needing to think about servers.',
+      // pillar: servicePillars.quality,
+      group: 'quality',
+      desc: 'We automate tests in your deployment pipeline, check security and performance under load, and monitor the live application after each release.',
       whothisfor: 'Any business running a live product that needs to stay reliable as usage grows.',
       links: [
         { label: 'Cloud Infrastructure Setup', desc: 'AWS, Vercel, and other platforms based on your needs.' },
@@ -639,7 +830,9 @@ export default function Home() {
       icon: <IconCart />,
       label: 'E-commerce & Portals',
       title: 'E-commerce Storefronts, Custom Portals & Web Applications',
-      desc: 'We engineer high-converting online storefronts, customer portals, interactive administrative dashboards, and internal business management platforms designed for reliability, speed, and real revenue generation.',
+      // pillar: servicePillars.product,
+      group: 'product',
+      desc: 'We build storefronts and portals around your order, inventory and fulfilment workflows, connecting the customer experience to the systems your team uses.',
       whothisfor: 'D2C brands, retail businesses, regional service firms, and growing companies looking for custom web software.',
       links: [
         { label: 'Headless & Custom E-commerce', desc: 'Sub-second product browsing with optimized mobile checkout.' },
@@ -814,10 +1007,14 @@ export default function Home() {
           padding: 24px 0 32px 0;
           background-color: #F7F9FF;
           background-image:
+            radial-gradient(circle at 76% 48%, rgba(46, 41, 255, 0.09) 0%, transparent 52%);
+          /* Previous hero grid
+          background-image:
             radial-gradient(circle at 76% 48%, rgba(46, 41, 255, 0.09) 0%, transparent 52%),
             linear-gradient(rgba(46, 41, 255, 0.045) 1px, transparent 1px),
             linear-gradient(90deg, rgba(46, 41, 255, 0.045) 1px, transparent 1px);
           background-size: 100% 100%, 72px 72px, 72px 72px;
+          */
         }
         .nd-hero-inner {
           max-width: 1400px;
@@ -1968,6 +2165,7 @@ export default function Home() {
 
         /* ── EXPERTISE / SERVICES ── */
         .nd-expertise {
+          scroll-margin-top: 80px;
           background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FF 100%);
           padding: 104px 0;
           position: relative;
@@ -2060,6 +2258,15 @@ export default function Home() {
           from { opacity: 0; transform: translateY(6px); }
           to { opacity: 1; transform: translateY(0); }
         }
+        .nd-service-pillar {
+          display: inline-block;
+          margin-bottom: 10px;
+          font-size: 14px;
+          font-weight: 700;
+          color: #2E29FF;
+          text-decoration: none;
+        }
+        .nd-service-pillar:hover, .nd-service-pillar:focus-visible { text-decoration: underline; }
         .nd-service-top-row {
           display: flex;
           align-items: flex-start;
@@ -2949,6 +3156,7 @@ export default function Home() {
 
         /* ── FIVE PILLARS: ONE PRODUCT MINDSET (Redesigned Section Chrome, Cards Untouched) ── */
         .nd-pillars-section {
+          scroll-margin-top: 80px;
           background: linear-gradient(180deg, #F7F9FF 0%, #FFFFFF 52%, #F2F5FF 100%);
           background-image:
             radial-gradient(circle at 12% 18%, rgba(46, 41, 255, 0.08) 0%, transparent 42%),
@@ -3089,36 +3297,36 @@ export default function Home() {
         }
 
         /* When hovering track, non-hovered items shrink with silky deceleration */
-        .nd-pillars-track:hover .nd-pillar-item {
+        .nd-pillars-track:is(:hover, :has(:focus-visible)) .nd-pillar-item {
           flex: 0.38;
         }
 
-        .nd-pillars-track:hover .state-initial {
+        .nd-pillars-track:is(:hover, :has(:focus-visible)) .state-initial {
           opacity: 0;
           pointer-events: none;
           transform: scale(0.96);
         }
 
-        .nd-pillars-track:hover .state-shrunk {
+        .nd-pillars-track:is(:hover, :has(:focus-visible)) .state-shrunk {
           opacity: 1;
           pointer-events: auto;
           transform: scale(1);
         }
 
         /* Hovered item expands broadly with cinematic momentum */
-        .nd-pillars-track .nd-pillar-item:hover {
+        .nd-pillars-track .nd-pillar-item:is(:hover, :focus-visible) {
           flex: 3.4 !important;
           box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
           z-index: 5;
         }
 
-        .nd-pillars-track .nd-pillar-item:hover .state-shrunk {
+        .nd-pillars-track .nd-pillar-item:is(:hover, :focus-visible) .state-shrunk {
           opacity: 0;
           pointer-events: none;
           transform: scale(0.94);
         }
 
-        .nd-pillars-track .nd-pillar-item:hover .state-expanded {
+        .nd-pillars-track .nd-pillar-item:is(:hover, :focus-visible) .state-expanded {
           opacity: 1;
           pointer-events: auto;
           transform: translateY(0);
@@ -3135,7 +3343,7 @@ export default function Home() {
           transform: scale(1) translateZ(0);
         }
 
-        .nd-pillar-item:hover .nd-pillar-bg-layer {
+        .nd-pillar-item:is(:hover, :focus-visible) .nd-pillar-bg-layer {
           transform: scale(1.06) translateZ(0);
         }
 
@@ -3146,7 +3354,7 @@ export default function Home() {
           transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .nd-pillar-item:hover .nd-pillar-overlay-layer {
+        .nd-pillar-item:is(:hover, :focus-visible) .nd-pillar-overlay-layer {
           background-color: rgba(0, 0, 0, 0.78);
         }
 
@@ -3218,7 +3426,7 @@ export default function Home() {
           transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .nd-pillar-item:hover .initial-arrow {
+        .nd-pillar-item:is(:hover, :focus-visible) .initial-arrow {
           transform: translateX(3px);
         }
 
@@ -3346,7 +3554,7 @@ export default function Home() {
           transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .nd-pillar-item:hover .expanded-arrow-icon {
+        .nd-pillar-item:is(:hover, :focus-visible) .expanded-arrow-icon {
           transform: translateX(4px);
         }
 
@@ -3427,6 +3635,17 @@ export default function Home() {
             display: none !important;
           }
         }
+
+
+        .nd-pillar-item { border: 0; padding: 0; text-align: left; font: inherit; cursor: pointer; }
+        .nd-pillar-services { margin-top: 22px; }
+        .nd-pillar-services details { border-top: 1px solid #dbe1f4; padding: 14px 0; }
+        .nd-pillar-services summary { cursor: pointer; font-size: 17px; font-weight: 700; }
+        .nd-pillar-services p { margin: 12px 0; line-height: 1.55; color: inherit; }
+        .nd-pillar-services a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+        .nd-pillar-services ul { padding-left: 20px; margin: 12px 0; line-height: 1.6; }
+        .nd-pillars-mobile-stack .nd-pillar-services { margin: 0 0 16px; color: white; }
+        @media (max-width: 991px) { .nd-pillar-desktop-details { display: none; } }
 
         /* ── INTERACTIVE TECH FILTER BUTTONS ── */
         .nd-tech-filter-row {
@@ -4600,6 +4819,29 @@ export default function Home() {
             display: flex;
           }
         }
+
+        /* Keep homepage content aligned with the project showcase. */
+        .nd, body:has(.nd .nd-work-showcase) {
+          --home-width: 1740px;
+          --home-gutter: 24px;
+        }
+        @media (max-width: 1024px) {
+          .nd, body:has(.nd .nd-work-showcase) { --home-gutter: 22px; }
+        }
+        @media (max-width: 768px) {
+          .nd, body:has(.nd .nd-work-showcase) { --home-gutter: 18px; }
+        }
+        .nd :is(.nd-intro-inner, .nd-logos-inner, .nd-work-inner, .nd-pillars-container,
+          .nd-achievements-inner, .nd-expertise-inner, .plan-wrap, .nd-compare-inner,
+          .nd-industries-inner, .nd-why-work-inner, .nd-resource-container,
+          .nd-resource-controls-row, .nd-resource-slider-container, .nd-faq-container),
+        body:has(.nd .nd-work-showcase) :is(.nd-kolkata-cta-inner, .nd-footer-container) {
+          box-sizing: border-box;
+          width: 100%;
+          max-width: var(--home-width);
+          margin-inline: auto;
+          padding-inline: var(--home-gutter) !important;
+        }
       `}</style>
 
       <div className="nd">
@@ -4892,12 +5134,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 3. FIVE PILLARS: ONE PRODUCT MINDSET (EXPERION REPLICA) ── */}
         <section className="nd-pillars-section" id="five-pillars">
           <div className="nd-pillars-container">
             <div className="nd-pillars-header">
               <div className="nd-pillars-header-left">
-                <p className="nd-pillars-subhead">Five Pillars • One Product Mindset</p>
+                <p className="nd-pillars-subhead">Our Services • Five Pillars</p>
                 <h2 className="nd-pillars-title">
                   Everything It Takes to Build<br /><span>High-Impact Digital Products</span>
                 </h2>
@@ -4906,16 +5147,19 @@ export default function Home() {
                 <p className="nd-pillars-intro">
                   From architecture and experience design to AI pipelines and QA — five unified engineering pillars working as one product team.
                 </p>
-                <span className="nd-pillars-hint">Hover any pillar to explore →</span>
+                <span className="nd-pillars-hint">Select a pillar to explore its services</span>
               </div>
             </div>
 
             {/* Desktop Flex Accordion Track (min-width: 992px) */}
             <div className="nd-pillars-track">
-              {pillarsData.map((pillar) => (
-                <Link
+              {pillarsData.map((pillar, idx) => (
+                <button
                   key={pillar.num}
-                  to={pillar.link}
+                  type="button"
+                  aria-expanded={selectedPillar === idx}
+                  aria-controls="pillar-service-details"
+                  onClick={() => setSelectedPillar(selectedPillar === idx ? null : idx)}
                   className="nd-pillar-item"
                   style={{ '--accent': pillar.accent }}
                   aria-label={pillar.title + ' - ' + pillar.subhead}
@@ -4973,11 +5217,16 @@ export default function Home() {
                       </div>
                     </div>
                   </div>
-                </Link>
+                </button>
               ))}
             </div>
 
             {/* Mobile / Tablet Accordion Stack (max-width: 991px) */}
+            <div className="nd-pillar-desktop-details" id="pillar-service-details">
+              {selectedPillar !== null && (
+                <PillarServices key={selectedPillar} pillar={pillarsData[selectedPillar]} tabs={tabs} desktop />
+              )}
+            </div>
             <div className="nd-pillars-mobile-stack">
               {pillarsData.map((pillar, idx) => {
                 const isActive = activeMobilePillar === idx;
@@ -5014,6 +5263,7 @@ export default function Home() {
                         <p className="expanded-summary" style={{ marginBottom: '18px' }}>
                           {pillar.summary}
                         </p>
+                        <PillarServices pillar={pillar} tabs={tabs} />
                         <Link
                           to={pillar.link}
                           style={{
@@ -5136,6 +5386,7 @@ export default function Home() {
           </div>
         </section>
         {/* ── 6. SERVICES IN DETAIL (Tabbed) ── */}
+        <ProjectPlanner>
         <section className="nd-expertise">
           <div className="nd-expertise-inner">
             <div className="nd-expertise-header">
@@ -5220,11 +5471,102 @@ export default function Home() {
             </div>
           </div>
         </section>
+        </ProjectPlanner>
+
+        {/* Standalone Services layout retained for reference.
+        <section className="nd-expertise" id="five-pillars">
+          <div className="nd-expertise-inner">
+            <div className="nd-expertise-header">
+              <div style={{ textAlign: 'left' }}>
+                <div className="nd-section-tag" style={{ color: '#2E29FF', margin: '0 0 12px 0', textAlign: 'left', justifyContent: 'flex-start' }}>OUR SERVICES</div>
+                <h2 className="nd-expertise-h2">Find The Right<br /><span>Solutions For You</span></h2>
+              </div>
+              <div>
+                <p className="nd-expertise-desc">
+                  Our services bring together five disciplines. Choose a service to see how we design, build and test your product, and what is included.
+                </p>
+              </div>
+            </div>
+
+            <div className="nd-services-wrapper">
+              <nav className="nd-service-nav" aria-label="Services navigation" role="tablist">
+                {Object.entries(tabs).map(([key, t]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    role="tab"
+                    id={`tab-${key}`}
+                    aria-selected={activeTab === key}
+                    aria-controls={`tabpanel-${key}`}
+                    className={`nd-tab-btn ${activeTab === key ? 'active' : ''}`}
+                    onClick={() => setActiveTab(key)}
+                  >
+                    <span className="nd-tab-btn-main">{t.icon} {t.label}</span>
+                    <span className="nd-tab-btn-arrow" aria-hidden="true">→</span>
+                  </button>
+                ))}
+              </nav>
+              <div className="nd-service-content">
+                {Object.entries(tabs).map(([key, t]) => (
+                  <article
+                    key={key}
+                    role="tabpanel"
+                    id={`tabpanel-${key}`}
+                    aria-labelledby={`tab-${key}`}
+                    className={`nd-service-article ${activeTab === key ? 'active' : ''}`}
+                  >
+                    <Link className="nd-service-pillar" to={t.pillar.link}>
+                      {t.pillar.title} <span aria-hidden="true">&#8599;</span>
+                    </Link>
+                    <div className="nd-service-top-row">
+                      <h3 className="nd-service-title">{t.title}</h3>
+                      <Link to="/get-a-free-quote" className="nd-service-pill-link">
+                        Start a Project ↗
+                      </Link>
+                    </div>
+                    <p className="nd-service-desc-detail">{t.desc}</p>
+                    <div className="nd-service-links">
+                      {t.links.map((l, i) => (
+                        <div key={i} className="nd-service-link-card">
+                          <div className="nd-service-link-head">
+                            <span className="nd-service-link-num">{String(i + 1).padStart(2, '0')}</span>
+                            <span className="nd-service-link-title">{l.label}</span>
+                          </div>
+                          <span className="nd-service-link-desc">{l.desc}</span>
+                        </div>
+                      ))}
+                    </div>
+                    {t.whothisfor && (
+                      <div className="nd-service-whofor">
+                        <span className="nd-service-whofor-tag">Who this is for</span>
+                        <span className="nd-service-whofor-text">{t.whothisfor}</span>
+                      </div>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div className="nd-expertise-cta">
+              <div className="nd-expertise-cta-copy">
+                <h3>Ready to build something that actually works?</h3>
+                <p>Tell us what you&apos;re building — we&apos;ll map out the architecture, timeline, and engineering squad.</p>
+              </div>
+              <Link to="/contact-us" className="nd-process-cta-btn" style={{ padding: '14px 28px', whiteSpace: 'nowrap' }}>
+                Schedule a Free Consultation ↗
+              </Link>
+            </div>
+          </div>
+        </section>
+        */}
 
         {/* ── 6. PROJECT LOG ── */}
 
 
         {/* ── 7. HOW WE WORK — OUR PROCESS ── */}
+        {/* <ProjectPlanner /> */}
+
+        {/* Original static development process retained for reference.
         <section id="how-i-work" className="nd-process">
           <div className="nd-process-inner">
             <div className="nd-process-header-grid">
@@ -5240,7 +5582,7 @@ export default function Home() {
             </div>
 
             <div className="nd-process-steps">
-              {/* Step 1 */}
+              Step 1
               <div className="nd-step">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
                   <h3 style={{ margin: 0, fontSize: '20px', fontWeight: '800', color: '#ffffff' }}>Discovery<br />&amp; Planning</h3>
@@ -5255,7 +5597,7 @@ export default function Home() {
                 </ul>
               </div>
 
-              {/* Step 2 */}
+              Step 2
               <div className="nd-step">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
                   <h3 style={{ margin: 0, fontSize: '20px', fontWeight: '800', color: '#ffffff' }}>Proposal<br />&amp; Roadmap</h3>
@@ -5269,7 +5611,7 @@ export default function Home() {
                 </ul>
               </div>
 
-              {/* Step 3 */}
+              Step 3
               <div className="nd-step">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
                   <h3 style={{ margin: 0, fontSize: '20px', fontWeight: '800', color: '#ffffff' }}>Design<br />&amp; Prototyping</h3>
@@ -5284,7 +5626,7 @@ export default function Home() {
                 </ul>
               </div>
 
-              {/* Step 4 */}
+              Step 4
               <div className="nd-step">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
                   <h3 style={{ margin: 0, fontSize: '20px', fontWeight: '800', color: '#ffffff' }}>Development<br />&amp; QA</h3>
@@ -5299,7 +5641,7 @@ export default function Home() {
                 </ul>
               </div>
 
-              {/* Step 5 */}
+              Step 5
               <div className="nd-step">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
                   <h3 style={{ margin: 0, fontSize: '20px', fontWeight: '800', color: '#ffffff' }}>Launch<br />&amp; Support</h3>
@@ -5315,7 +5657,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Section footer profile & CTA */}
+            Section footer profile & CTA
             <div className="nd-process-footer">
               <div className="nd-process-profile">
                 <img src="/hero-my-image.webp" alt="Harsh Prateek" loading="lazy" decoding="async" width="100" height="100" className="nd-process-avatar" />
@@ -5330,6 +5672,7 @@ export default function Home() {
             </div>
           </div>
         </section>
+        */}
 
         {/* ── 8. COMPARISON TABLE ── */}
         <section className="nd-compare">
@@ -5602,128 +5945,7 @@ export default function Home() {
         </section>
 
         {/* ── 11. BUILT FOR COMPLEX, REGULATED INDUSTRIES (BLOGS & INSIGHTS) ── */}
-        <section className="nd-resource-section" id="insights-blogs">
-          <div className="nd-resource-container">
-            <div className="nd-resource-top">
-              <span className="nd-resource-sub">Built for complex, regulated industries</span>
-              <h2 className="nd-resource-title">
-                Deep domain expertise that bridges critical business gaps and enables faster decision-making
-              </h2>
-            </div>
-
-            <div className="nd-resource-filters">
-              <ul className="nd-resource-filter-list">
-                {RESOURCE_FILTERS.map((cat) => (
-                  <li key={cat}>
-                    <button
-                      type="button"
-                      className={`nd-resource-filter-item${activeResourceCat === cat ? ' active' : ''}`}
-                      onClick={() => handleResourceFilter(cat)}
-                      aria-pressed={activeResourceCat === cat}
-                      title={activeResourceCat === cat ? 'Click again to show all insights' : `Filter by ${cat}`}
-                    >
-                      {cat}
-                    </button>
-                  </li>
-                ))}
-                <li>
-                  <Link to="/blog" className="nd-resource-view-all">
-                    View All
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div
-            className={`nd-resource-slider-container${isResourceFiltering ? ' filtering' : ''}`}
-            onMouseEnter={() => setIsSliderPaused(true)}
-            onMouseLeave={() => setIsSliderPaused(false)}
-            onFocus={() => setIsSliderPaused(true)}
-            onBlur={() => setIsSliderPaused(false)}
-          >
-            <div className="nd-resource-track" ref={blogSliderRef}>
-              {filteredResourceCards.map((item) => (
-                <div className="nd-resource-slide" key={item.slug}>
-                  <Link to={`/blog/${item.slug}`} className="nd-resource-card">
-                    <div
-                      className="nd-resource-card-bg"
-                      style={{ backgroundImage: `url('${item.coverImage}')` }}
-                    />
-                    <div className="nd-resource-card-overlay" />
-                    <div className="nd-resource-card-content">
-                      <h3 className="nd-resource-card-title">{item.title}</h3>
-                      <div className="nd-resource-card-footer">
-                        <span className="nd-resource-tag">{item.tagLabel || 'Blog'}</span>
-                        <span className="nd-resource-card-arrow" aria-hidden="true">
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12" />
-                            <polyline points="12 5 19 12 12 19" />
-                          </svg>
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="nd-resource-controls-row">
-            <div className="nd-resource-meta-hint">
-              <span>
-                {activeResourceCat === 'All'
-                  ? `Showing all ${filteredResourceCards.length} engineering & domain insights`
-                  : `${filteredResourceCards.length} insights in ${activeResourceCat}`}
-              </span>
-              {activeResourceCat !== 'All' && (
-                <button
-                  type="button"
-                  className="nd-resource-reset-btn"
-                  onClick={() => handleResourceFilter(activeResourceCat)}
-                >
-                  Show all
-                </button>
-              )}
-            </div>
-            <div className="nd-resource-nav-btns">
-              <button
-                type="button"
-                className="nd-resource-nav-btn"
-                onClick={scrollBlogsLeft}
-                aria-label="Scroll insights left"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <polyline points="15 18 9 12 15 6" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                className="nd-resource-nav-btn"
-                onClick={scrollBlogsRight}
-                aria-label="Scroll insights right"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <div className="nd-resource-mobile-footer">
-            <Link to="/blog" className="nd-resource-mobile-btn">
-              View All Insights
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </Link>
-          </div>
-        </section>
+        <ResourceSection />
 
         {/* ── 9. FAQs (Lazy Loaded Below the Fold) ── */}
         <React.Suspense fallback={null}>
