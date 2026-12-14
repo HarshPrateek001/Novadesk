@@ -1,3 +1,4 @@
+import { Calculator, ArrowDown } from 'lucide-react';
 import ProjectPlanner from '../components/ProjectPlanner';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
@@ -1218,6 +1219,33 @@ export default function Home() {
           border-color: #2E29FF; 
           background: #F4F5FF; 
           transform: translateY(-2px);
+        }
+        .nd-hero .nd-estimate-link {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          min-height: 46px;
+          padding: 10px 18px;
+          border: 1px solid #cdd5ff;
+          border-radius: 32px;
+          background: #eaefff;
+          color: #2420cd;
+          font-size: 15px;
+          font-weight: 700;
+          line-height: 1.4;
+          text-decoration: none;
+          transition: background .2s, border-color .2s;
+        }
+        .nd-hero .nd-estimate-link:hover { background: #dfe6ff; border-color: #909aff; }
+        .nd-hero .nd-estimate-link:focus-visible { outline: 3px solid #4942ff; outline-offset: 4px; }
+        .nd-hero .nd-estimate-row { flex-basis: 100%; }
+        @media (prefers-reduced-motion: no-preference) {
+          .nd-estimate-link svg:last-child { transition: transform .2s ease; }
+          .nd-estimate-link:is(:hover, :focus-visible) svg:last-child { transform: translateY(3px); }
+        }
+        @media (max-width: 1024px) {
+          .nd-hero .nd-estimate-row { text-align: center; }
         }
         .nd-rating-row { display: flex; align-items: center; gap: 16px; margin-top: 0; }
         .nd-avatars { display: flex; align-items: center; }
@@ -4871,6 +4899,24 @@ export default function Home() {
               <div className="nd-cta-row">
                 <Link to="/contact-us" className="nd-btn-primary">Start Your Project ↗</Link>
                 <Link to="/case-studies" className="nd-btn-outline">View Our Work ↗</Link>
+                <div className="nd-estimate-row">
+                  <a
+                    href="#project-estimate"
+                    className="nd-estimate-link"
+                    onClick={event => {
+                      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                      const calculator = document.getElementById('project-estimate');
+                      if (!calculator) return;
+                      event.preventDefault();
+                      calculator.closest('.plan-anchor')?.focus({ preventScroll: true });
+                      calculator.scrollIntoView({ behavior: 'instant', block: 'start' });
+                    }}
+                  >
+                    <Calculator size={18} aria-hidden="true" />
+                    Get an instant project estimate
+                    <ArrowDown size={17} aria-hidden="true" />
+                  </a>
+                </div>
               </div>
               <div className="nd-rating-row">
                 <div className="nd-stars" aria-label="5 out of 5 stars">

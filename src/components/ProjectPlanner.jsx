@@ -1,3 +1,4 @@
+import JourneyVisual from './JourneyVisual';
 import { scopes, sizeFee } from './projectScopes';
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -405,6 +406,8 @@ function Journey() {
             <p className="walk-output"><Check size={18} /><span><strong>You get</strong> {outcome}</span></p>
           </div>
           <div className="walk-demo">
+            <JourneyVisual index={index} mode={mode} week={week} quantity={quantity}
+              scenario={scenario} total={total} done={done} />
             <div className="walk-heading"><StageIcon size={20} />{['How will customers get their order?', 'Explore a sample three-week plan', 'Try the cart', 'Run a checkout test', 'Try the launch checklist'][index]}</div>
             {index > 0 && <p className="walk-context">{delivery.name} · Sample store</p>}
             {index === 0 && <>
